@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>少儿AI数字素养学情诊断</title>
-  <meta name="description" content="由少儿AI课程教研团队设计，了解3-6年级孩子当前数字素养、思维习惯与家庭教育现状，匹配适合的课程阶段。" />
+  <title>少儿AI数字素养学情诊断 · Youlai</title>
+  <meta name="description" content="由 Youlai 少儿AI教研团队设计，了解3-6年级孩子当前的数字素养、思维习惯与家庭教育现状。" />
   <style>
     :root {
       --sun: #F6CF46;
@@ -51,7 +51,7 @@
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
     /* =========================================================
-       STAGE 1: PAPERCUT OCTOPUS & WAVE-LIFTING COVER
+       STAGE 1: PAPERCUT OCTOPUS COVER & SILKY TRANSITION
        ========================================================= */
     #cover-stage {
       position: fixed;
@@ -59,24 +59,31 @@
       z-index: 100;
       height: 100vh;
       height: 100dvh;
-      background: linear-gradient(180deg, #F9D95B 0%, #F5C736 58%, #E7B11F 100%);
+      background: linear-gradient(180deg, #F9D95B 0%, #F5C736 56%, #E7B11F 100%);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: transform 0.82s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.65s ease;
+      will-change: transform, opacity, border-radius;
+      transition:
+        transform 0.96s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.78s cubic-bezier(0.33, 1, 0.68, 1),
+        border-bottom-left-radius 0.7s ease,
+        border-bottom-right-radius 0.7s ease;
     }
     #cover-stage::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.13;
+      opacity: 0.12;
       background-image: radial-gradient(rgba(13, 53, 98, 0.2) 1px, transparent 0);
       background-size: 16px 16px;
     }
     #cover-stage.curtain-up {
-      transform: translateY(-104%);
+      transform: translate3d(0, -102%, 0) scale(0.99);
       opacity: 0;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
       pointer-events: none;
     }
 
@@ -86,7 +93,7 @@
       max-width: 1020px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 18px 0;
+      padding: 15px 18px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -102,10 +109,11 @@
     .cover-brand-pill {
       background: var(--sea-dark);
       color: var(--sun);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
+      font-family: var(--font-sans);
+      letter-spacing: 0.03em;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 2.5px 9px;
       border-radius: 999px;
     }
     .cover-duration {
@@ -125,14 +133,19 @@
       max-width: 1020px;
       width: 100%;
       margin: 0 auto;
-      padding: 24px 20px 0;
+      padding: 18px 20px 0;
       flex: 1;
       display: flex;
       align-items: center;
     }
     .cover-copy {
-      max-width: 440px;
-      padding-bottom: 84px;
+      max-width: 455px;
+      padding-bottom: 92px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    #cover-stage.lifting .cover-copy {
+      transform: translate3d(0, -10px, 0);
+      opacity: 0.9;
     }
     .cover-kicker {
       display: inline-block;
@@ -140,14 +153,14 @@
       color: #FFF;
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 2.5px 9px;
       border-radius: 6px;
       border: 1.8px solid var(--sea-dark);
       box-shadow: 2px 2px 0 var(--sea-dark);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .cover-title {
-      font-size: clamp(27px, 6.2vw, 42px);
+      font-size: clamp(26px, 6vw, 40px);
       font-weight: 900;
       line-height: 1.18;
       color: var(--sea-dark);
@@ -155,13 +168,18 @@
       margin-bottom: 10px;
       text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
     }
-    .cover-sub {
-      font-size: 13.5px;
+    .cover-intro {
+      background: rgba(255, 253, 246, 0.84);
+      backdrop-filter: blur(6px);
+      border: 1.6px solid rgba(13, 53, 98, 0.85);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.4px;
       font-weight: 600;
-      color: rgba(13, 53, 98, 0.86);
-      line-height: 1.55;
-      margin-bottom: 18px;
-      max-width: 340px;
+      color: var(--sea-dark);
+      line-height: 1.58;
+      margin-bottom: 14px;
+      box-shadow: 2.5px 2.5px 0 rgba(13, 53, 98, 0.16);
     }
     .start-btn {
       display: inline-flex;
@@ -171,15 +189,15 @@
       background: var(--sea-dark);
       color: #FFFFFF;
       border: 2px solid var(--sea-dark);
-      padding: 12px 24px;
-      min-height: 48px;
+      padding: 11px 24px;
+      min-height: 46px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       font-family: var(--font-sans);
       box-shadow: 0 4px 0 #071F3B, 0 10px 20px rgba(13, 53, 98, 0.22);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.18s;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s;
     }
     .start-btn:hover { background: var(--coral); }
     .start-btn:active {
@@ -202,35 +220,39 @@
 
     #octo-group {
       transform-origin: 990px 490px;
+      will-change: transform;
       animation: octoFloat 4.2s ease-in-out infinite;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .tentacle-sway-1 { transform-origin: 910px 525px; animation: tSway1 3.6s ease-in-out infinite; }
     .tentacle-sway-2 { transform-origin: 1090px 525px; animation: tSway2 4.1s ease-in-out infinite; }
-    .tentacle-grip-l { transform-origin: 890px 560px; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    .tentacle-grip-r { transform-origin: 1100px 560px; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tentacle-grip-l { transform-origin: 890px 560px; will-change: transform; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tentacle-grip-r { transform-origin: 1100px 560px; will-change: transform; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    #wave-back { animation: waveBob1 5.2s ease-in-out infinite; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-    #wave-mid { animation: waveBob2 4.3s ease-in-out infinite; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-    #wave-front { animation: waveBob3 3.7s ease-in-out infinite; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-    #sailboat { transform-origin: 585px 635px; animation: boatRock 3.8s ease-in-out infinite; transition: transform 0.7s ease; }
+    #wave-back { animation: waveBob1 5.2s ease-in-out infinite; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    #wave-mid { animation: waveBob2 4.3s ease-in-out infinite; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    #wave-front { animation: waveBob3 3.7s ease-in-out infinite; will-change: transform; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    #sailboat { transform-origin: 585px 635px; animation: boatRock 3.8s ease-in-out infinite; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
 
     #under-wave-world {
       opacity: 0;
-      transform: translateY(210px) scale(0.95);
+      will-change: transform, opacity;
+      transform: translateY(200px) scale(0.95);
       transform-origin: 900px 680px;
-      transition: transform 0.72s cubic-bezier(0.18, 1.15, 0.34, 1), opacity 0.38s ease;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
     #curling-crests {
       opacity: 0;
-      transform: translateY(140px) scale(0.92);
+      will-change: transform, opacity;
+      transform: translateY(130px) scale(0.93);
       transform-origin: 860px 780px;
-      transition: transform 0.68s cubic-bezier(0.18, 1.2, 0.34, 1) 0.04s, opacity 0.35s ease;
+      transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.03s, opacity 0.4s ease;
     }
     #flying-fish-group {
       opacity: 0;
-      transform: translate(-60px, 170px) rotate(-22deg) scale(0.8);
-      transition: transform 0.78s cubic-bezier(0.18, 1.18, 0.36, 1) 0.06s, opacity 0.38s ease 0.06s;
+      will-change: transform, opacity;
+      transform: translate(-55px, 160px) rotate(-20deg) scale(0.82);
+      transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, opacity 0.42s ease 0.05s;
     }
 
     #cover-stage.peek #wave-front { transform: translateY(14px) rotate(0.8deg); }
@@ -238,18 +260,18 @@
     #cover-stage.peek .tentacle-grip-l { transform: translateY(-18px) rotate(8deg); }
     #cover-stage.peek .tentacle-grip-r { transform: translateY(-22px) rotate(-9deg); }
 
-    #cover-stage.lifting #octo-group { animation: none; transform: translateY(-44px) scale(1.03) rotate(-1.5deg); }
-    #cover-stage.lifting .tentacle-grip-l { transform: translate(-18px, -76px) rotate(22deg); }
-    #cover-stage.lifting .tentacle-grip-r { transform: translate(18px, -82px) rotate(-20deg); }
-    #cover-stage.lifting #wave-front { animation: none; transform: translateY(60px) rotate(1.5deg); }
-    #cover-stage.lifting #wave-mid { animation: none; transform: translateY(32px) rotate(-1deg); }
-    #cover-stage.lifting #sailboat { animation: none; transform: translate(-45px, 16px) rotate(-12deg); }
-    #cover-stage.lifting #under-wave-world { opacity: 1; transform: translateY(0px) scale(1); }
-    #cover-stage.lifting #curling-crests { opacity: 1; transform: translateY(0px) scale(1); }
-    #cover-stage.lifting #flying-fish-group { opacity: 1; transform: translate(12px, -105px) rotate(5deg) scale(1.04); }
+    #cover-stage.lifting #octo-group { transform: translate3d(0, -42px, 0) scale(1.03) rotate(-1.2deg); }
+    #cover-stage.lifting .tentacle-grip-l { transform: translate3d(-16px, -72px, 0) rotate(20deg); }
+    #cover-stage.lifting .tentacle-grip-r { transform: translate3d(16px, -78px, 0) rotate(-18deg); }
+    #cover-stage.lifting #wave-front { transform: translate3d(0, 58px, 0) rotate(1.2deg); }
+    #cover-stage.lifting #wave-mid { transform: translate3d(0, 30px, 0) rotate(-0.8deg); }
+    #cover-stage.lifting #sailboat { transform: translate3d(-40px, 14px, 0) rotate(-10deg); }
+    #cover-stage.lifting #under-wave-world { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    #cover-stage.lifting #curling-crests { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    #cover-stage.lifting #flying-fish-group { opacity: 1; transform: translate3d(12px, -100px, 0) rotate(5deg) scale(1.04); }
 
     /* =========================================================
-       STAGE 2: COMPACT MOBILE-FIRST SURVEY WORKSPACE
+       STAGE 2: SURVEY WORKSPACE WITH SILKY ENTRANCE
        ========================================================= */
     #app-stage {
       min-height: 100vh;
@@ -258,6 +280,14 @@
       background-color: var(--cream);
       background-image: radial-gradient(rgba(13, 53, 98, 0.06) 1.1px, transparent 0);
       background-size: 20px 20px;
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      will-change: transform, opacity;
+      transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.68s ease;
+    }
+    #app-stage.ready {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
     .topbar {
@@ -291,16 +321,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .octo-mini {
-      width: 23px;
-      height: 23px;
+    .youlai-mini {
+      background: var(--sea-dark);
+      color: var(--sun);
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
       border-radius: 6px;
-      background: var(--coral);
-      border: 1.5px solid var(--sea-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12.5px;
       flex-shrink: 0;
     }
     .step-badge {
@@ -336,7 +363,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
     }
     .sec-pill.active {
       background: var(--sea-dark);
@@ -359,33 +386,15 @@
       height: 100%;
       width: 8%;
       background: linear-gradient(90deg, var(--sea-bright), var(--coral));
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .container {
       max-width: 620px;
       margin: 0 auto;
-      padding: 10px 12px 16px;
+      padding: 11px 12px 16px;
     }
 
-    /* Official Survey Intro Card (导语) */
-    .intro-box {
-      background: linear-gradient(135deg, #FFFDF4 0%, #FFF6E3 100%);
-      border: 1.5px solid var(--sea-dark);
-      border-radius: 11px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--ink-soft);
-      box-shadow: 2px 2px 0 rgba(13, 53, 98, 0.12);
-    }
-    .intro-box strong {
-      color: var(--sea-dark);
-      font-weight: 800;
-    }
-
-    /* Compact Section Header Banner */
     .section-banner {
       display: flex;
       align-items: center;
@@ -395,7 +404,7 @@
       color: #FFF;
       padding: 6px 11px;
       border-radius: 9px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .sec-tag {
       background: var(--sun);
@@ -416,26 +425,13 @@
       white-space: nowrap;
     }
 
-    /* Micro Science Tip */
-    .science-tip {
-      background: #FFF9E2;
-      border: 1.5px dashed #C79A1B;
-      border-radius: 9px;
-      padding: 7px 10px;
-      margin-bottom: 8px;
-      font-size: 11.8px;
-      line-height: 1.45;
-      color: var(--sea-dark);
-    }
-
-    /* Question Card */
     .q-card {
       background: var(--cream-card);
       border: 1.8px solid var(--sea-dark);
       border-radius: 14px;
       padding: 13px 12px 14px;
       box-shadow: 3px 3px 0 var(--sea-dark);
-      animation: popIn 0.22s ease;
+      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .q-meta {
       display: flex;
@@ -465,15 +461,15 @@
       animation: headShake 0.34s ease;
     }
     .q-title {
-      font-size: 15.5px;
+      font-size: 15.2px;
       font-weight: 800;
-      line-height: 1.38;
+      line-height: 1.4;
       color: var(--sea-dark);
       margin-bottom: 10px;
     }
 
     /* =========================================================
-       COMPACT SINGLE-SELECT & 2x2 GRADE GRID
+       COMPACT SINGLE-SELECT & 2x2 GRID
        ========================================================= */
     .opt-list {
       display: flex;
@@ -517,23 +513,18 @@
       font-size: 15px;
       flex-shrink: 0;
     }
-    .opt-btn.selected .opt-icon {
-      background: var(--sun);
-    }
-    .opt-main {
-      flex: 1;
-      min-width: 0;
-    }
+    .opt-btn.selected .opt-icon { background: var(--sun); }
+    .opt-main { flex: 1; min-width: 0; }
     .opt-lbl {
       font-size: 13.5px;
       font-weight: 800;
       color: var(--ink);
-      line-height: 1.3;
+      line-height: 1.32;
     }
     .opt-sub {
-      font-size: 11.5px;
+      font-size: 11.4px;
       color: var(--ink-soft);
-      line-height: 1.32;
+      line-height: 1.34;
       margin-top: 2px;
     }
     .opt-radio {
@@ -591,39 +582,36 @@
     .cart-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
       flex: 1;
     }
     .cart-emoji {
       font-size: 15px;
-      width: 24px;
+      width: 22px;
       text-align: center;
       flex-shrink: 0;
     }
-    .cart-text {
-      min-width: 0;
-      flex: 1;
-    }
+    .cart-text { min-width: 0; flex: 1; }
     .cart-name {
-      font-size: 13.5px;
+      font-size: 13.3px;
       font-weight: 800;
       color: var(--ink);
-      line-height: 1.28;
+      line-height: 1.3;
     }
     .cart-desc {
       font-size: 11.2px;
       color: var(--ink-soft);
-      line-height: 1.3;
+      line-height: 1.32;
       margin-top: 1.5px;
     }
     .cart-pill {
-      padding: 3px 8px;
+      padding: 2.5px 7.5px;
       border-radius: 999px;
-      border: 1.5px solid var(--sea-dark);
+      border: 1.4px solid var(--sea-dark);
       background: #FFF;
       color: var(--sea-dark);
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 800;
       white-space: nowrap;
       flex-shrink: 0;
@@ -633,13 +621,12 @@
       color: #FFF;
     }
 
-    /* Compact Shopping Cart Dock */
     .cart-dock {
       margin-top: 9px;
       background: var(--sea-dark);
       color: #FFF;
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 7.5px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -651,7 +638,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.8px;
       font-weight: 800;
     }
     .cart-cnt {
@@ -669,51 +656,48 @@
       gap: 4px;
     }
     .cart-chip {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       padding: 2px 7px;
-      font-size: 11px;
+      font-size: 10.8px;
       color: #FFF;
     }
 
-    /* Custom "其他" inline input */
     .other-input-wrap {
       margin-top: 8px;
       display: none;
     }
-    .other-input-wrap.show {
-      display: block;
-    }
+    .other-input-wrap.show { display: block; }
     .text-input {
       width: 100%;
       border: 1.6px solid var(--sea-dark);
       border-radius: 9px;
       padding: 8px 11px;
       font-family: var(--font-sans);
-      font-size: 15px; /* >=15px prevents iOS zoom */
+      font-size: 15px;
       background: #FFFDF9;
       color: var(--ink);
       outline: none;
     }
     .text-input:focus {
       background: #FFF;
-      box-shadow: 0 0 0 2px rgba(47, 128, 237, 0.2);
+      box-shadow: 0 0 0 2px rgba(47, 128, 237, 0.18);
     }
 
     .flying-orb {
       position: fixed;
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: var(--sun);
       border: 1.5px solid var(--sea-dark);
       z-index: 999;
       pointer-events: none;
-      transition: transform 0.38s cubic-bezier(0.2, 0.85, 0.35, 1), opacity 0.38s ease;
+      transition: transform 0.36s cubic-bezier(0.2, 0.85, 0.35, 1), opacity 0.36s ease;
     }
 
     /* =========================================================
-       COMPACT 5-POINT LIKERT SCALE (李克特五分题单屏排布)
+       CLEAN 5-POINT LIKERT SCALE (无单行分数冗余文字，换行清爽)
        ========================================================= */
     .likert-legend {
       display: flex;
@@ -721,38 +705,26 @@
       font-size: 11px;
       color: var(--ink-soft);
       background: var(--cream-muted);
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 7px;
       margin-bottom: 8px;
       font-weight: 700;
     }
     .likert-item {
-      padding: 7px 0;
+      padding: 8px 0;
       border-bottom: 1px dashed var(--line);
     }
     .likert-item:last-of-type {
       border-bottom: none;
       padding-bottom: 2px;
     }
-    .likert-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
     .likert-q {
-      font-size: 13px;
+      display: block;
+      font-size: 13.2px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.35;
-    }
-    .likert-val-txt {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--sea-mid);
-      white-space: nowrap;
-      flex-shrink: 0;
+      line-height: 1.42;
+      margin-bottom: 6px;
     }
     .likert-bar {
       display: grid;
@@ -838,7 +810,7 @@
 
     textarea.area-input {
       width: 100%;
-      min-height: 72px;
+      min-height: 70px;
       border: 1.6px solid var(--sea-dark);
       border-radius: 10px;
       padding: 9px 11px;
@@ -849,15 +821,14 @@
       resize: vertical;
       outline: none;
     }
-    .field-block {
-      margin-top: 10px;
-    }
+    .field-block { margin-top: 12px; }
     .field-label {
       display: block;
-      font-size: 12.5px;
+      font-size: 12.8px;
       font-weight: 800;
       color: var(--sea-dark);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
     .field-hint {
       font-size: 11px;
@@ -902,10 +873,7 @@
       color: #FFF;
       box-shadow: 2.5px 2.5px 0 var(--sea-dark);
     }
-    .btn-ghost {
-      background: #FFF;
-      color: var(--sea-dark);
-    }
+    .btn-ghost { background: #FFF; color: var(--sea-dark); }
     .err-msg {
       display: none;
       margin-top: 7px;
@@ -915,7 +883,7 @@
     }
 
     /* =========================================================
-       STAGE 3: COMPLETION ANIMATION, PORTRAIT & RESTRAINED FAQS
+       STAGE 3: ANIMATED KID PORTRAIT (左图动效+右文) & COLLAPSIBLE FAQS
        ========================================================= */
     #celebrate-overlay {
       display: none;
@@ -933,21 +901,21 @@
     }
     #celebrate-overlay.show { display: flex; }
     .celeb-octo {
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       border-radius: 24px;
       background: var(--sun);
       border: 2.5px solid #FFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 44px;
+      font-size: 42px;
       margin-bottom: 14px;
       animation: octoJump 0.62s cubic-bezier(0.2, 1.4, 0.4, 1) infinite alternate;
       box-shadow: 0 10px 26px rgba(0,0,0,0.32);
     }
     .celeb-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       letter-spacing: 0.02em;
     }
@@ -969,7 +937,7 @@
       background: #FFFDF8;
       border: 2px solid var(--sea-dark);
       border-radius: 15px;
-      padding: 16px 15px 18px;
+      padding: 15px 14px 17px;
       box-shadow: 4px 5px 0 var(--sea-dark);
       animation: printOut 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -977,8 +945,8 @@
       background: linear-gradient(135deg, #FFF8DC 0%, #FFF1EC 100%);
       border: 1.6px solid var(--sea-dark);
       border-radius: 11px;
-      padding: 12px 13px;
-      margin-bottom: 14px;
+      padding: 11px 12px;
+      margin-bottom: 13px;
     }
     .thanks-badge {
       display: inline-flex;
@@ -990,86 +958,97 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
     .thanks-copy {
-      font-size: 13.2px;
+      font-size: 12.8px;
       font-weight: 700;
       color: var(--sea-dark);
       line-height: 1.58;
     }
 
-    /* Preliminary Digital Literacy Portrait (克制精致字号) */
-    .portrait-box {
+    /* Left Animated Kid + Right Abstract Portrait */
+    .portrait-split {
       background: #FFFFFF;
       border: 1.5px solid var(--line);
-      border-radius: 11px;
-      padding: 12px 13px;
+      border-radius: 12px;
+      padding: 12px;
       margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .kid-anim-box {
+      width: 104px;
+      height: 112px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #FFF7D6 0%, #EBF4FF 100%);
+      border: 1.5px solid var(--sea-dark);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .kid-svg {
+      width: 96px;
+      height: 104px;
+      display: block;
+    }
+    .kid-body-bob {
+      transform-origin: 60px 85px;
+      animation: kidBob 2.6s ease-in-out infinite;
+    }
+    .kid-arm-wave {
+      transform-origin: 80px 72px;
+      animation: kidWave 2.1s ease-in-out infinite;
+    }
+    .kid-bulb-glow {
+      transform-origin: 96px 34px;
+      animation: bulbPulse 1.9s ease-in-out infinite;
+    }
+    .kid-eye-blink {
+      transform-origin: 56px 49px;
+      animation: eyeBlink 3.8s infinite;
+    }
+
+    .portrait-right {
+      flex: 1;
+      min-width: 0;
     }
     .portrait-kicker {
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 800;
       color: var(--coral);
       margin-bottom: 3px;
     }
     .portrait-stage {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--sea-dark);
-      margin-bottom: 4px;
+      line-height: 1.32;
+      margin-bottom: 5px;
     }
     .portrait-desc {
-      font-size: 12.2px;
+      font-size: 12px;
       color: var(--ink-soft);
-      line-height: 1.52;
-      margin-bottom: 10px;
-    }
-    .dim-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .dim-row {
-      display: grid;
-      grid-template-columns: 74px 1fr 32px;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-    }
-    .dim-lbl {
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .dim-track {
-      height: 7px;
-      background: var(--cream-muted);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #E3DAC6;
-    }
-    .dim-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--sea-mid), var(--sea-bright));
-      border-radius: 999px;
-    }
-    .dim-score {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--sea-dark);
-      text-align: right;
+      line-height: 1.55;
     }
 
-    /* 3 Concise FAQs (克制字号，不抢视觉) */
+    /* Collapsible FAQs (默认收起，点击展开) */
     .faq-section-title {
-      font-size: 12.8px;
+      font-size: 12.6px;
       font-weight: 800;
       color: var(--sea-dark);
       margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+    }
+    .faq-section-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
     }
     .faq-list {
       display: flex;
@@ -1080,19 +1059,61 @@
       background: #FFFFFF;
       border: 1.4px solid var(--line);
       border-radius: 10px;
-      padding: 9px 11px;
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .faq-item.open {
+      border-color: var(--sea-dark);
+    }
+    .faq-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
     }
     .faq-q {
-      font-size: 12.5px;
+      font-size: 12.4px;
       font-weight: 800;
       color: var(--sea-dark);
       line-height: 1.42;
-      margin-bottom: 4px;
+      flex: 1;
+    }
+    .faq-action {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--sea-mid);
+      background: var(--sea-soft);
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .faq-item.open .faq-action {
+      background: var(--sea-dark);
+      color: var(--sun);
+    }
+    .faq-a-wrap {
+      display: none;
+      padding: 0 11px 10px;
+      border-top: 1px dashed var(--line);
+    }
+    .faq-item.open .faq-a-wrap {
+      display: block;
+      animation: popIn 0.2s ease;
     }
     .faq-a {
+      padding-top: 8px;
       font-size: 11.8px;
       color: var(--ink-soft);
-      line-height: 1.52;
+      line-height: 1.56;
     }
 
     .meta-footer {
@@ -1114,45 +1135,69 @@
     @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes cartBump { 0% { transform: scale(1); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
     @keyframes headShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-    @keyframes printOut { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes printOut { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes octoJump { from { transform: translateY(0) scale(1) rotate(-4deg); } to { transform: translateY(-12px) scale(1.05) rotate(4deg); } }
     @keyframes confettiFall {
       0% { transform: translateY(0) rotate(0deg); opacity: 1; }
       100% { transform: translateY(105vh) rotate(540deg); opacity: 0.15; }
     }
+    @keyframes kidBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1.2deg); }
+    }
+    @keyframes kidWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+    @keyframes bulbPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
 
     @media (max-width: 640px) {
-      .cover-nav { padding: 14px 16px 0; }
+      .cover-nav { padding: 12px 15px 0; }
       .cover-main {
         align-items: flex-start;
-        padding: 18px 18px 0;
+        padding: 12px 16px 0;
       }
       .cover-copy {
         max-width: 100%;
         padding-bottom: 0;
       }
-      .cover-title { font-size: 28px; margin-bottom: 8px; }
-      .cover-sub { font-size: 13px; margin-bottom: 16px; max-width: 92%; }
+      .cover-title { font-size: 25px; margin-bottom: 8px; }
+      .cover-intro {
+        font-size: 11.8px;
+        line-height: 1.52;
+        padding: 9px 11px;
+        margin-bottom: 12px;
+      }
       .start-btn {
         width: 100%;
-        max-width: 256px;
-        padding: 12px 20px;
-        font-size: 14.5px;
+        max-width: 242px;
+        padding: 11px 18px;
+        min-height: 44px;
+        font-size: 14px;
       }
       .sec-sub { display: none; }
+      .kid-anim-box { width: 92px; height: 104px; }
+      .kid-svg { width: 86px; height: 96px; }
     }
   </style>
 </head>
 <body>
 
   <!-- =========================================================
-       STAGE 1: PAPERCUT OCTOPUS COVER (清爽无冗余标语)
+       STAGE 1: PAPERCUT OCTOPUS COVER (Youlai品牌 + 导语直接展示在封面)
        ========================================================= -->
   <section id="cover-stage">
     <div class="cover-nav">
       <div class="cover-brand">
-        <span class="cover-brand-pill">AI.EDU</span>
-        <span>少儿AI课程教研团队</span>
+        <span class="cover-brand-pill">Youlai</span>
+        <span>少儿AI教育教研</span>
       </div>
       <span class="cover-duration">⏱ 约 2 分钟</span>
     </div>
@@ -1161,7 +1206,9 @@
       <div class="cover-copy">
         <span class="cover-kicker">3–6 年级家长调研</span>
         <h1 class="cover-title">少儿AI数字素养<br>学情诊断</h1>
-        <p class="cover-sub">了解孩子当前的数字素养、思维习惯与家庭教育现状，为孩子匹配适合的学习方案。</p>
+        <div class="cover-intro">
+          你好，欢迎参与本次少儿AI教育学情调研。本调研由 Youlai 少儿AI教研团队设计，旨在了解孩子当前的数字素养、思维习惯与家庭教育现状，问卷数据将用于课程体系打磨、学习分层与个性化学习方案设计，严格保密。感谢您支持我们的教研工作。
+        </div>
         <div>
           <button type="button" class="start-btn" id="lift-wave-btn">
             <span>🐙 掀开海浪 · 开始诊断</span>
@@ -1322,22 +1369,22 @@
   </div>
 
   <!-- =========================================================
-       STAGE 2: SURVEY WORKSPACE (纯家长端，无任何后台入口)
+       STAGE 2: SURVEY WORKSPACE
        ========================================================= -->
   <div id="app-stage">
     <header class="topbar">
       <div class="topbar-row1">
         <div class="app-title">
-          <span class="octo-mini">🐙</span>
+          <span class="youlai-mini">Youlai</span>
           <span class="txt">少儿AI数字素养学情诊断</span>
         </div>
-        <span class="step-badge mono" id="step-pill">01 / 13</span>
+        <span class="step-badge mono" id="step-pill">01 / 12</span>
       </div>
       <div class="section-tabs" id="section-tabs">
         <div class="sec-pill active" data-sec="1">① 基础学情</div>
         <div class="sec-pill" data-sec="2">② 习惯前提</div>
-        <div class="sec-pill" data-sec="3">③ 素养方向</div>
-        <div class="sec-pill" data-sec="4">④ 课堂排期</div>
+        <div class="sec-pill" data-sec="3">③ 素养提升</div>
+        <div class="sec-pill" data-sec="4">④ 课堂期望</div>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </header>
@@ -1347,38 +1394,104 @@
         <div id="question-mount"></div>
       </div>
 
-      <!-- Streamlined Post-Submission Result & 3 FAQs -->
+      <!-- Post-Submission Result: Left Animated Kid + Right Abstract Portrait + Collapsible FAQs -->
       <div id="result-view">
         <div class="result-card">
           <div class="official-thanks">
-            <span class="thanks-badge">✓ 学情诊断已提交</span>
+            <span class="thanks-badge">✓ 调研已提交</span>
             <p class="thanks-copy">
-              感谢您完成学情诊断！教研团队将基于您填写信息，综合评估孩子当前数字素养情况，并匹配适合的课程阶段。
+              感谢您完成本次学情调研！Youlai 教研团队将结合您的反馈，综合评估孩子们当前的数字素养现状，以此打磨并设计更契合孩子成长需求的少儿 AI 课程。
             </p>
           </div>
 
-          <!-- 孩子当前数字素养初步画像 -->
-          <div class="portrait-box">
-            <div class="portrait-kicker">📊 孩子当前数字素养初步画像</div>
-            <h2 class="portrait-stage" id="pt-stage">素养探索起步期</h2>
-            <p class="portrait-desc" id="pt-desc"></p>
-            <div class="dim-bars" id="pt-bars"></div>
+          <!-- 左图动态探索小孩 + 右侧抽象初步画像（无具体分数条） -->
+          <div class="portrait-split">
+            <div class="kid-anim-box" aria-hidden="true">
+              <svg class="kid-svg" viewBox="0 0 120 130">
+                <!-- Sparkling Idea Bulb -->
+                <g class="kid-bulb-glow">
+                  <circle cx="96" cy="34" r="13" fill="#FFE680" opacity="0.55" />
+                  <path d="M96,23 C90,23 86,27.5 86,33 C86,36.8 88.5,39.5 90.5,41.5 L90.5,45 L101.5,45 L101.5,41.5 C103.5,39.5 106,36.8 106,33 C106,27.5 102,23 96,23 Z" fill="#F6CF46" stroke="#0D3562" stroke-width="2.2" />
+                  <rect x="92" y="45" width="8" height="3.5" rx="1.5" fill="#0D3562" />
+                  <line x1="96" y1="14" x2="96" y2="18" stroke="#E8552E" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="109" y1="21" x2="106" y2="24" stroke="#E8552E" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="83" y1="21" x2="86" y2="24" stroke="#E8552E" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+
+                <!-- Animated Explorer Kid -->
+                <g class="kid-body-bob">
+                  <!-- Backpack -->
+                  <rect x="26" y="72" width="16" height="28" rx="7" fill="#E8552E" stroke="#0D3562" stroke-width="2.4" />
+                  <!-- Waving Right Arm pointing toward idea -->
+                  <g class="kid-arm-wave">
+                    <path d="M74,76 Q89,67 93,55" fill="none" stroke="#2F80ED" stroke-width="9" stroke-linecap="round" />
+                    <path d="M74,76 Q89,67 93,55" fill="none" stroke="#0D3562" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="94" cy="53" r="5" fill="#FFE2C8" stroke="#0D3562" stroke-width="2.2" />
+                  </g>
+                  <!-- Torso / Sweater -->
+                  <path d="M36,75 C36,66 76,66 76,75 L80,112 L32,112 Z" fill="#2F80ED" stroke="#0D3562" stroke-width="2.5" stroke-linejoin="round" />
+                  <circle cx="56" cy="91" r="7" fill="#F6CF46" stroke="#0D3562" stroke-width="2" />
+                  <!-- Left Arm -->
+                  <path d="M38,78 Q28,90 34,102" fill="none" stroke="#2F80ED" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="35" cy="103" r="4.8" fill="#FFE2C8" stroke="#0D3562" stroke-width="2.2" />
+                  <!-- Head -->
+                  <circle cx="56" cy="48" r="22" fill="#FFE2C8" stroke="#0D3562" stroke-width="2.5" />
+                  <!-- Explorer Cap & Hair -->
+                  <path d="M33,43 C34,25 78,25 79,43 Z" fill="#F6CF46" stroke="#0D3562" stroke-width="2.5" />
+                  <path d="M54,32 L85,37 C87,38 86,42 82,42 L52,41 Z" fill="#E8552E" stroke="#0D3562" stroke-width="2.2" />
+                  <!-- Cheeks & Smile -->
+                  <circle cx="44" cy="54" r="3.4" fill="#FF9B85" opacity="0.7" />
+                  <circle cx="69" cy="54" r="3.4" fill="#FF9B85" opacity="0.7" />
+                  <g class="kid-eye-blink">
+                    <circle cx="48" cy="48" r="2.7" fill="#0D3562" />
+                    <circle cx="65" cy="48" r="2.7" fill="#0D3562" />
+                  </g>
+                  <path d="M51,56 Q56.5,61 62,56" fill="none" stroke="#0D3562" stroke-width="2.3" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="portrait-right">
+              <div class="portrait-kicker">✨ 孩子数字素养初步画像</div>
+              <h2 class="portrait-stage" id="pt-stage">好奇探索起步型</h2>
+              <p class="portrait-desc" id="pt-desc"></p>
+            </div>
           </div>
 
-          <!-- 配套 3 条核心 FAQ（克制字号，提前打消顾虑） -->
-          <div class="faq-section-title">💬 家长常见疑问解答（FAQ）</div>
+          <!-- 3 条默认收起、点击“展开”查看的 FAQ -->
+          <div class="faq-section-title">
+            <span>💬 家长常见问题答疑（FAQ）</span>
+            <span class="faq-section-hint">点击展开查看</span>
+          </div>
           <div class="faq-list">
             <div class="faq-item">
-              <div class="faq-q">1. 学 AI 会不会让孩子养成依赖 AI、懒得动脑抄作业的习惯？</div>
-              <div class="faq-a">恰恰相反。课程严禁把 AI 当作“搜题答案机”，首堂课即通过“给 AI 捉虫挑错”打破盲目轻信，引导孩子先独立拆解思路、再指挥 AI 协作并核验真伪，从源头扭转伸手要答案的习惯。</div>
+              <button type="button" class="faq-toggle" aria-expanded="false">
+                <span class="faq-q">1. 学 AI 会不会让孩子养成依赖 AI 抄作业的习惯？</span>
+                <span class="faq-action">展开 ▾</span>
+              </button>
+              <div class="faq-a-wrap">
+                <div class="faq-a">恰恰相反。课程严禁把 AI 当作“搜题答案机”，首堂课即通过“给 AI 捉虫挑错”打破盲目轻信，引导孩子先独立拆解思路、再指挥 AI 协作并核验对错，从源头扭转伸手要答案的习惯。</div>
+              </div>
             </div>
+
             <div class="faq-item">
-              <div class="faq-q">2. 这门课和普通的少儿编程课（Scratch / Python）区别在哪里？</div>
-              <div class="faq-a">普通编程课侧重记忆代码语法与固定步骤；本课程聚焦 AI 时代的底层素养——问题拆解、精准提问、独立思辨、创意审美与表达落地，让孩子把真实想法打磨成解决身边问题的作品。</div>
+              <button type="button" class="faq-toggle" aria-expanded="false">
+                <span class="faq-q">2. 这门课和普通的少儿编程课区别在哪里？</span>
+                <span class="faq-action">展开 ▾</span>
+              </button>
+              <div class="faq-a-wrap">
+                <div class="faq-a">普通编程课侧重记忆代码语法与固定指令步骤；本课程聚焦 AI 时代的底层素养——问题拆解、清晰提问、独立思辨、创意审美与动手落地，让孩子把真实想法打磨成有价值的创意成果。</div>
+              </div>
             </div>
+
             <div class="faq-item">
-              <div class="faq-q">3. 孩子零基础、打字慢或没学过英语，上课能跟得上吗？</div>
-              <div class="faq-a">完全可以。3–6 年级课程采用中文自然语言与多模态交互，线下课堂配备专业教学设备与小班导师启发引导，重在培养“想清楚、问明白、敢试错”，无需编程或英语前置基础。</div>
+              <button type="button" class="faq-toggle" aria-expanded="false">
+                <span class="faq-q">3. 孩子零基础或打字慢，上课能跟得上吗？</span>
+                <span class="faq-action">展开 ▾</span>
+              </button>
+              <div class="faq-a-wrap">
+                <div class="faq-a">完全可以。3–6 年级课程采用中文自然语言与多模态交互，线下课堂配备专业教学设备与小班导师启发引导，重在培养孩子“想清楚、问明白、敢试错”，无需编程或英语基础。</div>
+              </div>
             </div>
           </div>
         </div>
@@ -1386,7 +1499,7 @@
     </main>
 
     <div class="meta-footer">
-      <span>少儿AI课程教研团队 · 调研信息严格保密</span>
+      <span>Youlai · 调研信息严格保密</span>
     </div>
 
     <div class="sticky-footer-nav" id="sticky-nav">
@@ -1472,15 +1585,13 @@
             body: JSON.stringify({ records: list, v: 1 })
           });
           if (rPost.ok) return true;
-        } catch {
-          // Try next shard
-        }
+        } catch {}
       }
       return false;
     }
 
     // =========================================================
-    // 2. COVER SVG ADAPTATION & OCTOPUS MOTION
+    // 2. COVER SVG ADAPTATION & SILKY TRANSITION TO SECTION 1
     // =========================================================
     const oceanSvg = document.getElementById('ocean-svg');
     function syncSvgViewport() {
@@ -1494,6 +1605,7 @@
     window.addEventListener('resize', syncSvgViewport);
 
     const coverEl = document.getElementById('cover-stage');
+    const appStageEl = document.getElementById('app-stage');
     const liftBtn = document.getElementById('lift-wave-btn');
     const pupils = document.querySelectorAll('.pupil');
     const eyelids = document.querySelectorAll('.eyelid');
@@ -1530,26 +1642,30 @@
       }
     }
 
+    let coverOpened = false;
     liftBtn.addEventListener('click', () => {
+      if (coverOpened) return;
+      coverOpened = true;
       navigator.vibrate?.(15);
+      window.scrollTo(0, 0);
       coverEl.classList.remove('peek');
       coverEl.classList.add('lifting');
+      // 掀浪露出海港与飞鱼后，丝滑上卷幕布并同步淡入上浮第一部分题目
       setTimeout(() => {
+        appStageEl.classList.add('ready');
         coverEl.classList.add('curtain-up');
         ensureTimerStarted();
-      }, 900);
+      }, 640);
     });
 
     // =========================================================
-    // 3. FOUR SECTIONS & COMPLETE 13-QUESTION FLOW
+    // 3. FOUR SECTIONS & STREAMLINED 12-STEP FLOW
     // =========================================================
-    const INTRO_TEXT = '你好，欢迎参与本次少儿AI教育学情调研。本调研由少儿AI课程教研团队设计，旨在了解孩子当前的数字素养、思维习惯与家庭教育现状，问卷数据将用于课程体系打磨、学习分层与个性化学习方案设计，严格保密。感谢您支持我们的教研工作。';
-
     const SECTIONS = {
       1: { code: '第一板块', name: '基础学情与兴趣方向', sub: '摸清当前起点' },
       2: { code: '第二板块', name: '使用习惯与选课前提', sub: '定位核心关切' },
-      3: { code: '第三板块', name: '核心能力与素养方向', sub: '评估五维能力' },
-      4: { code: '第四板块', name: '课堂模式与排期期望', sub: '匹配教学方案' }
+      3: { code: '第三板块', name: '素养提升与能力方向', sub: '评估五维素养' },
+      4: { code: '第四板块', name: '课堂模式与课程期望', sub: '打磨匹配课程' }
     };
 
     const state = {
@@ -1568,7 +1684,6 @@
         sec: 1,
         stepNum: 1,
         code: 'Q01 · 就读年级',
-        showIntro: true,
         title: '孩子目前就读的年级是？',
         type: 'single',
         grid2: true,
@@ -1584,7 +1699,7 @@
         sec: 1,
         stepNum: 2,
         code: 'Q02 · 兴趣偏好',
-        title: '您认为平时孩子更感兴趣的方向有哪些？（可多选）',
+        title: '平时孩子更感兴趣的方向有哪些？（可多选）',
         type: 'cart',
         grid2: true,
         max: 6,
@@ -1596,8 +1711,7 @@
           { val: 'art', icon: '🎨', label: '绘画创意' },
           { val: 'coding', icon: '🧩', label: '逻辑编程' },
           { val: 'story', icon: '📖', label: '故事创作' },
-          { val: 'unclear', icon: '🤔', label: '不太清楚', exclusive: true },
-          { val: 'other', icon: '✨', label: '其他（可填写）', isOther: true }
+          { val: 'other', icon: '✨', label: '其他（可填）', isOther: true }
         ],
         next: () => 'q3'
       },
@@ -1605,12 +1719,12 @@
         sec: 1,
         stepNum: 3,
         code: 'Q03 · AI 接触现状',
-        title: '孩子目前日常接触 AI（豆包、DeepSeek、学习机、语音助手等）更接近哪种状态？',
+        title: '孩子平时接触 AI 更接近以下哪种状态？',
         type: 'single',
         options: [
           { val: 'A', icon: '🌱', label: '基本没用过 / 刚听说', sub: '尚未独立和 AI 对话互动过' },
-          { val: 'B', icon: '📝', label: '搜题查作业 / 随便问问', sub: '作业卡壳时想查答案，或好奇随口问' },
-          { val: 'C', icon: '🎙️', label: '当成随身“语音树洞 / 玩伴”', sub: '爱语音聊天、角色扮演或连续追问' },
+          { val: 'B', icon: '📝', label: '搜题查作业 / 随便问问', sub: '卡壳时想查答案，或好奇随口问' },
+          { val: 'C', icon: '🎙️', label: '当成随身“语音树洞 / 玩伴”', sub: '喜欢语音聊天、角色扮演或连续追问' },
           { val: 'D', icon: '🛠️', label: '已尝试过自己做东西', sub: '试过让 AI 画画、编故事或做小作品' }
         ],
         next: (a) => a.q3 === 'A' ? 'q4_zero' : (a.q3 === 'D' ? 'q4_adv' : 'q4_habit')
@@ -1625,11 +1739,11 @@
         cartTitle: '已选顾虑',
         otherPlaceholder: '请补充您担心的其他问题…',
         options: [
-          { val: 'typing', icon: '⌨️', label: '打字慢或操作跟不上', sub: '担心门槛高挫伤孩子信心' },
-          { val: 'button', icon: '🤖', label: '学完只会机械点按钮', sub: '没养成独立提问与思考习惯' },
-          { val: 'eye', icon: '👀', label: '长时间盯屏幕影响视力', sub: '希望控制用屏时长与节奏' },
-          { val: 'guide', icon: '🧭', label: '大人不知如何正确引导', sub: '缺少清晰的家庭使用边界' },
-          { val: 'other', icon: '💬', label: '其他 / 暂无明显顾虑', isOther: true }
+          { val: 'typing', icon: '⌨️', label: '打字慢或操作跟不上', sub: '担心门槛高挫伤信心' },
+          { val: 'button', icon: '🤖', label: '学完只会机械点按钮', sub: '没养成提问与思考习惯' },
+          { val: 'eye', icon: '👀', label: '长时间盯屏幕伤视力', sub: '希望控制用屏时长' },
+          { val: 'guide', icon: '🧭', label: '大人不知如何引导边界', sub: '缺少家庭引导方法' },
+          { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
         ],
         next: () => 'q5'
       },
@@ -1637,17 +1751,17 @@
         sec: 2,
         stepNum: 4,
         code: 'Q04 · 使用习惯痛点',
-        title: '面对孩子日常用 AI，最让您担心的 1–2 个习惯问题是？',
+        title: '面对孩子日常用 AI，最让您担心的 1–2 个问题是？',
         type: 'cart',
         max: 2,
         cartTitle: '已选痛点',
         otherPlaceholder: '请补充其他使用痛点…',
         options: [
-          { val: 'lazy', icon: '🛋️', label: '直接要答案、不愿动脑', sub: '习惯伸手抄结果，独立思考弱化' },
-          { val: 'blind', icon: '🤡', label: '轻信 AI 胡编乱造不核验', sub: '缺乏质疑精神与信息辨别意识' },
-          { val: 'social', icon: '🫧', label: '沉迷语聊减少真人沟通', sub: '更爱跟 AI 说话，疏远同伴交流' },
-          { val: 'conflict', icon: '⚡', label: '一限制没收设备就闹情绪', sub: '单纯堵截失效，急需正向引导' },
-          { val: 'other', icon: '💬', label: '其他（可补充）', isOther: true }
+          { val: 'lazy', icon: '🛋️', label: '直接要答案、不愿动脑', sub: '习惯抄结果，独立思考弱化' },
+          { val: 'blind', icon: '🤡', label: '轻信 AI 胡编乱造不核验', sub: '缺乏质疑与辨别意识' },
+          { val: 'social', icon: '🫧', label: '沉迷语聊减少真人沟通', sub: '疏远与父母同伴的交流' },
+          { val: 'conflict', icon: '⚡', label: '一限制设备就闹情绪', sub: '单纯堵截失效，需正向引导' },
+          { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
         ],
         next: () => 'q5'
       },
@@ -1661,11 +1775,11 @@
         cartTitle: '已选卡点',
         otherPlaceholder: '请补充其他创作卡点…',
         options: [
-          { val: 'split', icon: '🧩', label: '想法大，不会拆步提需求', sub: '一句话抛给 AI，生成结果常跑偏' },
-          { val: 'break', icon: '💥', label: '遇到问题越改越乱', sub: '缺少定位问题与迭代优化的方法' },
-          { val: 'taste', icon: '🎨', label: '作品千篇一律缺个人想法', sub: '停留在模板生成，缺少二次创作' },
-          { val: 'peer', icon: '🤝', label: '在家独做缺少同伴反馈', sub: '缺少同龄伙伴互测与交流碰撞' },
-          { val: 'other', icon: '💬', label: '其他（可补充）', isOther: true }
+          { val: 'split', icon: '🧩', label: '想法大，不会拆步提需求', sub: '一句话抛给 AI，结果常跑偏' },
+          { val: 'break', icon: '💥', label: '遇到问题越改越乱', sub: '缺少定位与迭代修改方法' },
+          { val: 'taste', icon: '🎨', label: '作品千篇一律缺个人想法', sub: '停留在模板生成，缺少二创' },
+          { val: 'peer', icon: '🤝', label: '在家独做缺少同伴反馈', sub: '缺少同龄伙伴互测交流' },
+          { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
         ],
         next: () => 'q5'
       },
@@ -1673,12 +1787,12 @@
         sec: 2,
         stepNum: 5,
         code: 'Q05 · 既往科创经历',
-        title: '孩子此前是否报过编程、机器人或科技素养类课程？',
+        title: '孩子此前是否报过编程、机器人或科创类课程？',
         type: 'single',
         grid2: true,
         options: [
-          { val: 'yes', icon: '🎟️', label: '报过 / 正在学', sub: '反馈既往课程体验' },
-          { val: 'no', icon: '🌟', label: '还没报过', sub: '选择看重的选课前提' }
+          { val: 'yes', icon: '🎟️', label: '报过 / 正在学', sub: '反馈既往体验' },
+          { val: 'no', icon: '🌟', label: '还没报过', sub: '选择看重的前提' }
         ],
         next: (a) => a.q5 === 'yes' ? 'q5_pit' : 'q5_new'
       },
@@ -1692,11 +1806,11 @@
         cartTitle: '已选不足',
         otherPlaceholder: '请补充其他感受或不足…',
         options: [
-          { val: 'fake', icon: '🎭', label: '成品看似炫酷，实则老师/AI代做', sub: '看不出孩子自己真实的思考提升' },
-          { val: 'copy', icon: '🦜', label: '课堂照抄步骤，换个问题就不会', sub: '偏重机械模仿，缺少思维迁移' },
-          { val: 'dust', icon: '🕸️', label: '做一次性小玩具，回家就吃灰', sub: '与日常学习生活脱节，难延续' },
-          { val: 'fee', icon: '🔒', label: '推销大课包或退改规则不透明', sub: '试错门槛高，缺乏灵活保障' },
-          { val: 'unclear', icon: '🤔', label: '不太了解 / 感受不明显', exclusive: true },
+          { val: 'fake', icon: '🎭', label: '成品多是老师或 AI 代做', sub: '看不出孩子真实的思考提升' },
+          { val: 'copy', icon: '🦜', label: '课堂照抄步骤，换题不会', sub: '偏重机械模仿，缺少迁移' },
+          { val: 'dust', icon: '🕸️', label: '一次性小玩具，回家吃灰', sub: '与日常学习生活脱节' },
+          { val: 'fee', icon: '🔒', label: '推销大课包或退改不透明', sub: '试错门槛高，缺乏保障' },
+          { val: 'unclear', icon: '🤔', label: '不太了解', exclusive: true },
           { val: 'other', icon: '✏️', label: '其他（可填写）', isOther: true }
         ],
         next: () => 'q6_likert'
@@ -1711,11 +1825,11 @@
         cartTitle: '已选前提',
         otherPlaceholder: '请填写您看重的其他前提…',
         options: [
-          { val: 'friendly', icon: '🌱', label: '零基础友好，不挫伤孩子好奇心', sub: '循序渐进引导开口表达与动手' },
-          { val: 'real', icon: '🔍', label: '看得到真实思考变化而非代做', sub: '有清晰的修改留痕与能力评估' },
-          { val: 'teacher', icon: '👩‍🏫', label: '师资靠谱，小班能顾及每个孩子', sub: '课堂互动充分，及时启发点拨' },
-          { val: 'clear_fee', icon: '🛡️', label: '收费透明，不捆绑大额长期课包', sub: '阶段目标清晰，排期退改放心' },
-          { val: 'unclear', icon: '🤔', label: '不太了解，想先看看专业建议', exclusive: true },
+          { val: 'friendly', icon: '🌱', label: '零基础友好，不挫伤好奇心', sub: '循序渐进引导开口与动手' },
+          { val: 'real', icon: '🔍', label: '看得到真实思考变化而非代做', sub: '有清晰的修改留痕与评估' },
+          { val: 'teacher', icon: '👩‍🏫', label: '师资靠谱，小班兼顾每个孩子', sub: '课堂互动充分，及时点拨' },
+          { val: 'clear_fee', icon: '🛡️', label: '收费透明，不捆绑大额课包', sub: '阶段目标与退改规则清晰' },
+          { val: 'unclear', icon: '🤔', label: '不太了解', exclusive: true },
           { val: 'other', icon: '✏️', label: '其他（可填写）', isOther: true }
         ],
         next: () => 'q6_likert'
@@ -1724,19 +1838,17 @@
         sec: 3,
         stepNum: 7,
         code: 'Q06 · 核心能力检测',
-        science: '💡 少儿学习过程中，<strong>“会提问、会思辨”比单纯记住知识更重要</strong>。请根据孩子平时表现点选 1–5 分：',
-        title: '孩子日常思维与动手习惯符合以下描述的程度？',
+        title: '请评估孩子日常表现与以下描述的符合程度：',
         type: 'likert',
         stateKey: 'q6_likert',
         leftTxt: '1 非常不符合',
         midTxt: '3 一般',
         rightTxt: '5 非常符合',
-        labels: { 1: '不太符合', 2: '偶尔符合', 3: '一般', 4: '比较符合', 5: '非常符合' },
         items: [
-          { key: 'split', label: '1. 遇到复杂问题时，愿意试着拆解成多个小步骤进行思考' },
-          { key: 'ask', label: '2. 能够清晰地说出自己想要什么，提出有细节的问题' },
-          { key: 'verify', label: '3. 看到 AI 生成的答案，会主动怀疑并验证是否正确' },
-          { key: 'remix', label: '4. 能够结合 AI 的输出，加入自己的想法做二次创作' },
+          { key: 'split', label: '1. 遇到复杂问题时，愿意拆解成多个小步骤思考' },
+          { key: 'ask', label: '2. 能清晰说出自己想要什么，提出有细节的问题' },
+          { key: 'verify', label: '3. 看到 AI 生成的答案，会主动怀疑并验证对错' },
+          { key: 'remix', label: '4. 能结合 AI 的输出，加入自己想法做二次创作' },
           { key: 'build', label: '5. 愿意主动表达创意，并动手尝试落地实现' }
         ],
         next: () => 'q7_scene'
@@ -1745,16 +1857,16 @@
         sec: 3,
         stepNum: 8,
         code: 'Q07 · 期望培养场景',
-        title: '如果参加一期 AI 素养课，您最希望切入的 1–2 个场景是？',
+        title: '您最希望课程切入以下哪 1–2 个培养场景？',
         type: 'cart',
         max: 2,
         cartTitle: '已选培养场景',
-        otherPlaceholder: '请填写您希望孩子尝试的具体生活或学习场景…',
+        otherPlaceholder: '请填写您希望孩子尝试的具体场景…',
         options: [
-          { val: 'ask_verify', icon: '🕵️', label: '学会高质量提问与给 AI 挑错', sub: '打破盲信，养成先思考再求证的习惯' },
-          { val: 'plan', icon: '📅', label: '学习生活管理与自主规划', sub: '拆解假期任务与学习计划，提升自主性' },
-          { val: 'solve', icon: '🛠️', label: '围绕身边小痛点打磨实用作品', sub: '结合个人兴趣做出真正用得上的小成果' },
-          { val: 'express', icon: '🎤', label: '逻辑梳理与自信开口表达', sub: '清晰讲出设计思路与修改迭代过程' },
+          { val: 'ask_verify', icon: '🕵️', label: '学会高质量提问与给 AI 挑错', sub: '养成先思考、再求证的习惯' },
+          { val: 'plan', icon: '📅', label: '学习生活管理与自主规划', sub: '拆解学习计划，提升自主性' },
+          { val: 'solve', icon: '🛠️', label: '围绕身边小问题打磨实用作品', sub: '做出生活学习中真能用上的成果' },
+          { val: 'express', icon: '🎤', label: '逻辑梳理与自信开口表达', sub: '清晰讲出设计思路与改版过程' },
           { val: 'other', icon: '✍️', label: '其他场景（可自行填写）', isOther: true }
         ],
         next: () => 'q8_outcomes'
@@ -1762,22 +1874,21 @@
       q8_outcomes: {
         sec: 3,
         stepNum: 9,
-        code: 'Q08 · 学习成果画像重视度',
-        title: '在课程结束时，您对以下五维能力成果的重视程度？',
+        code: 'Q08 · 学习成果重视度',
+        title: '课程结束时，您对以下能力成果的重视程度：',
         type: 'likert',
         stateKey: 'q8_outcomes',
-        leftTxt: '1 顺其自然',
+        leftTxt: '1 一般关注',
         midTxt: '3 比较看重',
         rightTxt: '5 核心看重',
-        labels: { 1: '随缘', 2: '一般', 3: '需要', 4: '很看重', 5: '核心看重' },
         allowOtherNote: true,
-        otherNotePlaceholder: '如有其他期待的能力成果可在此补充（选填）…',
+        otherNotePlaceholder: '其他期待的能力成果（选填）…',
         items: [
-          { key: 'collab', label: '1. 学会跟 AI 协作（懂得人机分工，驾驭工具而非被替代）' },
-          { key: 'logic', label: '2. 提升逻辑拆解能力（把模糊目标拆成清晰有序的步骤）' },
-          { key: 'critical', label: '3. 培养独立思辨、不盲从 AI（看清局限，主动质疑核验）' },
-          { key: 'creative', label: '4. 激发创意表达与审美（融入个人想法做有审美的二创）' },
-          { key: 'express', label: '5. 锻炼表达与落地提升能力（复盘总结并自信展示成果）' }
+          { key: 'collab', label: '1. 学会跟 AI 协作' },
+          { key: 'logic', label: '2. 提升逻辑拆解能力' },
+          { key: 'critical', label: '3. 培养独立思辨、不盲从 AI' },
+          { key: 'creative', label: '4. 激发创意表达与审美' },
+          { key: 'express', label: '5. 锻炼表达与落地提升能力' }
         ],
         next: () => 'q9_mode'
       },
@@ -1785,53 +1896,38 @@
         sec: 4,
         stepNum: 10,
         code: 'Q09 · 课堂模式偏好',
-        title: '您认为孩子更喜欢或更适合什么样的课堂模式？',
+        title: '您认为孩子更适合什么样的课堂模式？',
         type: 'single',
         options: [
-          { val: 'pbl', icon: '🚀', label: '项目式创作课堂', sub: '围绕主题从想法拆解到成品动手创作落地' },
-          { val: 'inquiry', icon: '🧭', label: '探究试错式课堂', sub: '孩子自主提问、试错捉虫与互测改版，老师启发' },
-          { val: 'gamified', icon: '🎮', label: '趣味游戏化课堂', sub: '融合情境故事与闯关挑战，降低畏难情绪' },
-          { val: 'lecture', icon: '📖', label: '老师系统讲授为主', sub: '老师先系统讲解示范方法，再带练巩固' },
-          { val: 'match', icon: '🤝', label: '不太确定，由老师按孩子学情匹配' }
+          { val: 'pbl', icon: '🚀', label: '项目式创作课堂', sub: '围绕主题动手创作完整作品' },
+          { val: 'inquiry', icon: '🧭', label: '探究试错式课堂', sub: '自主试错探索，老师启发引导' },
+          { val: 'gamified', icon: '🎮', label: '趣味游戏化课堂', sub: '结合情境闯关互动掌握方法' },
+          { val: 'lecture', icon: '📖', label: '老师系统讲授为主', sub: '老师先讲解示范，再带练巩固' },
+          { val: 'match', icon: '🤝', label: '不太确定，看课程安排' }
         ],
-        next: () => 'q10_schedule'
+        next: () => 'q10_budget'
       },
-      q10_schedule: {
+      q10_budget: {
         sec: 4,
         stepNum: 11,
-        code: 'Q10 · 时段与接送偏好',
-        title: '若寒假或假期开设 5 天线下小班课，更方便的排期与接送是？',
-        type: 'single',
-        options: [
-          { val: 'pre_half', icon: '🌤️', label: '春节前 · 5 天半日班', sub: '仅上午或下午半天，接送灵活' },
-          { val: 'post_half', icon: '🌱', label: '春节后 · 5 天半日班', sub: '开学前收心过渡' },
-          { val: 'full_std', icon: '🍱', label: '5 天常规全日班（9:00–16:30）', sub: '含营养午餐与午休管理' },
-          { val: 'full_ext', icon: '💼', label: '5 天全日 + 早晚延时看护（8:15–18:30）', sub: '适配双职工上下班接送时间' },
-          { val: 'weekend', icon: '🗓️', label: '更倾向平时周末分散上课', sub: '每周固定半天循序渐进' }
-        ],
-        next: () => 'q11_budget'
-      },
-      q11_budget: {
-        sec: 4,
-        stepNum: 12,
-        code: 'Q11 · 课程预算预期',
-        title: '5 天线下精品小班（含设备教具与阶段能力评估），您的心理合理预算是？',
+        code: 'Q10 · 课程预算预期',
+        title: '5 天线下精品小班，您的心理合理预算是？',
         type: 'ticket',
         options: [
-          { val: '1000-1600', price: '¥1,000–1,600', note: '基础入门体验档' },
-          { val: '1600-2200', price: '¥1,600–2,200', note: '大众素养品质档' },
-          { val: '2200-2800', price: '¥2,200–2,800', note: '深度实战小班档' },
-          { val: '2800-4000', price: '¥2,800–4,000', note: '高配双师陪跑档' }
+          { val: '1000-1600', price: '¥1,000–1,600', note: '基础入门档' },
+          { val: '1600-2200', price: '¥1,600–2,200', note: '品质素养档' },
+          { val: '2200-2800', price: '¥2,200–2,800', note: '深度实战档' },
+          { val: '2800-4000', price: '¥2,800–4,000', note: '高配双师档' }
         ],
-        next: () => 'q12_closing'
+        next: () => 'q11_closing'
       },
-      q12_closing: {
+      q11_closing: {
         sec: 4,
-        stepNum: 13,
-        code: 'Q12 & Q13 · 学情补充与疑问（选填）',
-        title: '最后，补充您关心的细节或对少儿 AI 课程的疑问',
+        stepNum: 12,
+        code: 'Q11 · 补充与疑问（选填）',
+        title: '补充您关心的细节或对少儿 AI 课程的想法',
         type: 'closing',
-        tags: ['希望看孩子真实变化', '最怕三分钟热度', '关注小班师生比', '接送时间需匹配', '想先体验试听'],
+        tags: ['希望看孩子真实变化', '担心三分钟热度', '关注小班师生比', '希望贴近日常学习'],
         next: () => 'SUBMIT'
       }
     };
@@ -1849,8 +1945,8 @@
       const r2 = toEl.getBoundingClientRect();
       const orb = document.createElement('div');
       orb.className = 'flying-orb';
-      orb.style.left = `${r1.left + r1.width / 2 - 8}px`;
-      orb.style.top = `${r1.top + r1.height / 2 - 8}px`;
+      orb.style.left = `${r1.left + r1.width / 2 - 7.5}px`;
+      orb.style.top = `${r1.top + r1.height / 2 - 7.5}px`;
       document.body.appendChild(orb);
       requestAnimationFrame(() => {
         const dx = (r2.left + 26) - (r1.left + r1.width / 2);
@@ -1863,7 +1959,7 @@
         toEl.classList.remove('bump');
         void toEl.offsetWidth;
         toEl.classList.add('bump');
-      }, 390);
+      }, 370);
     }
 
     function updateSectionPills(activeSec) {
@@ -1880,7 +1976,7 @@
       const node = NODES[id];
       stepStartMs = Date.now();
 
-      const totalSteps = 13;
+      const totalSteps = 12;
       document.getElementById('step-pill').textContent = `${String(node.stepNum).padStart(2, '0')} / ${totalSteps}`;
       document.getElementById('progress-fill').style.width = `${Math.min(96, Math.round((node.stepNum / totalSteps) * 100))}%`;
       updateSectionPills(node.sec);
@@ -1888,16 +1984,14 @@
       const secInfo = SECTIONS[node.sec];
       let badgeTxt = '点选即进下一题';
       if (node.type === 'cart') badgeTxt = node.max >= 6 ? '可多选' : `可选 1–${node.max} 项`;
-      else if (node.type === 'likert') badgeTxt = '点选 1–5 分';
+      else if (node.type === 'likert') badgeTxt = '点选 1–5';
       else if (node.type === 'closing') badgeTxt = '选填 · 可直接提交';
 
       mountEl.innerHTML = `
-        ${node.showIntro ? `<div class="intro-box">${INTRO_TEXT}</div>` : ''}
         <div class="section-banner">
           <div><span class="sec-tag">${secInfo.code}</span><span class="sec-name">${secInfo.name}</span></div>
           <span class="sec-sub">${secInfo.sub}</span>
         </div>
-        ${node.science ? `<div class="science-tip">${node.science}</div>` : ''}
         <section class="q-card">
           <div class="q-meta">
             <span class="q-code">${node.code}</span>
@@ -1932,7 +2026,7 @@
             state.answers[id] = o.val;
             list.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected'));
             btn.classList.add('selected');
-            setTimeout(() => advance(id, node), 180);
+            setTimeout(() => advance(id, node), 170);
           });
           list.appendChild(btn);
         });
@@ -2049,10 +2143,7 @@
           const renderRow = () => {
             const val = bucket[it.key] || 3;
             row.innerHTML = `
-              <div class="likert-head">
-                <span class="likert-q">${it.label}</span>
-                <span class="likert-val-txt">${val}分 · ${node.labels[val]}</span>
-              </div>
+              <span class="likert-q">${it.label}</span>
               <div class="likert-bar">
                 ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="lk-btn ${n <= val ? 'active' : ''} ${n === 5 && val === 5 ? 'top5' : ''}" data-n="${n}">${n}</button>`).join('')}
               </div>
@@ -2073,7 +2164,7 @@
 
         if (node.allowOtherNote) {
           const wrap = document.createElement('div');
-          wrap.style.marginTop = '9px';
+          wrap.style.marginTop = '10px';
           const inp = document.createElement('input');
           inp.type = 'text';
           inp.className = 'text-input';
@@ -2098,24 +2189,23 @@
             state.answers[id] = o.val;
             grid.querySelectorAll('.ticket-card').forEach(x => x.classList.remove('selected'));
             btn.classList.add('selected');
-            setTimeout(() => advance(id, node), 180);
+            setTimeout(() => advance(id, node), 170);
           });
           grid.appendChild(btn);
         });
         bodyEl.appendChild(grid);
 
       } else if (node.type === 'closing') {
-        // Q12: 关心的细节/学情补充 + 微信号
         const lbl1 = document.createElement('label');
         lbl1.className = 'field-label';
-        lbl1.innerHTML = '1. 您最关心的课程细节或孩子学情补充 <span class="field-hint">（选填）</span>';
+        lbl1.innerHTML = '1. 您最关心的课程细节或孩子日常学情补充 <span class="field-hint">（选填）</span>';
         bodyEl.appendChild(lbl1);
 
         const tagRow = document.createElement('div');
         tagRow.className = 'tag-row';
         const ta1 = document.createElement('textarea');
         ta1.className = 'area-input';
-        ta1.placeholder = '可点选上方标签，或简短描述孩子的性格与学习情况…';
+        ta1.placeholder = '可点选上方标签，或简短写下孩子的学习习惯与期待…';
         ta1.value = state.answers.q12_detail || '';
         ta1.addEventListener('input', e => { state.answers.q12_detail = e.target.value; });
 
@@ -2133,36 +2223,20 @@
         bodyEl.appendChild(tagRow);
         bodyEl.appendChild(ta1);
 
-        // 微信号选填
-        const wxBlock = document.createElement('div');
-        wxBlock.className = 'field-block';
-        wxBlock.innerHTML = `<label class="field-label" for="wx-input">2. 如需匹配结果通知可留微信号 <span class="field-hint">（选填，仅用于一对一发送学情建议，严格保密）</span></label>`;
-        const wxInp = document.createElement('input');
-        wxInp.id = 'wx-input';
-        wxInp.type = 'text';
-        wxInp.className = 'text-input';
-        wxInp.placeholder = '请输入您的微信号或手机号（选填）';
-        wxInp.value = state.answers.q12_wechat || '';
-        wxInp.addEventListener('input', e => { state.answers.q12_wechat = e.target.value; });
-        wxBlock.appendChild(wxInp);
-        bodyEl.appendChild(wxBlock);
-
-        // Q13: 其他疑问与想法
         const q13Block = document.createElement('div');
         q13Block.className = 'field-block';
-        q13Block.innerHTML = `<label class="field-label" for="q13-input">3. 对于少儿 AI 课程，您还有什么其他疑问或想法？ <span class="field-hint">（选填）</span></label>`;
+        q13Block.innerHTML = `<label class="field-label" for="q13-input">2. 对于少儿 AI 课程，您还有什么其他疑问或想法？ <span class="field-hint">（选填）</span></label>`;
         const ta2 = document.createElement('textarea');
         ta2.id = 'q13-input';
         ta2.className = 'area-input';
-        ta2.style.minHeight = '64px';
-        ta2.placeholder = '例如对教学内容、硬件使用或培养目标的任何疑问…';
+        ta2.style.minHeight = '66px';
+        ta2.placeholder = '例如对教学方式、培养方向或课堂设计的任何疑问与建议…';
         ta2.value = state.answers.q13_questions || '';
         ta2.addEventListener('input', e => { state.answers.q13_questions = e.target.value; });
         q13Block.appendChild(ta2);
         bodyEl.appendChild(q13Block);
       }
 
-      // Sticky Bottom Bar
       stickyInner.innerHTML = '';
       const needNext = node.type !== 'single' && node.type !== 'ticket';
       if (state.history.length === 1 && !needNext) {
@@ -2186,7 +2260,7 @@
           next.type = 'button';
           next.className = 'btn btn-primary';
           next.id = 'next-step-btn';
-          next.textContent = id === 'q12_closing' ? '✨ 完成并查看学情画像' : '下一题 ➔';
+          next.textContent = id === 'q11_closing' ? '✨ 提交并查看初步画像' : '下一题 ➔';
           next.addEventListener('click', () => advance(id, node));
           stickyInner.appendChild(next);
         } else {
@@ -2219,11 +2293,20 @@
     }
 
     // =========================================================
-    // 5. SUBMISSION, PORTRAIT COMPUTATION & CONFETTI
+    // 5. COLLAPSIBLE FAQ INTERACTION & ABSTRACT PORTRAIT
     // =========================================================
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.querySelector('.faq-action').textContent = isOpen ? '收起 ▴' : '展开 ▾';
+      });
+    });
+
     function spawnPaperConfetti() {
       const colors = ['#F6CF46', '#E8552E', '#2F80ED', '#FFFDF6', '#FF9F1C'];
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 22; i++) {
         const c = document.createElement('div');
         c.className = 'confetti-piece';
         c.style.left = `${Math.random() * 100}vw`;
@@ -2238,7 +2321,7 @@
 
     function gradeQuality(durationSeconds) {
       if (durationSeconds < 20) return 'invalid';
-      if (durationSeconds >= 45 || (durationSeconds >= 30 && state.likertTouched)) return 'high';
+      if (durationSeconds >= 40 || (durationSeconds >= 28 && state.likertTouched)) return 'high';
       return 'suspect';
     }
 
@@ -2248,54 +2331,33 @@
 
       const stageProfiles = {
         A: {
-          title: '数字启蒙破冰型（零接触高可塑阶段）',
-          desc: '孩子尚未形成“伸手找AI要答案”的不良依赖，正处于建立正确人机协作边界的黄金起点，适合从开口提问与趣味捉虫破冰切入。'
+          title: '好奇萌芽 · 零接触可塑型',
+          desc: '孩子对智能工具尚处好奇观望阶段，没有形成“伸手要答案”的依赖习惯，正是建立健康人机协作意识与开口提问习惯的理想起点。'
         },
         B: {
-          title: '思维审辨塑形型（需防代劳转为主动思考）',
-          desc: '孩子已熟悉基础问答操作，当前核心在于将“被动查答案”扭转为“先拆解思路、再指挥AI并核验对错”，强化独立思辨力。'
+          title: '思维塑形 · 审辨引导型',
+          desc: '孩子已具备初步的日常问答经验，现阶段适合通过趣味思辨与问题拆解引导，把“被动查结果”逐步转化为“主动思考与求证”。'
         },
         C: {
-          title: '表达互动活跃型（适合引导向结构化创作）',
-          desc: '孩子具备良好的语言互动意愿与好奇心，适合把发散的对话兴趣引导为有目标、有规则的主题作品创作与同伴交流。'
+          title: '表达活跃 · 创意转化型',
+          desc: '孩子拥有良好的语言互动意愿与想象力，非常适合将发散的对话兴趣引导为有主题、有逻辑的创意作品构思与同伴分享。'
         },
         D: {
-          title: '主动造物进阶型（适合系统拆解与迭代训练）',
-          desc: '孩子已展现出难得的动手创造欲，现阶段重点适合补齐“复杂问题分步拆解、精准定位报错与审美二次创作”的系统方法。'
+          title: '动手探索 · 创造进阶型',
+          desc: '孩子已展现出主动尝试创作的内驱力，适合进一步接触系统的任务拆解、试错改进与二次创作方法，让想法更完整地落地。'
         }
       };
 
       const prof = stageProfiles[ans.q3] || stageProfiles.A;
-      let extraNote = '';
+      let nuance = '';
       if (avg >= 4.0) {
-        extraNote = '日常思维与表达基底扎实，可匹配进阶探究任务。';
-      } else if (lk.verify <= 2) {
-        extraNote = '建议重点加强“对AI答案的质疑核验与防幻觉训练”。';
-      } else if (lk.split <= 2) {
-        extraNote = '建议重点加强“把大问题拆成小步骤”的逻辑支架训练。';
+        nuance = '平时已具备不错的主动思考与表达意识，在项目探究中很容易激发成就感。';
+      } else if (lk.verify <= 2 || lk.split <= 2) {
+        nuance = '后续培养中可多鼓励孩子分步骤拆解小目标，并在互动中养成多问一个“为什么”的核验意识。';
       }
 
       document.getElementById('pt-stage').textContent = prof.title;
-      document.getElementById('pt-desc').textContent = prof.desc + (extraNote ? ' ' + extraNote : '');
-
-      const dims = [
-        { name: '逻辑拆解', score: lk.split },
-        { name: '提问表达', score: lk.ask },
-        { name: '独立思辨', score: lk.verify },
-        { name: '二次创作', score: lk.remix },
-        { name: '动手落地', score: lk.build }
-      ];
-      const barsEl = document.getElementById('pt-bars');
-      barsEl.innerHTML = dims.map(d => {
-        const pct = Math.round((d.score / 5) * 100);
-        return `
-          <div class="dim-row">
-            <span class="dim-lbl">${d.name}</span>
-            <div class="dim-track"><div class="dim-fill" style="width:${pct}%"></div></div>
-            <span class="dim-score">${d.score}.0/5</span>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('pt-desc').textContent = prof.desc + (nuance ? ' ' + nuance : '');
     }
 
     let isSubmitting = false;
@@ -2307,7 +2369,7 @@
       const nextBtn = document.getElementById('next-step-btn');
       if (nextBtn) {
         nextBtn.disabled = true;
-        nextBtn.textContent = '正在提交诊断…';
+        nextBtn.textContent = '正在提交…';
       }
 
       const durationSeconds = quizStartMs ? Math.max(1, Math.round((Date.now() - quizStartMs) / 1000)) : 1;
@@ -2325,7 +2387,6 @@
       overlay.classList.add('show');
       spawnPaperConfetti();
 
-      // Push encrypted record to cloud shards in parallel with animation
       const cloudPromise = pushToCloud(rec);
       if (CLOUD_CONFIG.webhookUrl) {
         fetch(CLOUD_CONFIG.webhookUrl, {
@@ -2337,7 +2398,7 @@
 
       await Promise.all([
         Promise.race([cloudPromise, new Promise(res => setTimeout(res, 2000))]),
-        new Promise(res => setTimeout(res, 950))
+        new Promise(res => setTimeout(res, 920))
       ]);
 
       stickyNav.style.display = 'none';
