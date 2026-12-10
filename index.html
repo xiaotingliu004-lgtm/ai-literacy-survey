@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>少儿AI数字素养学情诊断 · Youlai</title>
-  <meta name="description" content="由 Youlai 少儿AI教研团队设计，了解3-6年级孩子当前的数字素养、思维习惯与家庭教育现状。" />
+  <meta name="description" content="由 Youlai 少儿AI课程教研团队设计，了解孩子当前的数字素养、思维习惯与家庭教育现状。" />
   <style>
     :root {
       --sun: #F6CF46;
@@ -51,7 +51,7 @@
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
     /* =========================================================
-       STAGE 1: PAPERCUT OCTOPUS COVER & SILKY TRANSITION
+       STAGE 1: PAPERCUT OCTOPUS COVER & TALLER YOULAI BRAND BAR
        ========================================================= */
     #cover-stage {
       position: fixed;
@@ -87,13 +87,15 @@
       pointer-events: none;
     }
 
+    /* 调高顶部“Youlai 少儿AI课程教研团队”品牌栏高度 */
     .cover-nav {
       position: relative;
       z-index: 15;
       max-width: 1020px;
       width: 100%;
       margin: 0 auto;
-      padding: 15px 18px 0;
+      padding: 20px 20px 8px;
+      min-height: 64px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -101,28 +103,37 @@
     .cover-brand {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 9px;
+      background: rgba(255, 253, 246, 0.88);
+      border: 1.8px solid var(--sea-dark);
+      padding: 6px 13px 6px 7px;
+      min-height: 40px;
+      border-radius: 999px;
       font-weight: 800;
       font-size: 13.5px;
       color: var(--sea-dark);
+      box-shadow: 2px 2px 0 rgba(13, 53, 98, 0.18);
     }
     .cover-brand-pill {
       background: var(--sea-dark);
       color: var(--sun);
       font-family: var(--font-sans);
       letter-spacing: 0.03em;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 900;
-      padding: 2.5px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
     .cover-duration {
       background: rgba(255, 253, 246, 0.92);
       border: 1.8px solid var(--sea-dark);
       color: var(--sea-dark);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 6px 12px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
       border-radius: 999px;
       box-shadow: 2px 2px 0 var(--sea-dark);
     }
@@ -133,52 +144,40 @@
       max-width: 1020px;
       width: 100%;
       margin: 0 auto;
-      padding: 18px 20px 0;
+      padding: 16px 20px 0;
       flex: 1;
       display: flex;
       align-items: center;
     }
     .cover-copy {
-      max-width: 455px;
-      padding-bottom: 92px;
+      max-width: 460px;
+      padding-bottom: 100px;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
     #cover-stage.lifting .cover-copy {
       transform: translate3d(0, -10px, 0);
       opacity: 0.9;
     }
-    .cover-kicker {
-      display: inline-block;
-      background: var(--coral);
-      color: #FFF;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2.5px 9px;
-      border-radius: 6px;
-      border: 1.8px solid var(--sea-dark);
-      box-shadow: 2px 2px 0 var(--sea-dark);
-      margin-bottom: 8px;
-    }
     .cover-title {
-      font-size: clamp(26px, 6vw, 40px);
+      font-size: clamp(28px, 6.2vw, 42px);
       font-weight: 900;
       line-height: 1.18;
       color: var(--sea-dark);
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
     }
     .cover-intro {
-      background: rgba(255, 253, 246, 0.84);
+      background: rgba(255, 253, 246, 0.86);
       backdrop-filter: blur(6px);
       border: 1.6px solid rgba(13, 53, 98, 0.85);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.4px;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 12.6px;
       font-weight: 600;
       color: var(--sea-dark);
-      line-height: 1.58;
-      margin-bottom: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
       box-shadow: 2.5px 2.5px 0 rgba(13, 53, 98, 0.16);
     }
     .start-btn {
@@ -189,10 +188,10 @@
       background: var(--sea-dark);
       color: #FFFFFF;
       border: 2px solid var(--sea-dark);
-      padding: 11px 24px;
-      min-height: 46px;
+      padding: 12px 26px;
+      min-height: 48px;
       border-radius: 999px;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       font-family: var(--font-sans);
@@ -271,12 +270,14 @@
     #cover-stage.lifting #flying-fish-group { opacity: 1; transform: translate3d(12px, -100px, 0) rotate(5deg) scale(1.04); }
 
     /* =========================================================
-       STAGE 2: SURVEY WORKSPACE WITH SILKY ENTRANCE
+       STAGE 2: VERTICALLY CENTERED WORKSPACE (饱满居中，无大片空白)
        ========================================================= */
     #app-stage {
       min-height: 100vh;
       min-height: 100dvh;
-      padding-bottom: calc(82px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(74px + var(--safe-bottom));
       background-color: var(--cream);
       background-image: radial-gradient(rgba(13, 53, 98, 0.06) 1.1px, transparent 0);
       background-size: 20px 20px;
@@ -290,6 +291,7 @@
       transform: translate3d(0, 0, 0);
     }
 
+    /* 调高顶部 Youlai 少儿AI课程教研团队 导航组件高度 */
     .topbar {
       position: sticky;
       top: 0;
@@ -297,22 +299,24 @@
       background: rgba(255, 253, 246, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1.8px solid var(--sea-dark);
+      flex-shrink: 0;
     }
     .topbar-row1 {
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 8px 14px 5px;
+      padding: 13px 16px 10px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .app-title {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--sea-dark);
       min-width: 0;
     }
@@ -324,39 +328,40 @@
     .youlai-mini {
       background: var(--sea-dark);
       color: var(--sun);
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
       flex-shrink: 0;
     }
     .step-badge {
       background: var(--cream-muted);
       border: 1.5px solid var(--sea-dark);
       border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 11px;
+      padding: 3.5px 11px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--sea-dark);
       flex-shrink: 0;
     }
 
     .section-tabs {
-      max-width: 620px;
+      max-width: 640px;
       width: 100%;
       margin: 0 auto;
-      padding: 0 12px 7px;
+      padding: 0 14px 10px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
+      gap: 6px;
     }
     .sec-pill {
       min-width: 0;
       text-align: center;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 2px;
-      border-radius: 6px;
+      padding: 5.5px 4px;
+      border-radius: 8px;
       border: 1.5px solid var(--line);
       background: #FFF;
       color: var(--ink-muted);
@@ -378,60 +383,47 @@
     }
 
     .progress-track {
-      height: 3px;
+      height: 3.5px;
       background: #EAE3D2;
       width: 100%;
     }
     .progress-fill {
       height: 100%;
-      width: 8%;
+      width: 12%;
       background: linear-gradient(90deg, var(--sea-bright), var(--coral));
       transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* 主体区域自适应垂直居中：告别题目靠上、下方空旷 */
     .container {
-      max-width: 620px;
+      max-width: 640px;
+      width: 100%;
       margin: 0 auto;
-      padding: 11px 12px 16px;
+      padding: 16px 14px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .section-banner {
+    .page-stack {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--sea-dark);
-      color: #FFF;
-      padding: 6px 11px;
-      border-radius: 9px;
-      margin-bottom: 9px;
-    }
-    .sec-tag {
-      background: var(--sun);
-      color: var(--sea-dark);
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 1.5px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-    }
-    .sec-name {
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .sec-sub {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.76);
-      white-space: nowrap;
+      flex-direction: column;
+      gap: 12px;
+      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .q-card {
       background: var(--cream-card);
       border: 1.8px solid var(--sea-dark);
-      border-radius: 14px;
-      padding: 13px 12px 14px;
-      box-shadow: 3px 3px 0 var(--sea-dark);
-      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 15px;
+      padding: 15px 14px 16px;
+      box-shadow: 3px 3.5px 0 var(--sea-dark);
+    }
+    .q-divider {
+      border: none;
+      border-top: 1.5px dashed var(--line);
+      margin: 14px 0 13px;
     }
     .q-meta {
       display: flex;
@@ -448,7 +440,7 @@
     .q-badge {
       font-size: 10.5px;
       font-weight: 700;
-      padding: 1.5px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--cream-muted);
       border: 1px solid var(--line);
@@ -469,12 +461,12 @@
     }
 
     /* =========================================================
-       COMPACT SINGLE-SELECT & 2x2 GRID
+       SINGLE-SELECT & 2x2 GRID
        ========================================================= */
     .opt-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .opt-list.grid-2 {
       display: grid;
@@ -486,9 +478,9 @@
       text-align: left;
       background: #FFF;
       border: 1.6px solid var(--line);
-      border-radius: 10px;
-      padding: 9px 11px;
-      min-height: 46px;
+      border-radius: 11px;
+      padding: 10px 11px;
+      min-height: 48px;
       display: flex;
       align-items: center;
       gap: 9px;
@@ -516,26 +508,32 @@
     .opt-btn.selected .opt-icon { background: var(--sun); }
     .opt-main { flex: 1; min-width: 0; }
     .opt-lbl {
-      font-size: 13.5px;
+      font-size: 13.2px;
       font-weight: 800;
       color: var(--ink);
-      line-height: 1.32;
+      line-height: 1.28;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .opt-sub {
-      font-size: 11.4px;
+      font-size: 10.8px;
       color: var(--ink-soft);
-      line-height: 1.34;
+      line-height: 1.25;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .opt-radio {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      border: 1.6px solid var(--ink-muted);
+      border: 1.5px solid var(--ink-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
       color: transparent;
       flex-shrink: 0;
@@ -546,25 +544,55 @@
       color: #FFF;
     }
 
+    /* 双列网格卡片专项单行优化：角标化单选点、释放横向文字空间，确保标题与摘要均单行不折行 */
+    .opt-list.grid-2 .opt-btn {
+      position: relative;
+      padding: 9px 9px;
+      gap: 7px;
+      min-height: 46px;
+    }
+    .opt-list.grid-2 .opt-icon {
+      width: 24px;
+      height: 24px;
+      font-size: 13.5px;
+      border-radius: 6px;
+    }
+    .opt-list.grid-2 .opt-lbl {
+      font-size: 12.6px;
+      padding-right: 14px;
+    }
+    .opt-list.grid-2 .opt-sub {
+      font-size: 10.4px;
+    }
+    .opt-list.grid-2 .opt-radio {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 14px;
+      height: 14px;
+      font-size: 9px;
+      border-width: 1.4px;
+    }
+
     /* =========================================================
-       COMPACT MULTI-SELECT CART (单屏紧凑卡片布局)
+       MULTI-SELECT CART
        ========================================================= */
     .cart-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .cart-list.grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
+      gap: 8px;
     }
     .cart-item {
       background: #FFF;
       border: 1.6px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 10px;
-      min-height: 44px;
+      border-radius: 11px;
+      padding: 9.5px 11px;
+      min-height: 46px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -594,19 +622,37 @@
     }
     .cart-text { min-width: 0; flex: 1; }
     .cart-name {
-      font-size: 13.3px;
+      font-size: 13.2px;
       font-weight: 800;
       color: var(--ink);
-      line-height: 1.3;
+      line-height: 1.28;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .cart-desc {
-      font-size: 11.2px;
+      font-size: 10.8px;
       color: var(--ink-soft);
-      line-height: 1.32;
+      line-height: 1.25;
       margin-top: 1.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cart-list.grid-2 .cart-item {
+      padding: 8.5px 9px;
+      gap: 5px;
+      min-height: 42px;
+    }
+    .cart-list.grid-2 .cart-name {
+      font-size: 12.6px;
+    }
+    .cart-list.grid-2 .cart-pill {
+      padding: 2px 6px;
+      font-size: 10px;
     }
     .cart-pill {
-      padding: 2.5px 7.5px;
+      padding: 2.5px 8px;
       border-radius: 999px;
       border: 1.4px solid var(--sea-dark);
       background: #FFF;
@@ -626,7 +672,7 @@
       background: var(--sea-dark);
       color: #FFF;
       border-radius: 10px;
-      padding: 7.5px 10px;
+      padding: 8px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -672,7 +718,7 @@
       width: 100%;
       border: 1.6px solid var(--sea-dark);
       border-radius: 9px;
-      padding: 8px 11px;
+      padding: 9px 11px;
       font-family: var(--font-sans);
       font-size: 15px;
       background: #FFFDF9;
@@ -697,47 +743,47 @@
     }
 
     /* =========================================================
-       CLEAN 5-POINT LIKERT SCALE (无单行分数冗余文字，换行清爽)
+       5-POINT LIKERT SCALE (Q06 核心能力检测)
        ========================================================= */
     .likert-legend {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 11.2px;
       color: var(--ink-soft);
       background: var(--cream-muted);
-      padding: 5px 10px;
-      border-radius: 7px;
+      padding: 6px 11px;
+      border-radius: 8px;
       margin-bottom: 8px;
       font-weight: 700;
     }
     .likert-item {
-      padding: 8px 0;
+      padding: 10px 0;
       border-bottom: 1px dashed var(--line);
     }
     .likert-item:last-of-type {
       border-bottom: none;
-      padding-bottom: 2px;
+      padding-bottom: 4px;
     }
     .likert-q {
       display: block;
-      font-size: 13.2px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.42;
-      margin-bottom: 6px;
+      line-height: 1.44;
+      margin-bottom: 7px;
     }
     .likert-bar {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      gap: 7px;
     }
     .lk-btn {
-      height: 32px;
-      border-radius: 7px;
+      height: 36px;
+      border-radius: 8px;
       border: 1.5px solid var(--line);
       background: #FFF;
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--ink-soft);
       cursor: pointer;
@@ -755,6 +801,114 @@
     }
 
     /* =========================================================
+       INTERACTIVE PROGRESS BAR SLIDERS (Q08 学习成果重视度进度条)
+       ========================================================= */
+    .pbar-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.2px;
+      color: var(--ink-soft);
+      background: var(--cream-muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .pbar-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .pbar-item:last-of-type {
+      border-bottom: none;
+    }
+    .pbar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pbar-label {
+      font-size: 13.8px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .pbar-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sea-soft);
+      color: var(--sea-mid);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pbar-tag.high {
+      background: #FFF1EC;
+      color: var(--coral);
+    }
+    .pbar-track-wrap {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+    .pbar-track {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      background: #EFE9D8;
+      border: 1.5px solid var(--sea-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2F80ED 0%, #F6CF46 60%, #E8552E 100%);
+      transition: width 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pbar-ticks {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10%;
+      pointer-events: none;
+    }
+    .pbar-tick {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(13, 53, 98, 0.25);
+    }
+    .pbar-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      margin: 0;
+      z-index: 3;
+    }
+    .pbar-thumb {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFF;
+      border: 2.5px solid var(--sea-dark);
+      box-shadow: 0 2px 5px rgba(13, 53, 98, 0.25);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: left 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================
        BUDGET TICKETS & CLOSING OPTIONAL FIELDS
        ========================================================= */
     .ticket-grid {
@@ -765,7 +919,7 @@
     .ticket-card {
       background: #FFF;
       border: 1.6px solid var(--line);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 11px 10px;
       text-align: center;
       cursor: pointer;
@@ -782,7 +936,7 @@
       font-size: 14px;
       font-weight: 900;
       color: var(--sea-dark);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .ticket-note {
       font-size: 11.2px;
@@ -793,14 +947,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .quick-tag {
       background: var(--cream-muted);
       border: 1.3px solid var(--sea-dark);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      padding: 5px 11px;
+      font-size: 11.8px;
       font-weight: 700;
       color: var(--sea-dark);
       cursor: pointer;
@@ -810,10 +964,10 @@
 
     textarea.area-input {
       width: 100%;
-      min-height: 70px;
+      min-height: 82px;
       border: 1.6px solid var(--sea-dark);
-      border-radius: 10px;
-      padding: 9px 11px;
+      border-radius: 11px;
+      padding: 10px 12px;
       font-family: var(--font-sans);
       font-size: 15px;
       background: #FFFDF9;
@@ -821,17 +975,17 @@
       resize: vertical;
       outline: none;
     }
-    .field-block { margin-top: 12px; }
+    .field-block { margin-top: 14px; }
     .field-label {
       display: block;
-      font-size: 12.8px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--sea-dark);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       line-height: 1.4;
     }
     .field-hint {
-      font-size: 11px;
+      font-size: 11.2px;
       color: var(--ink-muted);
       font-weight: 600;
     }
@@ -846,21 +1000,21 @@
       background: rgba(255, 253, 246, 0.96);
       backdrop-filter: blur(10px);
       border-top: 1.8px solid var(--sea-dark);
-      padding: 8px 12px calc(8px + var(--safe-bottom));
+      padding: 9px 14px calc(9px + var(--safe-bottom));
     }
     .sticky-nav-inner {
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
     .btn {
       padding: 10px 16px;
-      min-height: 44px;
-      border-radius: 10px;
+      min-height: 45px;
+      border-radius: 11px;
       border: 1.8px solid var(--sea-dark);
-      font-size: 14px;
+      font-size: 14.2px;
       font-weight: 800;
       cursor: pointer;
       font-family: var(--font-sans);
@@ -876,8 +1030,8 @@
     .btn-ghost { background: #FFF; color: var(--sea-dark); }
     .err-msg {
       display: none;
-      margin-top: 7px;
-      font-size: 12px;
+      margin-top: 8px;
+      font-size: 12.2px;
       font-weight: 800;
       color: var(--coral);
     }
@@ -932,12 +1086,13 @@
 
     #result-view { display: none; }
     .result-card {
-      max-width: 520px;
-      margin: 4px auto 0;
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
       background: #FFFDF8;
       border: 2px solid var(--sea-dark);
-      border-radius: 15px;
-      padding: 15px 14px 17px;
+      border-radius: 16px;
+      padding: 16px 15px 18px;
       box-shadow: 4px 5px 0 var(--sea-dark);
       animation: printOut 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -945,8 +1100,8 @@
       background: linear-gradient(135deg, #FFF8DC 0%, #FFF1EC 100%);
       border: 1.6px solid var(--sea-dark);
       border-radius: 11px;
-      padding: 11px 12px;
-      margin-bottom: 13px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
     }
     .thanks-badge {
       display: inline-flex;
@@ -961,26 +1116,25 @@
       margin-bottom: 6px;
     }
     .thanks-copy {
-      font-size: 12.8px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--sea-dark);
       line-height: 1.58;
     }
 
-    /* Left Animated Kid + Right Abstract Portrait */
     .portrait-split {
       background: #FFFFFF;
       border: 1.5px solid var(--line);
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
+      padding: 13px;
+      margin-bottom: 15px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
     .kid-anim-box {
-      width: 104px;
-      height: 112px;
+      width: 106px;
+      height: 114px;
       flex-shrink: 0;
       background: linear-gradient(180deg, #FFF7D6 0%, #EBF4FF 100%);
       border: 1.5px solid var(--sea-dark);
@@ -991,8 +1145,8 @@
       overflow: hidden;
     }
     .kid-svg {
-      width: 96px;
-      height: 104px;
+      width: 98px;
+      height: 106px;
       display: block;
     }
     .kid-body-bob {
@@ -1017,27 +1171,26 @@
       min-width: 0;
     }
     .portrait-kicker {
-      font-size: 10.8px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--coral);
       margin-bottom: 3px;
     }
     .portrait-stage {
-      font-size: 14.5px;
+      font-size: 14.8px;
       font-weight: 800;
       color: var(--sea-dark);
       line-height: 1.32;
       margin-bottom: 5px;
     }
     .portrait-desc {
-      font-size: 12px;
+      font-size: 12.2px;
       color: var(--ink-soft);
       line-height: 1.55;
     }
 
-    /* Collapsible FAQs (默认收起，点击展开) */
     .faq-section-title {
-      font-size: 12.6px;
+      font-size: 12.8px;
       font-weight: 800;
       color: var(--sea-dark);
       margin-bottom: 8px;
@@ -1062,9 +1215,7 @@
       overflow: hidden;
       transition: border-color 0.16s ease;
     }
-    .faq-item.open {
-      border-color: var(--sea-dark);
-    }
+    .faq-item.open { border-color: var(--sea-dark); }
     .faq-toggle {
       width: 100%;
       background: none;
@@ -1079,7 +1230,7 @@
       font-family: var(--font-sans);
     }
     .faq-q {
-      font-size: 12.4px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--sea-dark);
       line-height: 1.42;
@@ -1117,12 +1268,15 @@
     }
 
     .meta-footer {
-      max-width: 620px;
-      margin: 14px auto 0;
+      max-width: 640px;
+      margin: 0 auto 4px;
       padding: 0 14px;
       text-align: center;
-      font-size: 11px;
+      font-size: 10px;
+      line-height: 1.05;
       color: var(--ink-muted);
+      opacity: 0.72;
+      flex-shrink: 0;
     }
 
     @keyframes octoFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-11px) rotate(1.2deg); } }
@@ -1159,30 +1313,30 @@
     }
 
     @media (max-width: 640px) {
-      .cover-nav { padding: 12px 15px 0; }
+      .cover-nav { padding: 16px 16px 6px; min-height: 58px; }
+      .cover-brand { font-size: 12.8px; padding: 5px 12px 5px 6px; min-height: 38px; }
       .cover-main {
         align-items: flex-start;
-        padding: 12px 16px 0;
+        padding: 14px 16px 0;
       }
       .cover-copy {
         max-width: 100%;
         padding-bottom: 0;
       }
-      .cover-title { font-size: 25px; margin-bottom: 8px; }
+      .cover-title { font-size: 26px; margin-bottom: 10px; }
       .cover-intro {
-        font-size: 11.8px;
-        line-height: 1.52;
-        padding: 9px 11px;
-        margin-bottom: 12px;
+        font-size: 12px;
+        line-height: 1.56;
+        padding: 10px 12px;
+        margin-bottom: 14px;
       }
       .start-btn {
         width: 100%;
-        max-width: 242px;
+        max-width: 246px;
         padding: 11px 18px;
-        min-height: 44px;
-        font-size: 14px;
+        min-height: 46px;
+        font-size: 14.5px;
       }
-      .sec-sub { display: none; }
       .kid-anim-box { width: 92px; height: 104px; }
       .kid-svg { width: 86px; height: 96px; }
     }
@@ -1191,23 +1345,22 @@
 <body>
 
   <!-- =========================================================
-       STAGE 1: PAPERCUT OCTOPUS COVER (Youlai品牌 + 导语直接展示在封面)
+       STAGE 1: PAPERCUT OCTOPUS COVER (已删除“3-6年级家长调研”，调高品牌栏)
        ========================================================= -->
   <section id="cover-stage">
     <div class="cover-nav">
       <div class="cover-brand">
         <span class="cover-brand-pill">Youlai</span>
-        <span>少儿AI教育教研</span>
+        <span>少儿AI课程教研团队</span>
       </div>
       <span class="cover-duration">⏱ 约 2 分钟</span>
     </div>
 
     <div class="cover-main">
       <div class="cover-copy">
-        <span class="cover-kicker">3–6 年级家长调研</span>
         <h1 class="cover-title">少儿AI数字素养<br>学情诊断</h1>
         <div class="cover-intro">
-          你好，欢迎参与本次少儿AI教育学情调研。本调研由 Youlai 少儿AI教研团队设计，旨在了解孩子当前的数字素养、思维习惯与家庭教育现状，问卷数据将用于课程体系打磨、学习分层与个性化学习方案设计，严格保密。感谢您支持我们的教研工作。
+          你好，欢迎参与本次少儿AI教育学情调研。本调研由 Youlai 少儿AI课程教研团队设计，旨在了解孩子当前的数字素养、思维习惯与家庭教育现状，问卷数据将用于课程体系打磨、学习分层与个性化学习方案设计，严格保密。感谢您支持我们的教研工作。
         </div>
         <div>
           <button type="button" class="start-btn" id="lift-wave-btn">
@@ -1369,16 +1522,16 @@
   </div>
 
   <!-- =========================================================
-       STAGE 2: SURVEY WORKSPACE
+       STAGE 2: SURVEY WORKSPACE (高品牌栏 + 无重复板块横条 + 垂直居中)
        ========================================================= -->
   <div id="app-stage">
     <header class="topbar">
       <div class="topbar-row1">
         <div class="app-title">
           <span class="youlai-mini">Youlai</span>
-          <span class="txt">少儿AI数字素养学情诊断</span>
+          <span class="txt">少儿AI课程教研团队</span>
         </div>
-        <span class="step-badge mono" id="step-pill">01 / 12</span>
+        <span class="step-badge mono" id="step-pill">01 / 08</span>
       </div>
       <div class="section-tabs" id="section-tabs">
         <div class="sec-pill active" data-sec="1">① 基础学情</div>
@@ -1404,11 +1557,9 @@
             </p>
           </div>
 
-          <!-- 左图动态探索小孩 + 右侧抽象初步画像（无具体分数条） -->
           <div class="portrait-split">
             <div class="kid-anim-box" aria-hidden="true">
               <svg class="kid-svg" viewBox="0 0 120 130">
-                <!-- Sparkling Idea Bulb -->
                 <g class="kid-bulb-glow">
                   <circle cx="96" cy="34" r="13" fill="#FFE680" opacity="0.55" />
                   <path d="M96,23 C90,23 86,27.5 86,33 C86,36.8 88.5,39.5 90.5,41.5 L90.5,45 L101.5,45 L101.5,41.5 C103.5,39.5 106,36.8 106,33 C106,27.5 102,23 96,23 Z" fill="#F6CF46" stroke="#0D3562" stroke-width="2.2" />
@@ -1418,28 +1569,20 @@
                   <line x1="83" y1="21" x2="86" y2="24" stroke="#E8552E" stroke-width="2.2" stroke-linecap="round" />
                 </g>
 
-                <!-- Animated Explorer Kid -->
                 <g class="kid-body-bob">
-                  <!-- Backpack -->
                   <rect x="26" y="72" width="16" height="28" rx="7" fill="#E8552E" stroke="#0D3562" stroke-width="2.4" />
-                  <!-- Waving Right Arm pointing toward idea -->
                   <g class="kid-arm-wave">
                     <path d="M74,76 Q89,67 93,55" fill="none" stroke="#2F80ED" stroke-width="9" stroke-linecap="round" />
                     <path d="M74,76 Q89,67 93,55" fill="none" stroke="#0D3562" stroke-width="2.4" stroke-linecap="round" />
                     <circle cx="94" cy="53" r="5" fill="#FFE2C8" stroke="#0D3562" stroke-width="2.2" />
                   </g>
-                  <!-- Torso / Sweater -->
                   <path d="M36,75 C36,66 76,66 76,75 L80,112 L32,112 Z" fill="#2F80ED" stroke="#0D3562" stroke-width="2.5" stroke-linejoin="round" />
                   <circle cx="56" cy="91" r="7" fill="#F6CF46" stroke="#0D3562" stroke-width="2" />
-                  <!-- Left Arm -->
                   <path d="M38,78 Q28,90 34,102" fill="none" stroke="#2F80ED" stroke-width="8" stroke-linecap="round" />
                   <circle cx="35" cy="103" r="4.8" fill="#FFE2C8" stroke="#0D3562" stroke-width="2.2" />
-                  <!-- Head -->
                   <circle cx="56" cy="48" r="22" fill="#FFE2C8" stroke="#0D3562" stroke-width="2.5" />
-                  <!-- Explorer Cap & Hair -->
                   <path d="M33,43 C34,25 78,25 79,43 Z" fill="#F6CF46" stroke="#0D3562" stroke-width="2.5" />
                   <path d="M54,32 L85,37 C87,38 86,42 82,42 L52,41 Z" fill="#E8552E" stroke="#0D3562" stroke-width="2.2" />
-                  <!-- Cheeks & Smile -->
                   <circle cx="44" cy="54" r="3.4" fill="#FF9B85" opacity="0.7" />
                   <circle cx="69" cy="54" r="3.4" fill="#FF9B85" opacity="0.7" />
                   <g class="kid-eye-blink">
@@ -1458,7 +1601,6 @@
             </div>
           </div>
 
-          <!-- 3 条默认收起、点击“展开”查看的 FAQ -->
           <div class="faq-section-title">
             <span>💬 家长常见问题答疑（FAQ）</span>
             <span class="faq-section-hint">点击展开查看</span>
@@ -1570,16 +1712,16 @@
         return false;
       }
       const pool = [...CLOUD_CONFIG.shards].sort(() => Math.random() - 0.5);
-      for (let attempt = 0; attempt < Math.min(3, pool.length); attempt++) {
+      for (let attempt = 0; attempt < Math.min(5, pool.length); attempt++) {
         const token = pool[attempt];
-        const url = `https://api.npoint.io/${token}`;
+        const url = `https://api.npoint.io/${token}?t=${Date.now()}`;
         try {
           const rGet = await fetch(url, { cache: 'no-store' });
           if (!rGet.ok) continue;
           const doc = await rGet.json();
           const list = Array.isArray(doc.records) ? doc.records : [];
           list.push(envelope);
-          const rPost = await fetch(url, {
+          const rPost = await fetch(`https://api.npoint.io/${token}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ records: list, v: 1 })
@@ -1591,7 +1733,7 @@
     }
 
     // =========================================================
-    // 2. COVER SVG ADAPTATION & SILKY TRANSITION TO SECTION 1
+    // 2. COVER SVG ADAPTATION & SILKY TRANSITION
     // =========================================================
     const oceanSvg = document.getElementById('ocean-svg');
     function syncSvgViewport() {
@@ -1633,12 +1775,12 @@
     liftBtn.addEventListener('mouseleave', () => coverEl.classList.remove('peek'));
 
     let quizStartMs = null;
-    let stepStartMs = Date.now();
+    let pageStartMs = Date.now();
 
     function ensureTimerStarted() {
       if (!quizStartMs) {
         quizStartMs = Date.now();
-        stepStartMs = Date.now();
+        pageStartMs = Date.now();
       }
     }
 
@@ -1650,7 +1792,6 @@
       window.scrollTo(0, 0);
       coverEl.classList.remove('peek');
       coverEl.classList.add('lifting');
-      // 掀浪露出海港与飞鱼后，丝滑上卷幕布并同步淡入上浮第一部分题目
       setTimeout(() => {
         appStageEl.classList.add('ready');
         coverEl.classList.add('curtain-up');
@@ -1659,51 +1800,47 @@
     });
 
     // =========================================================
-    // 3. FOUR SECTIONS & STREAMLINED 12-STEP FLOW
+    // 3. QUESTION DEFINITIONS & COHESIVE 8-PAGE COMBINED LAYOUT
     // =========================================================
-    const SECTIONS = {
-      1: { code: '第一板块', name: '基础学情与兴趣方向', sub: '摸清当前起点' },
-      2: { code: '第二板块', name: '使用习惯与选课前提', sub: '定位核心关切' },
-      3: { code: '第三板块', name: '素养提升与能力方向', sub: '评估五维素养' },
-      4: { code: '第四板块', name: '课堂模式与课程期望', sub: '打磨匹配课程' }
-    };
-
     const state = {
       answers: {
+        q1: '',
+        q2: [],
+        q3: 'B', // 默认预聚焦常见状态以便同页直接联动展示痛点题，也可随时点击切换
+        q5: 'no', // 默认预聚焦以便同页直接联动展示选课前提，点击“报过”即刻切换为既往不足
         q6_likert: { split: 3, ask: 3, verify: 3, remix: 3, build: 3 },
         q8_outcomes: { collab: 4, logic: 4, critical: 4, creative: 4, express: 4 },
         otherText: {}
       },
+      q3Touched: true,
+      q5Touched: true,
       likertTouched: false,
       perStepSec: {},
-      history: ['q1']
+      pageIdx: 0
     };
 
-    const NODES = {
+    const QUESTIONS = {
       q1: {
-        sec: 1,
-        stepNum: 1,
         code: 'Q01 · 就读年级',
         title: '孩子目前就读的年级是？',
-        type: 'single',
+        type: 'single_inline',
         grid2: true,
+        requiredMsg: '请先选择孩子目前就读的年级',
         options: [
-          { val: '3', icon: '⚓', label: '三年级', sub: '小学中段' },
-          { val: '4', icon: '🧭', label: '四年级', sub: '小学中段' },
-          { val: '5', icon: '⛵', label: '五年级', sub: '小学高段' },
-          { val: '6', icon: '🚀', label: '六年级', sub: '小学高段' }
-        ],
-        next: () => 'q2'
+          { val: '3', icon: '⚓', label: '三年级' },
+          { val: '4', icon: '🧭', label: '四年级' },
+          { val: '5', icon: '⛵', label: '五年级' },
+          { val: '6', icon: '🚀', label: '六年级' }
+        ]
       },
       q2: {
-        sec: 1,
-        stepNum: 2,
         code: 'Q02 · 兴趣偏好',
         title: '平时孩子更感兴趣的方向有哪些？（可多选）',
         type: 'cart',
         grid2: true,
         max: 6,
-        cartTitle: '已选兴趣方向',
+        cartTitle: '已选兴趣',
+        requiredMsg: '请至少选择 1 个孩子感兴趣的方向',
         otherPlaceholder: '请补充孩子感兴趣的其他方向…',
         options: [
           { val: 'science', icon: '🔬', label: '科学探索' },
@@ -1711,133 +1848,117 @@
           { val: 'art', icon: '🎨', label: '绘画创意' },
           { val: 'coding', icon: '🧩', label: '逻辑编程' },
           { val: 'story', icon: '📖', label: '故事创作' },
-          { val: 'other', icon: '✨', label: '其他（可填）', isOther: true }
-        ],
-        next: () => 'q3'
+          { val: 'other', icon: '✨', label: '其他方向', isOther: true }
+        ]
       },
       q3: {
-        sec: 1,
-        stepNum: 3,
         code: 'Q03 · AI 接触现状',
-        title: '孩子平时接触 AI 更接近以下哪种状态？',
-        type: 'single',
+        title: '孩子平时接触 AI 更接近哪种状态？',
+        type: 'single_inline',
+        grid2: true,
+        rerenderPageOnSelect: true,
+        requiredMsg: '请选择孩子平时接触 AI 的状态',
         options: [
-          { val: 'A', icon: '🌱', label: '基本没用过 / 刚听说', sub: '尚未独立和 AI 对话互动过' },
-          { val: 'B', icon: '📝', label: '搜题查作业 / 随便问问', sub: '卡壳时想查答案，或好奇随口问' },
-          { val: 'C', icon: '🎙️', label: '当成随身“语音树洞 / 玩伴”', sub: '喜欢语音聊天、角色扮演或连续追问' },
-          { val: 'D', icon: '🛠️', label: '已尝试过自己做东西', sub: '试过让 AI 画画、编故事或做小作品' }
-        ],
-        next: (a) => a.q3 === 'A' ? 'q4_zero' : (a.q3 === 'D' ? 'q4_adv' : 'q4_habit')
+          { val: 'A', icon: '🌱', label: '基本没用过', sub: '尚未独立对话' },
+          { val: 'B', icon: '📝', label: '搜题随便问', sub: '查作业随口问' },
+          { val: 'C', icon: '🎙️', label: '语音小树洞', sub: '爱语聊常追问' },
+          { val: 'D', icon: '🛠️', label: '试过做作品', sub: '画画故事网页' }
+        ]
       },
       q4_zero: {
-        sec: 2,
-        stepNum: 4,
         code: 'Q04 · 入门顾虑',
-        title: '带零基础孩子接触 AI，您最担心的 1–2 个问题是？',
+        title: '带零基础孩子接触 AI，最担心的 1–2 个问题是？',
         type: 'cart',
         max: 2,
         cartTitle: '已选顾虑',
+        requiredMsg: '请选择 1–2 个您关心的问题',
         otherPlaceholder: '请补充您担心的其他问题…',
         options: [
-          { val: 'typing', icon: '⌨️', label: '打字慢或操作跟不上', sub: '担心门槛高挫伤信心' },
-          { val: 'button', icon: '🤖', label: '学完只会机械点按钮', sub: '没养成提问与思考习惯' },
-          { val: 'eye', icon: '👀', label: '长时间盯屏幕伤视力', sub: '希望控制用屏时长' },
-          { val: 'guide', icon: '🧭', label: '大人不知如何引导边界', sub: '缺少家庭引导方法' },
+          { val: 'typing', icon: '⌨️', label: '打字慢或操作跟不上' },
+          { val: 'button', icon: '🤖', label: '学完只会机械点按钮，不思考' },
+          { val: 'eye', icon: '👀', label: '长时间盯屏幕影响视力' },
+          { val: 'guide', icon: '🧭', label: '大人不知如何在家正确引导' },
           { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
-        ],
-        next: () => 'q5'
+        ]
       },
       q4_habit: {
-        sec: 2,
-        stepNum: 4,
         code: 'Q04 · 使用习惯痛点',
-        title: '面对孩子日常用 AI，最让您担心的 1–2 个问题是？',
+        title: '面对孩子日常用 AI，最担心的 1–2 个问题是？',
         type: 'cart',
         max: 2,
         cartTitle: '已选痛点',
+        requiredMsg: '请选择 1–2 个您担心的问题',
         otherPlaceholder: '请补充其他使用痛点…',
         options: [
-          { val: 'lazy', icon: '🛋️', label: '直接要答案、不愿动脑', sub: '习惯抄结果，独立思考弱化' },
-          { val: 'blind', icon: '🤡', label: '轻信 AI 胡编乱造不核验', sub: '缺乏质疑与辨别意识' },
-          { val: 'social', icon: '🫧', label: '沉迷语聊减少真人沟通', sub: '疏远与父母同伴的交流' },
-          { val: 'conflict', icon: '⚡', label: '一限制设备就闹情绪', sub: '单纯堵截失效，需正向引导' },
+          { val: 'lazy', icon: '🛋️', label: '直接要答案、不愿自己动脑' },
+          { val: 'blind', icon: '🤡', label: '轻信 AI 胡编乱造，不会核验' },
+          { val: 'social', icon: '🫧', label: '沉迷语聊，减少与真人沟通' },
+          { val: 'conflict', icon: '⚡', label: '一限制设备就闹情绪，难引导' },
           { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
-        ],
-        next: () => 'q5'
+        ]
       },
       q4_adv: {
-        sec: 2,
-        stepNum: 4,
         code: 'Q04 · 自主创作卡点',
         title: '孩子尝试用 AI 创作时，最常遇到的 1–2 个卡点是？',
         type: 'cart',
         max: 2,
         cartTitle: '已选卡点',
+        requiredMsg: '请选择 1–2 个常见卡点',
         otherPlaceholder: '请补充其他创作卡点…',
         options: [
-          { val: 'split', icon: '🧩', label: '想法大，不会拆步提需求', sub: '一句话抛给 AI，结果常跑偏' },
-          { val: 'break', icon: '💥', label: '遇到问题越改越乱', sub: '缺少定位与迭代修改方法' },
-          { val: 'taste', icon: '🎨', label: '作品千篇一律缺个人想法', sub: '停留在模板生成，缺少二创' },
-          { val: 'peer', icon: '🤝', label: '在家独做缺少同伴反馈', sub: '缺少同龄伙伴互测交流' },
+          { val: 'split', icon: '🧩', label: '想法大，不会分步拆解提需求' },
+          { val: 'break', icon: '💥', label: '遇到问题越改越乱，不会调试' },
+          { val: 'taste', icon: '🎨', label: '作品千篇一律，缺少个人想法' },
+          { val: 'peer', icon: '🤝', label: '在家独做，缺少同伴互测交流' },
           { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
-        ],
-        next: () => 'q5'
+        ]
       },
       q5: {
-        sec: 2,
-        stepNum: 5,
         code: 'Q05 · 既往科创经历',
         title: '孩子此前是否报过编程、机器人或科创类课程？',
-        type: 'single',
+        type: 'single_inline',
         grid2: true,
+        rerenderPageOnSelect: true,
+        requiredMsg: '请选择孩子是否报过相关课程',
         options: [
-          { val: 'yes', icon: '🎟️', label: '报过 / 正在学', sub: '反馈既往体验' },
-          { val: 'no', icon: '🌟', label: '还没报过', sub: '选择看重的前提' }
-        ],
-        next: (a) => a.q5 === 'yes' ? 'q5_pit' : 'q5_new'
+          { val: 'no', icon: '🌟', label: '还没报过', sub: '勾选看重前提' },
+          { val: 'yes', icon: '🎟️', label: '报过 / 在学', sub: '反馈既往不足' }
+        ]
       },
       q5_pit: {
-        sec: 2,
-        stepNum: 6,
-        code: 'Q05-A · 既往课程不足',
-        title: '结合之前的报班体验，最让您觉得不足的 1–2 点是？',
+        code: 'Q06 · 既往课程不足',
+        title: '结合之前的体验，最让您觉得不足的 1–2 点是？',
         type: 'cart',
         max: 2,
         cartTitle: '已选不足',
+        requiredMsg: '请选择 1–2 项既往课程的不足',
         otherPlaceholder: '请补充其他感受或不足…',
         options: [
-          { val: 'fake', icon: '🎭', label: '成品多是老师或 AI 代做', sub: '看不出孩子真实的思考提升' },
-          { val: 'copy', icon: '🦜', label: '课堂照抄步骤，换题不会', sub: '偏重机械模仿，缺少迁移' },
-          { val: 'dust', icon: '🕸️', label: '一次性小玩具，回家吃灰', sub: '与日常学习生活脱节' },
-          { val: 'fee', icon: '🔒', label: '推销大课包或退改不透明', sub: '试错门槛高，缺乏保障' },
-          { val: 'unclear', icon: '🤔', label: '不太了解', exclusive: true },
+          { val: 'fake', icon: '🎭', label: '成品多是老师或 AI 代做，缺思考' },
+          { val: 'copy', icon: '🦜', label: '课堂照抄步骤，换个问题就不会' },
+          { val: 'dust', icon: '🕸️', label: '一次性小玩具，带回家就吃灰' },
+          { val: 'fee', icon: '🔒', label: '推销大课包，退改规则不透明' },
           { val: 'other', icon: '✏️', label: '其他（可填写）', isOther: true }
-        ],
-        next: () => 'q6_likert'
+        ]
       },
       q5_new: {
-        sec: 2,
-        stepNum: 6,
-        code: 'Q05-B · 选课看重前提',
+        code: 'Q06 · 选课看重前提',
         title: '为孩子选择 AI 素养课，您更看重的 1–2 项前提是？',
         type: 'cart',
         max: 2,
         cartTitle: '已选前提',
+        requiredMsg: '请选择 1–2 项您看重的选课前提',
         otherPlaceholder: '请填写您看重的其他前提…',
         options: [
-          { val: 'friendly', icon: '🌱', label: '零基础友好，不挫伤好奇心', sub: '循序渐进引导开口与动手' },
-          { val: 'real', icon: '🔍', label: '看得到真实思考变化而非代做', sub: '有清晰的修改留痕与评估' },
-          { val: 'teacher', icon: '👩‍🏫', label: '师资靠谱，小班兼顾每个孩子', sub: '课堂互动充分，及时点拨' },
-          { val: 'clear_fee', icon: '🛡️', label: '收费透明，不捆绑大额课包', sub: '阶段目标与退改规则清晰' },
-          { val: 'unclear', icon: '🤔', label: '不太了解', exclusive: true },
+          { val: 'friendly', icon: '🌱', label: '零基础友好，不挫伤孩子好奇心' },
+          { val: 'real', icon: '🔍', label: '看得到真实思考变化，而非代做' },
+          { val: 'teacher', icon: '👩‍🏫', label: '师资靠谱，小班能兼顾每个孩子' },
+          { val: 'clear_fee', icon: '🛡️', label: '收费透明，不捆绑大额长期课包' },
           { val: 'other', icon: '✏️', label: '其他（可填写）', isOther: true }
-        ],
-        next: () => 'q6_likert'
+        ]
       },
       q6_likert: {
-        sec: 3,
-        stepNum: 7,
-        code: 'Q06 · 核心能力检测',
+        code: 'Q07 · 核心能力表现',
         title: '请评估孩子日常表现与以下描述的符合程度：',
         type: 'likert',
         stateKey: 'q6_likert',
@@ -1850,17 +1971,15 @@
           { key: 'verify', label: '3. 看到 AI 生成的答案，会主动怀疑并验证对错' },
           { key: 'remix', label: '4. 能结合 AI 的输出，加入自己想法做二次创作' },
           { key: 'build', label: '5. 愿意主动表达创意，并动手尝试落地实现' }
-        ],
-        next: () => 'q7_scene'
+        ]
       },
       q7_scene: {
-        sec: 3,
-        stepNum: 8,
-        code: 'Q07 · 期望培养场景',
+        code: 'Q08 · 期望培养场景',
         title: '您最希望课程切入以下哪 1–2 个培养场景？',
         type: 'cart',
         max: 2,
         cartTitle: '已选培养场景',
+        requiredMsg: '请选择 1–2 个期望切入的培养场景',
         otherPlaceholder: '请填写您希望孩子尝试的具体场景…',
         options: [
           { val: 'ask_verify', icon: '🕵️', label: '学会高质量提问与给 AI 挑错', sub: '养成先思考、再求证的习惯' },
@@ -1868,19 +1987,13 @@
           { val: 'solve', icon: '🛠️', label: '围绕身边小问题打磨实用作品', sub: '做出生活学习中真能用上的成果' },
           { val: 'express', icon: '🎤', label: '逻辑梳理与自信开口表达', sub: '清晰讲出设计思路与改版过程' },
           { val: 'other', icon: '✍️', label: '其他场景（可自行填写）', isOther: true }
-        ],
-        next: () => 'q8_outcomes'
+        ]
       },
       q8_outcomes: {
-        sec: 3,
-        stepNum: 9,
-        code: 'Q08 · 学习成果重视度',
-        title: '课程结束时，您对以下能力成果的重视程度：',
-        type: 'likert',
+        code: 'Q09 · 学习成果重视程度',
+        title: '拖动或点按进度条，调节您对各项成果的重视程度：',
+        type: 'progress_bars',
         stateKey: 'q8_outcomes',
-        leftTxt: '1 一般关注',
-        midTxt: '3 比较看重',
-        rightTxt: '5 核心看重',
         allowOtherNote: true,
         otherNotePlaceholder: '其他期待的能力成果（选填）…',
         items: [
@@ -1889,48 +2002,52 @@
           { key: 'critical', label: '3. 培养独立思辨、不盲从 AI' },
           { key: 'creative', label: '4. 激发创意表达与审美' },
           { key: 'express', label: '5. 锻炼表达与落地提升能力' }
-        ],
-        next: () => 'q9_mode'
+        ]
       },
       q9_mode: {
-        sec: 4,
-        stepNum: 10,
-        code: 'Q09 · 课堂模式偏好',
+        code: 'Q10 · 课堂模式偏好',
         title: '您认为孩子更适合什么样的课堂模式？',
-        type: 'single',
+        type: 'single_inline',
+        requiredMsg: '请选择倾向的课堂模式',
         options: [
           { val: 'pbl', icon: '🚀', label: '项目式创作课堂', sub: '围绕主题动手创作完整作品' },
           { val: 'inquiry', icon: '🧭', label: '探究试错式课堂', sub: '自主试错探索，老师启发引导' },
           { val: 'gamified', icon: '🎮', label: '趣味游戏化课堂', sub: '结合情境闯关互动掌握方法' },
           { val: 'lecture', icon: '📖', label: '老师系统讲授为主', sub: '老师先讲解示范，再带练巩固' },
           { val: 'match', icon: '🤝', label: '不太确定，看课程安排' }
-        ],
-        next: () => 'q10_budget'
+        ]
       },
       q10_budget: {
-        sec: 4,
-        stepNum: 11,
-        code: 'Q10 · 课程预算预期',
+        code: 'Q11 · 课程预算预期',
         title: '5 天线下精品小班，您的心理合理预算是？',
         type: 'ticket',
+        requiredMsg: '请选择您的心理预算区间',
         options: [
           { val: '1000-1600', price: '¥1,000–1,600', note: '基础入门档' },
           { val: '1600-2200', price: '¥1,600–2,200', note: '品质素养档' },
           { val: '2200-2800', price: '¥2,200–2,800', note: '深度实战档' },
           { val: '2800-4000', price: '¥2,800–4,000', note: '高配双师档' }
-        ],
-        next: () => 'q11_closing'
+        ]
       },
       q11_closing: {
-        sec: 4,
-        stepNum: 12,
-        code: 'Q11 · 补充与疑问（选填）',
+        code: 'Q12 · 补充与疑问（选填）',
         title: '补充您关心的细节或对少儿 AI 课程的想法',
         type: 'closing',
-        tags: ['希望看孩子真实变化', '担心三分钟热度', '关注小班师生比', '希望贴近日常学习'],
-        next: () => 'SUBMIT'
+        tags: ['希望看孩子真实变化', '担心三分钟热度', '关注小班师生比', '希望贴近日常学习']
       }
     };
+
+    // 8 页紧凑饱满编排（短题两题同页合并，彻底消除底部大面积空白）
+    const PAGES = [
+      { sec: 1, getQuestions: () => ['q1', 'q2'] },
+      { sec: 2, getQuestions: (a) => ['q3', a.q3 === 'A' ? 'q4_zero' : (a.q3 === 'D' ? 'q4_adv' : 'q4_habit')] },
+      { sec: 2, getQuestions: (a) => ['q5', a.q5 === 'yes' ? 'q5_pit' : 'q5_new'] },
+      { sec: 3, getQuestions: () => ['q6_likert'] },
+      { sec: 3, getQuestions: () => ['q7_scene'] },
+      { sec: 3, getQuestions: () => ['q8_outcomes'] },
+      { sec: 4, getQuestions: () => ['q9_mode', 'q10_budget'] },
+      { sec: 4, getQuestions: () => ['q11_closing'] }
+    ];
 
     // =========================================================
     // 4. UI RENDERING ENGINE
@@ -1959,7 +2076,7 @@
         toEl.classList.remove('bump');
         void toEl.offsetWidth;
         toEl.classList.add('bump');
-      }, 370);
+      }, 360);
     }
 
     function updateSectionPills(activeSec) {
@@ -1971,47 +2088,36 @@
       });
     }
 
-    function renderStep() {
-      const id = state.history[state.history.length - 1];
-      const node = NODES[id];
-      stepStartMs = Date.now();
+    function buildQuestionBlock(qid) {
+      const node = QUESTIONS[qid];
+      const wrap = document.createElement('div');
 
-      const totalSteps = 12;
-      document.getElementById('step-pill').textContent = `${String(node.stepNum).padStart(2, '0')} / ${totalSteps}`;
-      document.getElementById('progress-fill').style.width = `${Math.min(96, Math.round((node.stepNum / totalSteps) * 100))}%`;
-      updateSectionPills(node.sec);
-
-      const secInfo = SECTIONS[node.sec];
-      let badgeTxt = '点选即进下一题';
-      if (node.type === 'cart') badgeTxt = node.max >= 6 ? '可多选' : `可选 1–${node.max} 项`;
+      let badgeTxt = '单选';
+      if (node.type === 'cart') badgeTxt = node.max >= 6 ? '可多选' : `选 1–${node.max} 项`;
       else if (node.type === 'likert') badgeTxt = '点选 1–5';
-      else if (node.type === 'closing') badgeTxt = '选填 · 可直接提交';
+      else if (node.type === 'progress_bars') badgeTxt = '滑动或点按进度条';
+      else if (node.type === 'closing') badgeTxt = '选填';
 
-      mountEl.innerHTML = `
-        <div class="section-banner">
-          <div><span class="sec-tag">${secInfo.code}</span><span class="sec-name">${secInfo.name}</span></div>
-          <span class="sec-sub">${secInfo.sub}</span>
+      wrap.innerHTML = `
+        <div class="q-meta">
+          <span class="q-code">${node.code}</span>
+          <span class="q-badge" id="badge-${qid}">${badgeTxt}</span>
         </div>
-        <section class="q-card">
-          <div class="q-meta">
-            <span class="q-code">${node.code}</span>
-            <span class="q-badge" id="type-tag">${badgeTxt}</span>
-          </div>
-          <h2 class="q-title">${node.title}</h2>
-          <div id="q-body"></div>
-          <div class="err-msg" id="err-msg">请至少选择 1 项后再继续</div>
-        </section>
+        <h2 class="q-title">${node.title}</h2>
+        <div class="q-body-slot"></div>
+        <div class="err-msg" id="err-${qid}">${node.requiredMsg || '请先完成本题'}</div>
       `;
 
-      const bodyEl = document.getElementById('q-body');
+      const bodyEl = wrap.querySelector('.q-body-slot');
+      const errEl = wrap.querySelector(`#err-${qid}`);
 
-      if (node.type === 'single') {
+      if (node.type === 'single_inline') {
         const list = document.createElement('div');
         list.className = 'opt-list' + (node.grid2 ? ' grid-2' : '');
         node.options.forEach(o => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'opt-btn' + (state.answers[id] === o.val ? ' selected' : '');
+          btn.className = 'opt-btn' + (state.answers[qid] === o.val ? ' selected' : '');
           btn.innerHTML = `
             <span class="opt-icon">${o.icon}</span>
             <div class="opt-main">
@@ -2023,17 +2129,22 @@
           btn.addEventListener('click', () => {
             navigator.vibrate?.(10);
             ensureTimerStarted();
-            state.answers[id] = o.val;
-            list.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected'));
-            btn.classList.add('selected');
-            setTimeout(() => advance(id, node), 170);
+            const prev = state.answers[qid];
+            state.answers[qid] = o.val;
+            errEl.style.display = 'none';
+            if (node.rerenderPageOnSelect && prev !== o.val) {
+              renderPage();
+            } else {
+              list.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected'));
+              btn.classList.add('selected');
+            }
           });
           list.appendChild(btn);
         });
         bodyEl.appendChild(list);
 
       } else if (node.type === 'cart') {
-        if (!Array.isArray(state.answers[id])) state.answers[id] = [];
+        if (!Array.isArray(state.answers[qid])) state.answers[qid] = [];
         const list = document.createElement('div');
         list.className = 'cart-list' + (node.grid2 ? ' grid-2' : '');
 
@@ -2043,9 +2154,9 @@
         otherInput.type = 'text';
         otherInput.className = 'text-input';
         otherInput.placeholder = node.otherPlaceholder || '请补充具体内容…';
-        otherInput.value = state.answers.otherText[id] || '';
+        otherInput.value = state.answers.otherText[qid] || '';
         otherInput.addEventListener('input', e => {
-          state.answers.otherText[id] = e.target.value;
+          state.answers.otherText[qid] = e.target.value;
         });
         otherWrap.appendChild(otherInput);
 
@@ -2053,7 +2164,7 @@
         dock.className = 'cart-dock';
 
         const syncCartUI = () => {
-          const picked = state.answers[id];
+          const picked = state.answers[qid];
           list.querySelectorAll('.cart-item').forEach(el => {
             const on = picked.includes(el.dataset.val);
             el.classList.toggle('in-cart', on);
@@ -2067,7 +2178,7 @@
                 const found = node.options.find(x => x.val === v);
                 return `<span class="cart-chip">${found ? found.label.replace(/（.*?）/g, '') : v}</span>`;
               }).join('')
-            : '<span style="font-size:11px; color:rgba(255,255,255,0.68);">点选上方卡片加入</span>';
+            : '<span style="font-size:11px; color:rgba(255,255,255,0.68);">点选上方选项</span>';
           dock.innerHTML = `
             <div class="cart-dock-left">
               <span>🛒 ${node.cartTitle}</span>
@@ -2094,29 +2205,23 @@
           item.addEventListener('click', () => {
             navigator.vibrate?.(8);
             ensureTimerStarted();
-            let cur = [...state.answers[id]];
+            let cur = [...state.answers[qid]];
             if (cur.includes(o.val)) {
-              state.answers[id] = cur.filter(x => x !== o.val);
+              state.answers[qid] = cur.filter(x => x !== o.val);
               syncCartUI();
             } else {
-              if (o.exclusive) {
-                cur = [o.val];
-              } else {
-                const exclVals = node.options.filter(x => x.exclusive).map(x => x.val);
-                cur = cur.filter(x => !exclVals.includes(x));
-                if (cur.length >= node.max) {
-                  const tagEl = document.getElementById('type-tag');
-                  tagEl.classList.remove('shake');
-                  void tagEl.offsetWidth;
-                  tagEl.classList.add('shake');
-                  tagEl.textContent = `最多选 ${node.max} 项`;
-                  setTimeout(() => { tagEl.classList.remove('shake'); tagEl.textContent = badgeTxt; }, 1200);
-                  return;
-                }
-                cur.push(o.val);
+              if (cur.length >= node.max) {
+                const tagEl = wrap.querySelector(`#badge-${qid}`);
+                tagEl.classList.remove('shake');
+                void tagEl.offsetWidth;
+                tagEl.classList.add('shake');
+                tagEl.textContent = `最多选 ${node.max} 项`;
+                setTimeout(() => { tagEl.classList.remove('shake'); tagEl.textContent = badgeTxt; }, 1200);
+                return;
               }
-              state.answers[id] = cur;
-              document.getElementById('err-msg').style.display = 'none';
+              cur.push(o.val);
+              state.answers[qid] = cur;
+              errEl.style.display = 'none';
               launchFlyingOrb(item.querySelector('.cart-pill'), dock);
               syncCartUI();
               if (o.isOther) setTimeout(() => otherInput.focus(), 80);
@@ -2162,17 +2267,70 @@
           bodyEl.appendChild(row);
         });
 
+      } else if (node.type === 'progress_bars') {
+        const legend = document.createElement('div');
+        legend.className = 'pbar-legend';
+        legend.innerHTML = `<span>← 一般关注</span><span>比较看重</span><span>非常看重 →</span>`;
+        bodyEl.appendChild(legend);
+
+        const levelNames = { 1: '随缘关注', 2: '适度关注', 3: '比较看重', 4: '重点培养', 5: '核心必选' };
+        const bucket = state.answers[node.stateKey];
+
+        node.items.forEach(it => {
+          const row = document.createElement('div');
+          row.className = 'pbar-item';
+          const initVal = bucket[it.key] || 4;
+          const toPct = v => Math.round(((v - 1) / 4) * 84 + 16); // 1->16%, 2->37%, 3->58%, 4->79%, 5->100%
+
+          row.innerHTML = `
+            <div class="pbar-head">
+              <span class="pbar-label">${it.label}</span>
+              <span class="pbar-tag ${initVal >= 4 ? 'high' : ''}">${levelNames[initVal]}</span>
+            </div>
+            <div class="pbar-track-wrap">
+              <div class="pbar-track">
+                <div class="pbar-fill" style="width:${toPct(initVal)}%"></div>
+                <div class="pbar-ticks">
+                  <span class="pbar-tick"></span><span class="pbar-tick"></span><span class="pbar-tick"></span>
+                </div>
+              </div>
+              <div class="pbar-thumb" style="left:${toPct(initVal)}%"></div>
+              <input type="range" class="pbar-range" min="1" max="5" step="1" value="${initVal}" aria-label="${it.label}" />
+            </div>
+          `;
+
+          const rangeEl = row.querySelector('.pbar-range');
+          const fillEl = row.querySelector('.pbar-fill');
+          const thumbEl = row.querySelector('.pbar-thumb');
+          const tagEl = row.querySelector('.pbar-tag');
+
+          rangeEl.addEventListener('input', () => {
+            navigator.vibrate?.(6);
+            ensureTimerStarted();
+            state.likertTouched = true;
+            const v = Number(rangeEl.value);
+            bucket[it.key] = v;
+            const pct = toPct(v);
+            fillEl.style.width = `${pct}%`;
+            thumbEl.style.left = `${pct}%`;
+            tagEl.textContent = levelNames[v];
+            tagEl.classList.toggle('high', v >= 4);
+          });
+
+          bodyEl.appendChild(row);
+        });
+
         if (node.allowOtherNote) {
-          const wrap = document.createElement('div');
-          wrap.style.marginTop = '10px';
+          const otherBox = document.createElement('div');
+          otherBox.style.marginTop = '11px';
           const inp = document.createElement('input');
           inp.type = 'text';
           inp.className = 'text-input';
           inp.placeholder = node.otherNotePlaceholder;
-          inp.value = state.answers.otherText[id] || '';
-          inp.addEventListener('input', e => { state.answers.otherText[id] = e.target.value; });
-          wrap.appendChild(inp);
-          bodyEl.appendChild(wrap);
+          inp.value = state.answers.otherText[qid] || '';
+          inp.addEventListener('input', e => { state.answers.otherText[qid] = e.target.value; });
+          otherBox.appendChild(inp);
+          bodyEl.appendChild(otherBox);
         }
 
       } else if (node.type === 'ticket') {
@@ -2181,15 +2339,15 @@
         node.options.forEach(o => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'ticket-card' + (state.answers[id] === o.val ? ' selected' : '');
+          btn.className = 'ticket-card' + (state.answers[qid] === o.val ? ' selected' : '');
           btn.innerHTML = `<div class="ticket-price">${o.price}</div><div class="ticket-note">${o.note}</div>`;
           btn.addEventListener('click', () => {
             navigator.vibrate?.(10);
             ensureTimerStarted();
-            state.answers[id] = o.val;
+            state.answers[qid] = o.val;
+            errEl.style.display = 'none';
             grid.querySelectorAll('.ticket-card').forEach(x => x.classList.remove('selected'));
             btn.classList.add('selected');
-            setTimeout(() => advance(id, node), 170);
           });
           grid.appendChild(btn);
         });
@@ -2229,7 +2387,6 @@
         const ta2 = document.createElement('textarea');
         ta2.id = 'q13-input';
         ta2.className = 'area-input';
-        ta2.style.minHeight = '66px';
         ta2.placeholder = '例如对教学方式、培养方向或课堂设计的任何疑问与建议…';
         ta2.value = state.answers.q13_questions || '';
         ta2.addEventListener('input', e => { state.answers.q13_questions = e.target.value; });
@@ -2237,57 +2394,110 @@
         bodyEl.appendChild(q13Block);
       }
 
-      stickyInner.innerHTML = '';
-      const needNext = node.type !== 'single' && node.type !== 'ticket';
-      if (state.history.length === 1 && !needNext) {
-        stickyNav.style.display = 'none';
-      } else {
-        stickyNav.style.display = 'block';
-        if (state.history.length > 1) {
-          const back = document.createElement('button');
-          back.type = 'button';
-          back.className = 'btn btn-ghost';
-          back.textContent = '← 上一题';
-          back.addEventListener('click', () => {
-            state.history.pop();
-            renderStep();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-          stickyInner.appendChild(back);
-        }
-        if (needNext) {
-          const next = document.createElement('button');
-          next.type = 'button';
-          next.className = 'btn btn-primary';
-          next.id = 'next-step-btn';
-          next.textContent = id === 'q11_closing' ? '✨ 提交并查看初步画像' : '下一题 ➔';
-          next.addEventListener('click', () => advance(id, node));
-          stickyInner.appendChild(next);
-        } else {
-          const hint = document.createElement('span');
-          hint.style.cssText = 'font-size:11.5px; color:var(--ink-muted); font-weight:700; margin-left:auto;';
-          hint.textContent = '点选选项自动进入下一题';
-          stickyInner.appendChild(hint);
-        }
-      }
+      return wrap;
     }
 
-    function advance(id, node) {
-      if (node.type === 'cart') {
-        const cur = state.answers[id];
-        if (!Array.isArray(cur) || cur.length === 0) {
-          const err = document.getElementById('err-msg');
-          err.style.display = 'block';
-          err.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          return;
+    function renderPage() {
+      const page = PAGES[state.pageIdx];
+      pageStartMs = Date.now();
+
+      const totalPages = PAGES.length;
+      document.getElementById('step-pill').textContent = `${String(state.pageIdx + 1).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
+      document.getElementById('progress-fill').style.width = `${Math.min(96, Math.round(((state.pageIdx + 1) / totalPages) * 100))}%`;
+      updateSectionPills(page.sec);
+
+      const qids = page.getQuestions(state.answers);
+      mountEl.innerHTML = '';
+
+      const stack = document.createElement('div');
+      stack.className = 'page-stack';
+
+      const card = document.createElement('section');
+      card.className = 'q-card';
+
+      qids.forEach((qid, idx) => {
+        if (idx > 0) {
+          const hr = document.createElement('hr');
+          hr.className = 'q-divider';
+          card.appendChild(hr);
+        }
+        card.appendChild(buildQuestionBlock(qid));
+      });
+
+      stack.appendChild(card);
+      mountEl.appendChild(stack);
+
+      // Sticky Bottom Action Bar
+      stickyNav.style.display = 'block';
+      stickyInner.innerHTML = '';
+      if (state.pageIdx > 0) {
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'btn btn-ghost';
+        back.textContent = '← 上一页';
+        back.addEventListener('click', () => {
+          state.pageIdx--;
+          renderPage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        stickyInner.appendChild(back);
+      }
+
+      const isLast = state.pageIdx === totalPages - 1;
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'btn btn-primary';
+      next.id = 'next-step-btn';
+      next.textContent = isLast ? '✨ 提交并查看初步画像' : '下一页 ➔';
+      next.addEventListener('click', () => advancePage());
+      stickyInner.appendChild(next);
+    }
+
+    function advancePage() {
+      const page = PAGES[state.pageIdx];
+      const qids = page.getQuestions(state.answers);
+
+      for (const qid of qids) {
+        const node = QUESTIONS[qid];
+        if (node.type === 'single_inline' || node.type === 'ticket') {
+          if (!state.answers[qid]) {
+            const err = document.getElementById(`err-${qid}`);
+            if (err) {
+              err.style.display = 'block';
+              err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
+          }
+        } else if (node.type === 'cart') {
+          const cur = state.answers[qid];
+          if (!Array.isArray(cur) || cur.length === 0) {
+            const err = document.getElementById(`err-${qid}`);
+            if (err) {
+              err.style.display = 'block';
+              err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
+          }
         }
       }
-      state.perStepSec[id] = Math.max(1, Math.round((Date.now() - stepStartMs) / 1000));
-      const nxt = node.next(state.answers);
-      if (nxt === 'SUBMIT') submitAll();
-      else {
-        state.history.push(nxt);
-        renderStep();
+
+      // Clean unused branch arrays so recorded answers reflect only active branches
+      if (state.pageIdx === 1) {
+        const activeQ4 = state.answers.q3 === 'A' ? 'q4_zero' : (state.answers.q3 === 'D' ? 'q4_adv' : 'q4_habit');
+        ['q4_zero', 'q4_habit', 'q4_adv'].forEach(k => { if (k !== activeQ4) delete state.answers[k]; });
+      }
+      if (state.pageIdx === 2) {
+        const activeQ5Sub = state.answers.q5 === 'yes' ? 'q5_pit' : 'q5_new';
+        ['q5_pit', 'q5_new'].forEach(k => { if (k !== activeQ5Sub) delete state.answers[k]; });
+      }
+
+      state.perStepSec[`page_${state.pageIdx + 1}`] = Math.max(1, Math.round((Date.now() - pageStartMs) / 1000));
+
+      if (state.pageIdx === PAGES.length - 1) {
+        submitAll();
+      } else {
+        state.pageIdx++;
+        renderPage();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -2397,7 +2607,7 @@
       }
 
       await Promise.all([
-        Promise.race([cloudPromise, new Promise(res => setTimeout(res, 2000))]),
+        Promise.race([cloudPromise, new Promise(res => setTimeout(res, 5500))]),
         new Promise(res => setTimeout(res, 920))
       ]);
 
@@ -2412,7 +2622,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    renderStep();
+    renderPage();
   </script>
 </body>
 </html>
