@@ -447,7 +447,7 @@
       width: 100%;
       border: none;
       border-top: 1.5px dashed var(--line);
-      margin: 13px 0 12px;
+      margin: 16px 0 15px;
     }
     .sub-branch-slot {
       transition: opacity 0.2s ease;
@@ -459,67 +459,31 @@
       background: var(--cream-muted);
       border: 1.5px dashed var(--line);
       border-radius: 11px;
-      padding: 15px 12px;
+      padding: 16px 12px;
       text-align: center;
       font-size: 12.2px;
       font-weight: 700;
       color: var(--ink-muted);
     }
 
-    /* =========================================================
-       INTERACTIVE Q&A DIALOGUE BUBBLES (教研老师提问气泡 + 家长回应微反馈)
-       ========================================================= */
-    .qa-ask-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      margin-bottom: 9px;
-    }
-    .qa-mentor-avatar {
-      width: 31px;
-      height: 31px;
-      border-radius: 50%;
-      background: var(--sea-dark);
-      border: 1.5px solid var(--sea-dark);
-      box-shadow: 1.5px 1.5px 0 rgba(13, 53, 98, 0.22);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .qa-mentor-avatar svg {
-      width: 21px;
-      height: 21px;
-      display: block;
-    }
-    .qa-ask-bubble {
-      flex: 1;
-      min-width: 0;
-      background: #F3F8FF;
-      border: 1.5px solid var(--sea-dark);
-      border-radius: 3px 13px 13px 13px;
-      padding: 8px 11px 9px;
-      position: relative;
-    }
     .q-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 3px;
+      margin-bottom: 5px;
     }
     .q-code {
-      font-size: 10.8px;
+      font-size: 11px;
       font-weight: 800;
-      color: var(--sea-mid);
+      color: var(--coral);
     }
     .q-badge {
-      font-size: 10.2px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 1.5px 7.5px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: #FFF;
+      background: var(--cream-muted);
       border: 1px solid var(--line);
       color: var(--ink-soft);
     }
@@ -530,89 +494,11 @@
       animation: headShake 0.34s ease;
     }
     .q-title {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
-      line-height: 1.38;
+      line-height: 1.42;
       color: var(--sea-dark);
-      margin-bottom: 0;
-    }
-
-    .qa-reply-zone {
-      margin-top: 8px;
-      min-height: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .qa-reply-zone.bump {
-      animation: cartBump 0.26s ease;
-    }
-    .qa-wait-pill {
-      align-self: flex-end;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      background: rgba(244, 238, 224, 0.55);
-      border: 1.2px dashed var(--line);
-      border-radius: 11px 3px 11px 11px;
-      padding: 4.5px 10px;
-    }
-    .qa-parent-row {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 6px;
-      animation: softFade 0.2s ease;
-    }
-    .qa-parent-bubble {
-      max-width: 90%;
-      background: #FFF6D6;
-      border: 1.5px solid var(--sea-dark);
-      border-radius: 12px 3px 12px 12px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--sea-dark);
-      line-height: 1.35;
-      box-shadow: 1.5px 1.5px 0 var(--sea-dark);
-    }
-    .qa-parent-cnt {
-      display: inline-block;
-      background: var(--sea-dark);
-      color: var(--sun);
-      font-family: var(--font-mono);
-      font-size: 10.2px;
-      font-weight: 900;
-      padding: 0.5px 6px;
-      border-radius: 999px;
-      margin-left: 5px;
-      vertical-align: 0.5px;
-    }
-    .qa-parent-avatar {
-      font-size: 10.5px;
-      font-weight: 800;
-      background: var(--coral);
-      color: #FFF;
-      border: 1.3px solid var(--sea-dark);
-      border-radius: 999px;
-      padding: 2px 7px;
-      flex-shrink: 0;
-    }
-    .qa-echo-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 5px;
-      font-size: 11.2px;
-      font-weight: 700;
-      color: var(--sea-mid);
-      line-height: 1.36;
-      padding-left: 3px;
-      animation: softFade 0.24s ease;
-    }
-    .qa-echo-dot {
-      color: var(--coral);
-      font-weight: 900;
-      flex-shrink: 0;
+      margin-bottom: 10px;
     }
 
     /* =========================================================
@@ -712,12 +598,12 @@
       min-height: 46px;
     }
     .opt-list.grid-2.tall-grid {
-      gap: 9px;
+      gap: 10px;
     }
     .opt-list.grid-2.tall-grid .opt-btn {
-      padding: 10px 10px;
-      gap: 8px;
-      min-height: 52px;
+      padding: 12px 11px;
+      gap: 9px;
+      min-height: 58px;
     }
     .opt-list.grid-2.tall-grid .opt-icon {
       width: 28px;
@@ -856,12 +742,12 @@
       min-height: 42px;
     }
     .cart-list.grid-2.tall-grid {
-      gap: 9px;
+      gap: 10px;
     }
     .cart-list.grid-2.tall-grid .cart-item {
-      padding: 9.5px 10px;
+      padding: 11px 10px;
       gap: 7px;
-      min-height: 47px;
+      min-height: 52px;
     }
     .cart-list.grid-2.tall-grid .cart-name {
       font-size: 13px;
@@ -1213,7 +1099,7 @@
 
     textarea.area-input {
       width: 100%;
-      min-height: 104px;
+      min-height: 122px;
       border: 1.6px solid var(--sea-dark);
       border-radius: 11px;
       padding: 11px 12px;
@@ -2384,131 +2270,6 @@
       });
     }
 
-    const MENTOR_AVATAR_SVG = `
-      <svg viewBox="0 0 36 36" aria-hidden="true">
-        <circle cx="18" cy="16" r="11" fill="#E8552E"/>
-        <path d="M8 23 Q10 30 13 26 Q16 31 18 26 Q20 31 23 26 Q26 30 28 23 Z" fill="#E8552E"/>
-        <ellipse cx="14" cy="15.5" rx="3.2" ry="3.8" fill="#F6CF46"/>
-        <ellipse cx="22" cy="15.5" rx="3.2" ry="3.8" fill="#F6CF46"/>
-        <circle cx="14.4" cy="15.8" r="1.6" fill="#0D3562"/>
-        <circle cx="22.4" cy="15.8" r="1.6" fill="#0D3562"/>
-      </svg>
-    `;
-
-    const SINGLE_DIALOG_COPY = {
-      q1: {
-        '3': { reply: '我家孩子目前读三年级', echo: '三年级好奇心旺盛，适合从具象趣味体验建立良好的 AI 第一印象' },
-        '4': { reply: '我家孩子目前读四年级', echo: '四年级开始具备分步意识，适合引导把想法说清楚、问具体' },
-        '5': { reply: '我家孩子目前读五年级', echo: '五年级处于逻辑拔节期，正是训练问题拆解与独立思辨的好阶段' },
-        '6': { reply: '我家孩子目前读六年级', echo: '六年级自主意识更强，适合带着真实学习生活问题做完整小项目' }
-      },
-      q3: {
-        A: { reply: '平时基本没独立用过 AI', echo: '零接触正是好起点，能从一开始建立规范、不依赖的人机协作习惯' },
-        B: { reply: '平时主要是查作业或随口问', echo: '很常见！课堂会重点引导他从“直接要答案”转向“追问思路与验证”' },
-        C: { reply: '平时喜欢拿来做语音聊天树洞', echo: '爱表达追问很有潜力，适合把发散聊天转化为有主题的创意作品' },
-        D: { reply: '平时已经试过用 AI 做小作品', echo: '已有主动探索意愿，适合进一步接触任务拆解与作品迭代方法' }
-      },
-      q_parent_ai: {
-        rare: { reply: '我自己平时偶尔听说、很少用', echo: '完全没关系，课堂成果与阶段反馈直观清晰，无需家长具备技术背景' },
-        work: { reply: '我日常会用来查资料、写文档', echo: '您日常有用 AI 提效，更容易看到孩子从“用工具”到“会思考”的变化' },
-        deep: { reply: '我自己平时高频深度使用 AI', echo: '太棒了！您深知驾驭 AI 核心在思维与判断，这正是我们的培养重点' }
-      },
-      q5: {
-        no: { reply: '孩子之前还没报过这类课程', echo: '收到！首次体验很关键，请继续点选下方您最看重的方面 👇' },
-        yes: { reply: '之前报过或正在学相关课程', echo: '了解！欢迎在下方聊聊过往课程的不足，帮我们重点规避 👇' }
-      },
-      q_pay_mode: {
-        trial_first: { reply: '倾向先单次体验课试水，认可再报', echo: '理解，先低门槛验证孩子的课堂投入度与吸收状态最稳妥' },
-        per_project: { reply: '倾向按单期主题项目付费', echo: '清晰轻便，一期落地一个完整原创项目，收获直观看得见' },
-        base_plus_camp: { reply: '倾向基础课 + 按需选配项目陪跑', echo: '兼顾系统打底与个性化兴趣深挖，学习节奏灵活可控' },
-        multi_stage_bundle: { reply: '倾向多阶体系连报（享综合优惠）', echo: '感谢对长期培养的认可，连贯进阶更利于沉淀底层思维习惯' }
-      },
-      q10_budget: {
-        '1000-1600': { reply: '单期心理预期在 ¥1,000–1,600', echo: '已记下您的学费参考，帮助我们打磨高性价比的 15–25 人小班方案' },
-        '1600-2200': { reply: '单期心理预期在 ¥1,600–2,200', echo: '感谢您的坦诚参考，帮助我们匹配更均衡的课时与教研配置' },
-        '2200-2800': { reply: '单期心理预期在 ¥2,200–2,800', echo: '收到您的预期参考，进阶实战项目会重点强化作品深度与指导跟进' },
-        '2800-4000': { reply: '单期心理预期在 ¥2,800–4,000', echo: '感谢认可，深度体系阶段会配套更完整的项目迭代与成长档案' }
-      }
-    };
-
-    function getDialogState(qid, node) {
-      const ans = state.answers;
-      if (node.type === 'single_inline' || node.type === 'ticket') {
-        const v = ans[qid];
-        if (!v) return { wait: '💬 点选上方选项回应教研老师…' };
-        const preset = SINGLE_DIALOG_COPY[qid]?.[v];
-        if (preset) return preset;
-        const opt = node.options.find(o => o.val === v);
-        return { reply: opt ? (opt.label || opt.price) : v, echo: '已记录您的选择' };
-      }
-      if (node.type === 'cart') {
-        const picked = Array.isArray(ans[qid]) ? ans[qid] : [];
-        if (!picked.length) return { wait: `💬 点选上方卡片回应（${node.max >= 6 ? '可多选' : '选 1–' + node.max + ' 项'}）…` };
-        const names = picked.map(v => {
-          const found = node.options.find(x => x.val === v);
-          if (found?.isOther && ans.otherText[qid]?.trim()) return ans.otherText[qid].trim();
-          return found ? found.label.replace(/（.*?）/g, '') : v;
-        });
-        const cntTxt = node.max < 6 ? `${picked.length}/${node.max}` : `${picked.length}项`;
-        const echoMap = {
-          q2: '记录好啦！课堂会把孩子的兴趣融入项目主题，让创作更有内驱力',
-          q5_new: '已记下您的核心关切，这也是我们 15–25 人小班重点打磨的标准',
-          q5_pit: '很真实的反馈！避免“纯玩工具、缺乏思考沉淀”正是我们的设计初衷',
-          q7_scene: '记下啦！贴近真实生活学习的主题，孩子做出来才不会“次抛闲置”'
-        };
-        return {
-          reply: names.join('、'),
-          cnt: cntTxt,
-          echo: echoMap[qid] || '已记下您的偏好选择'
-        };
-      }
-      if (node.type === 'likert') {
-        const bucket = ans[node.stateKey] || {};
-        const vals = node.items.map(it => Number(bucket[it.key]) || 0).filter(v => v > 0);
-        if (!vals.length) return { wait: '💬 请逐条点选 1–5 分回应孩子日常表现…' };
-        if (vals.length < node.items.length) {
-          return {
-            reply: `已回应 ${vals.length}/${node.items.length} 项日常表现`,
-            echo: `还差 ${node.items.length - vals.length} 项，点选完整后教研诊断会更准确`
-          };
-        }
-        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-        return {
-          reply: '已完成孩子 5 项日常思维与行动表现反馈',
-          echo: avg >= 3.8
-            ? '孩子日常思维与动手基础很不错，很适合在项目实战中进一步拔高'
-            : '孩子的日常习惯基线已记录，课堂会通过分步拆解脚手架循序引导'
-        };
-      }
-      if (node.type === 'progress_bars') {
-        const bucket = ans[node.stateKey] || {};
-        const entries = node.items.map(it => ({ label: it.label.replace(/^\d+\.\s*/, ''), v: Number(bucket[it.key]) || 0 }));
-        const done = entries.filter(x => x.v > 0);
-        if (!done.length) return { wait: '💬 轻点或滑动上方进度条回应您的培养重心…' };
-        if (done.length < node.items.length) {
-          return {
-            reply: `已调节 ${done.length}/${node.items.length} 项培养成果重视度`,
-            echo: `还有 ${node.items.length - done.length} 项待滑动调节`
-          };
-        }
-        const topItems = [...done].sort((a, b) => b.v - a.v).slice(0, 2).map(x => x.label.split('，')[0]);
-        return {
-          reply: `核心看重：${topItems.join('、')} 等`,
-          echo: '您的培养重心已同步，教研组将据此匹配各阶段课堂的能力训练权重'
-        };
-      }
-      if (node.type === 'closing') {
-        const t1 = (ans.q12_detail || '').trim();
-        const t2 = (ans.q13_questions || '').trim();
-        if (!t1 && !t2) return { wait: '💬 本页选填，可点选上方标签补充想法，或直接提交查看画像' };
-        return {
-          reply: '已补充关心的课程细节与想法',
-          echo: '感谢您的细致分享，教研团队会逐条认真研读！'
-        };
-      }
-      return { wait: '💬 待回应…' };
-    }
-
     function buildQuestionBlock(qid, onBranchChange) {
       const node = QUESTIONS[qid];
       const wrap = document.createElement('div');
@@ -2520,42 +2281,17 @@
       else if (node.type === 'closing') badgeTxt = '选填';
 
       wrap.innerHTML = `
-        <div class="qa-ask-row">
-          <span class="qa-mentor-avatar">${MENTOR_AVATAR_SVG}</span>
-          <div class="qa-ask-bubble">
-            <div class="q-meta">
-              <span class="q-code">教研老师 · ${node.code}</span>
-              <span class="q-badge" id="badge-${qid}">${badgeTxt}</span>
-            </div>
-            <h2 class="q-title">${node.title}</h2>
-          </div>
+        <div class="q-meta">
+          <span class="q-code">${node.code}</span>
+          <span class="q-badge" id="badge-${qid}">${badgeTxt}</span>
         </div>
+        <h2 class="q-title">${node.title}</h2>
         <div class="q-body-slot"></div>
-        <div class="qa-reply-zone" id="reply-${qid}"></div>
         <div class="err-msg" id="err-${qid}">${node.requiredMsg || '请先完成本题'}</div>
       `;
 
       const bodyEl = wrap.querySelector('.q-body-slot');
-      const replyEl = wrap.querySelector(`#reply-${qid}`);
       const errEl = wrap.querySelector(`#err-${qid}`);
-
-      const escTxt = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-
-      const syncReplyUI = () => {
-        const d = getDialogState(qid, node);
-        if (d.wait) {
-          replyEl.innerHTML = `<div class="qa-wait-pill">${escTxt(d.wait)}</div>`;
-        } else {
-          const cntHtml = d.cnt ? `<span class="qa-parent-cnt">${escTxt(d.cnt)}</span>` : '';
-          replyEl.innerHTML = `
-            <div class="qa-parent-row">
-              <div class="qa-parent-bubble">“${escTxt(d.reply)}”${cntHtml}</div>
-              <span class="qa-parent-avatar">家长</span>
-            </div>
-            ${d.echo ? `<div class="qa-echo-row"><span class="qa-echo-dot">✦</span><span>${escTxt(d.echo)}</span></div>` : ''}
-          `;
-        }
-      };
 
       if (node.type === 'single_inline') {
         const list = document.createElement('div');
@@ -2584,7 +2320,6 @@
             errEl.style.display = 'none';
             list.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected'));
             btn.classList.add('selected');
-            syncReplyUI();
 
             // 局部更新下方联动子题（不重绘整卡，零闪烁，并清理旧分支残留）
             if (node.branchTarget && prev !== o.val && typeof onBranchChange === 'function') {
@@ -2603,7 +2338,6 @@
           list.appendChild(btn);
         });
         bodyEl.appendChild(list);
-        syncReplyUI();
 
       } else if (node.type === 'cart') {
         if (!Array.isArray(state.answers[qid])) state.answers[qid] = [];
@@ -2619,9 +2353,11 @@
         otherInput.value = state.answers.otherText[qid] || '';
         otherInput.addEventListener('input', e => {
           state.answers.otherText[qid] = e.target.value;
-          syncReplyUI();
         });
         otherWrap.appendChild(otherInput);
+
+        const dock = document.createElement('div');
+        dock.className = 'cart-dock';
 
         const syncCartUI = () => {
           const picked = state.answers[qid];
@@ -2632,7 +2368,20 @@
           });
           const hasOther = node.options.some(o => o.isOther && picked.includes(o.val));
           otherWrap.classList.toggle('show', hasOther);
-          syncReplyUI();
+
+          const chipsHtml = picked.length
+            ? picked.map(v => {
+                const found = node.options.find(x => x.val === v);
+                return `<span class="cart-chip">${found ? found.label.replace(/（.*?）/g, '') : v}</span>`;
+              }).join('')
+            : '<span style="font-size:11px; color:rgba(255,255,255,0.68);">点选上方选项</span>';
+          dock.innerHTML = `
+            <div class="cart-dock-left">
+              <span>🛒 ${node.cartTitle}</span>
+              <span class="cart-cnt">${picked.length}${node.max < 6 ? '/' + node.max : ''}</span>
+            </div>
+            <div class="cart-chips">${chipsHtml}</div>
+          `;
         };
 
         node.options.forEach(o => {
@@ -2669,7 +2418,7 @@
               cur.push(o.val);
               state.answers[qid] = cur;
               errEl.style.display = 'none';
-              launchFlyingOrb(item.querySelector('.cart-pill'), replyEl);
+              launchFlyingOrb(item.querySelector('.cart-pill'), dock);
               syncCartUI();
               if (o.isOther) setTimeout(() => otherInput.focus(), 80);
             }
@@ -2679,6 +2428,7 @@
 
         bodyEl.appendChild(list);
         bodyEl.appendChild(otherWrap);
+        bodyEl.appendChild(dock);
         syncCartUI();
 
       } else if (node.type === 'likert') {
@@ -2715,14 +2465,12 @@
                 row.classList.remove('missing');
                 errEl.style.display = 'none';
                 renderRow();
-                syncReplyUI();
               });
             });
           };
           renderRow();
           bodyEl.appendChild(row);
         });
-        syncReplyUI();
 
       } else if (node.type === 'progress_bars') {
         // 原生 Pointer/Touch 坐标映射进度条：初始停在最左侧起点(0%)，轻点或拖拽落入 1~5 档(20%~100%)
@@ -2776,8 +2524,7 @@
             if (!rect.width) return;
             const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
             const snapped = Math.max(1, Math.min(5, Math.round(ratio * 5)));
-            const changed = bucket[it.key] !== snapped;
-            if (changed) {
+            if (bucket[it.key] !== snapped) {
               navigator.vibrate?.(6);
               bucket[it.key] = snapped;
             }
@@ -2792,7 +2539,6 @@
             tagEl.classList.remove('idle');
             tagEl.classList.toggle('high', snapped >= 4);
             hitArea.setAttribute('aria-valuenow', String(snapped));
-            if (snap || changed) syncReplyUI();
           };
 
           let activePtr = null;
@@ -2839,7 +2585,6 @@
           otherBox.appendChild(inp);
           bodyEl.appendChild(otherBox);
         }
-        syncReplyUI();
 
       } else if (node.type === 'ticket') {
         const grid = document.createElement('div');
@@ -2856,12 +2601,10 @@
             errEl.style.display = 'none';
             grid.querySelectorAll('.ticket-card').forEach(x => x.classList.remove('selected'));
             btn.classList.add('selected');
-            syncReplyUI();
           });
           grid.appendChild(btn);
         });
         bodyEl.appendChild(grid);
-        syncReplyUI();
 
       } else if (node.type === 'closing') {
         const lbl1 = document.createElement('label');
@@ -2875,10 +2618,7 @@
         ta1.className = 'area-input';
         ta1.placeholder = '可点选上方标签，或简短写下孩子的学习习惯与期待…';
         ta1.value = state.answers.q12_detail || '';
-        ta1.addEventListener('input', e => {
-          state.answers.q12_detail = e.target.value;
-          syncReplyUI();
-        });
+        ta1.addEventListener('input', e => { state.answers.q12_detail = e.target.value; });
 
         node.tags.forEach(t => {
           const b = document.createElement('button');
@@ -2888,7 +2628,6 @@
           b.addEventListener('click', () => {
             ta1.value = ta1.value ? `${ta1.value}；${t}` : t;
             state.answers.q12_detail = ta1.value;
-            syncReplyUI();
           });
           tagRow.appendChild(b);
         });
@@ -2903,13 +2642,9 @@
         ta2.className = 'area-input';
         ta2.placeholder = '例如对教学方式、培养方向或课堂设计的任何疑问与建议…';
         ta2.value = state.answers.q13_questions || '';
-        ta2.addEventListener('input', e => {
-          state.answers.q13_questions = e.target.value;
-          syncReplyUI();
-        });
+        ta2.addEventListener('input', e => { state.answers.q13_questions = e.target.value; });
         q13Block.appendChild(ta2);
         bodyEl.appendChild(q13Block);
-        syncReplyUI();
       }
 
       return wrap;
