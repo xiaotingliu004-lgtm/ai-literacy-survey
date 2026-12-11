@@ -1623,9 +1623,9 @@
       </div>
       <div class="section-tabs" id="section-tabs">
         <button type="button" class="sec-pill active" data-sec="1" data-start-page="0">① 基础学情</button>
-        <button type="button" class="sec-pill" data-sec="2" data-start-page="1">② 习惯前提</button>
+        <button type="button" class="sec-pill" data-sec="2" data-start-page="2">② 报课经历</button>
         <button type="button" class="sec-pill" data-sec="3" data-start-page="3">③ 素养提升</button>
-        <button type="button" class="sec-pill" data-sec="4" data-start-page="6">④ 课堂期望</button>
+        <button type="button" class="sec-pill" data-sec="4" data-start-page="6">④ 课程期望</button>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </header>
@@ -1720,7 +1720,7 @@
                 <span class="faq-action">展开 ▾</span>
               </button>
               <div class="faq-a-wrap">
-                <div class="faq-a">完全可以。9–12 岁课程全程采用中文自然语言与多模态交互，线下实验室配备专业教学设备与双师小班启发引导，重在培养孩子“想清楚、问明白、敢试错”，无需编程或英语前置基础。</div>
+                <div class="faq-a">完全可以。9–12 岁课程全程采用中文自然语言与多模态交互，线下实验室配备专业教学设备与 15–25 人小班导师跟进引导，重在培养孩子“想清楚、问明白、敢试错”，无需编程或英语前置基础。</div>
               </div>
             </div>
           </div>
@@ -1912,11 +1912,13 @@
       answers: {
         q1: '',
         q2: [],
-        q3: '', // 修复 Bug 2：初始不默认预选，由家长真实点选后局部展开对应分支
-        q5: '', // 修复 Bug 2：初始不默认预选
-        q6_likert: { split: 0, ask: 0, verify: 0, remix: 0, build: 0 }, // 修复 Bug 3：初始空白态 0
-        q8_outcomes: { collab: 4, logic: 4, critical: 4, creative: 4, express: 4 },
+        q3: '',
         q_parent_ai: '',
+        q5: '',
+        q6_likert: { split: 0, ask: 0, verify: 0, remix: 0, build: 0 },
+        q8_outcomes: { collab: 4, logic: 4, critical: 4, creative: 4, express: 4 },
+        q_pay_mode: '',
+        q10_budget: '',
         otherText: {}
       },
       maxReachedPage: 0,
@@ -1958,11 +1960,10 @@
         ]
       },
       q3: {
-        code: 'Q03 · AI 接触现状',
+        code: 'Q03 · 孩子 AI 接触现状',
         title: '孩子平时接触 AI 更接近哪种状态？',
         type: 'single_inline',
         grid2: true,
-        branchTarget: 'q4',
         requiredMsg: '请先选择孩子平时接触 AI 的状态',
         options: [
           { val: 'A', icon: '🌱', label: '基本没用过', sub: '尚未独立对话' },
@@ -1971,99 +1972,64 @@
           { val: 'D', icon: '🛠️', label: '试过做作品', sub: '画画故事网页' }
         ]
       },
-      q4_zero: {
-        code: 'Q04 · 零基础入门顾虑',
-        title: '带零基础孩子接触 AI，最担心的 1–2 个问题是？',
-        type: 'cart',
-        max: 2,
-        cartTitle: '已选顾虑',
-        requiredMsg: '请选择 1–2 个您关心的问题',
-        otherPlaceholder: '请补充您担心的其他问题…',
+      q_parent_ai: {
+        code: 'Q04 · 家长 AI 使用频率',
+        title: '您自己平时在工作或生活中使用 AI 的频率？',
+        type: 'single_inline',
+        grid3: true,
+        requiredMsg: '请选择您平时使用 AI 的频率',
         options: [
-          { val: 'typing', icon: '⌨️', label: '打字慢或操作跟不上' },
-          { val: 'button', icon: '🤖', label: '学完只会机械点按钮，不思考' },
-          { val: 'eye', icon: '👀', label: '长时间盯屏幕影响视力' },
-          { val: 'guide', icon: '🧭', label: '大人不知如何在家正确引导' },
-          { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
-        ]
-      },
-      q4_habit: {
-        code: 'Q04 · 日常使用痛点',
-        title: '面对孩子日常用 AI，最担心的 1–2 个问题是？',
-        type: 'cart',
-        max: 2,
-        cartTitle: '已选痛点',
-        requiredMsg: '请选择 1–2 个您担心的问题',
-        otherPlaceholder: '请补充其他使用痛点…',
-        options: [
-          { val: 'lazy', icon: '🛋️', label: '直接要答案、不愿自己动脑' },
-          { val: 'blind', icon: '🤡', label: '轻信 AI 胡编乱造，不会核验' },
-          { val: 'social', icon: '🫧', label: '沉迷语聊，减少与真人沟通' },
-          { val: 'conflict', icon: '⚡', label: '一限制设备就闹情绪，难引导' },
-          { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
-        ]
-      },
-      q4_adv: {
-        code: 'Q04 · 自主创作卡点',
-        title: '孩子尝试用 AI 创作时，最常遇到的 1–2 个卡点是？',
-        type: 'cart',
-        max: 2,
-        cartTitle: '已选卡点',
-        requiredMsg: '请选择 1–2 个常见卡点',
-        otherPlaceholder: '请补充其他创作卡点…',
-        options: [
-          { val: 'split', icon: '🧩', label: '想法大，不会分步拆解提需求' },
-          { val: 'break', icon: '💥', label: '遇到问题越改越乱，不会调试' },
-          { val: 'taste', icon: '🎨', label: '作品千篇一律，缺少个人想法' },
-          { val: 'peer', icon: '🤝', label: '在家独做，缺少同伴互测交流' },
-          { val: 'other', icon: '💬', label: '其他（可填写）', isOther: true }
+          { val: 'rare', icon: '🌱', label: '偶尔/很少用' },
+          { val: 'work', icon: '💼', label: '常查资料写文档' },
+          { val: 'deep', icon: '🚀', label: '高频深度使用' }
         ]
       },
       q5: {
-        code: 'Q05 · 既往科创经历',
+        code: 'Q05 · 既往科创课经历',
         title: '孩子此前是否报过编程、机器人或科创类课程？',
         type: 'single_inline',
         grid2: true,
         branchTarget: 'q5_sub',
         requiredMsg: '请先选择孩子是否报过相关课程',
         options: [
-          { val: 'no', icon: '🌟', label: '还没报过', sub: '勾选看重前提' },
-          { val: 'yes', icon: '🎟️', label: '报过 / 在学', sub: '反馈既往不足' }
-        ]
-      },
-      q5_pit: {
-        code: 'Q06 · 既往课程不足',
-        title: '结合之前的体验，最让您觉得不足的 1–2 点是？',
-        type: 'cart',
-        max: 2,
-        cartTitle: '已选不足',
-        requiredMsg: '请选择 1–2 项既往课程的不足',
-        otherPlaceholder: '请补充其他感受或不足…',
-        options: [
-          { val: 'fake', icon: '🎭', label: '成品多是老师或 AI 代做，缺思考' },
-          { val: 'copy', icon: '🦜', label: '课堂照抄步骤，换个问题就不会' },
-          { val: 'dust', icon: '🕸️', label: '一次性小玩具，带回家就吃灰' },
-          { val: 'fee', icon: '🔒', label: '推销大课包，退改规则不透明' },
-          { val: 'other', icon: '✏️', label: '其他（可填写）', isOther: true }
+          { val: 'no', icon: '🌟', label: '还没报过', sub: '勾选看重方面' },
+          { val: 'yes', icon: '🎟️', label: '报过 / 在学', sub: '反馈过往不足' }
         ]
       },
       q5_new: {
-        code: 'Q06 · 选课看重前提',
-        title: '为孩子选择 AI 素养课，您更看重的 1–2 项前提是？',
+        code: 'Q06 · 首次选课最看重',
+        title: '第一次选择科创 AI 课程，您最看重哪些方面？（多选）',
         type: 'cart',
-        max: 2,
-        cartTitle: '已选前提',
-        requiredMsg: '请选择 1–2 项您看重的选课前提',
-        otherPlaceholder: '请填写您看重的其他前提…',
+        max: 3,
+        cartTitle: '已选看重项',
+        requiredMsg: '请选择 1–3 项您最看重的方面',
+        otherPlaceholder: '请填写您看重的其他方面…',
         options: [
-          { val: 'friendly', icon: '🌱', label: '零基础友好，不挫伤孩子好奇心' },
-          { val: 'real', icon: '🔍', label: '看得到真实思考变化，而非代做' },
-          { val: 'teacher', icon: '👩‍🏫', label: '师资靠谱，小班能兼顾每个孩子' },
-          { val: 'clear_fee', icon: '🛡️', label: '收费透明，不捆绑大额长期课包' },
+          { val: 'guide_easy', icon: '👩‍🏫', label: '老师引导到位，门槛低好上手' },
+          { val: 'thinking', icon: '🧠', label: '兼顾思维锻炼，不是纯玩工具' },
+          { val: 'visible_work', icon: '✨', label: '能产出看得见的原创小作品' },
+          { val: 'safe_norm', icon: '🛡️', label: '安全可控，引导孩子规范使用 AI' },
+          { val: 'system_care', icon: '🧭', label: '课程连贯成体系，课堂能关注到孩子' },
           { val: 'other', icon: '✏️', label: '其他（可填写）', isOther: true }
         ]
       },
-      // 采纳优化建议 1：通用底层思维行为题（零基础与有基础家庭均精准适用，彻底消除逻辑冲突）
+      q5_pit: {
+        code: 'Q06 · 过往同类课不足',
+        title: '过往同类课程，您觉得比较不足的地方有哪些？（多选）',
+        type: 'cart',
+        max: 3,
+        cartTitle: '已选不足项',
+        requiredMsg: '请选择 1–3 项过往课程的不足',
+        otherPlaceholder: '请补充其他感受或不足…',
+        options: [
+          { val: 'play_only', icon: '🎈', label: '偏玩为主，没有沉淀能力和作品' },
+          { val: 'tool_only', icon: '🖱️', label: '只是学软件操作，缺少思考训练' },
+          { val: 'weak_follow', icon: '💬', label: '老师跟进弱，遇到问题没人指导' },
+          { val: 'fragmented', icon: '🧩', label: '课程没有连贯体系，内容碎片化' },
+          { val: 'idle_unused', icon: '🕸️', label: '所学脱离日常学习生活，课后易闲置' },
+          { val: 'other', icon: '✏️', label: '其他（可填写）', isOther: true }
+        ]
+      },
       q6_likert: {
         code: 'Q07 · 日常思维与行动基线',
         title: '结合孩子平时的生活学习表现，评估符合程度：',
@@ -2081,7 +2047,6 @@
           { key: 'build', label: '5. 冒出新奇想法时，愿意主动动手画出来、搭出来或做出来试试' }
         ]
       },
-      // 采纳优化建议 2：具体实战项目主题载体（消除与能力词重复感，直接指导首期课纲选题）
       q7_scene: {
         code: 'Q08 · 实战项目主题偏好',
         title: '若孩子动手做一个真能用起来的小项目，哪 1–2 类主题最吸引他？',
@@ -2100,70 +2065,51 @@
       },
       q8_outcomes: {
         code: 'Q09 · 学习成果重视程度',
-        title: '轻点或滑动进度条，调节您对各项素养成果的重视度：',
+        title: '轻点或滑动进度条，调节您对各项培养成果的重视度：',
         type: 'progress_bars',
         stateKey: 'q8_outcomes',
         allowOtherNote: true,
         otherNotePlaceholder: '其他期待的能力成果（选填）…',
         items: [
-          { key: 'collab', label: '1. 学会跟 AI 协作' },
-          { key: 'logic', label: '2. 提升逻辑拆解能力' },
-          { key: 'critical', label: '3. 培养独立思辨、不盲从 AI' },
-          { key: 'creative', label: '4. 激发创意表达与审美' },
-          { key: 'express', label: '5. 锻炼表达与落地提升能力' }
+          { key: 'collab', label: '1. 学会规范、安全地使用 AI 工具' },
+          { key: 'logic', label: '2. 提升提问、拆解问题的逻辑思维' },
+          { key: 'critical', label: '3. 学会辨别信息，独立思辨，不盲从 AI 结果' },
+          { key: 'creative', label: '4. 创意设计，产出自己的原创项目作品' },
+          { key: 'express', label: '5. 养成主动规划、动手落地的习惯' }
         ]
       },
-      q9_mode: {
-        code: 'Q10 · 课堂模式偏好',
-        title: '您认为孩子更适合什么样的课堂模式？',
+      q_pay_mode: {
+        code: 'Q10 · 进阶体系付费方式',
+        title: '假设课程是连贯进阶的 AI 科创体系（内容循序渐进 · 配套 15–25 人小班授课），哪种付费方式您更容易接受？',
         type: 'single_inline',
-        requiredMsg: '请选择倾向的课堂模式',
+        requiredMsg: '请选择您更容易接受的付费方式',
         options: [
-          { val: 'pbl', icon: '🚀', label: '项目式创作课堂', sub: '围绕主题动手创作完整作品' },
-          { val: 'inquiry', icon: '🧭', label: '探究试错式课堂', sub: '自主试错探索，老师启发引导' },
-          { val: 'gamified', icon: '🎮', label: '趣味游戏化课堂', sub: '结合情境闯关互动掌握方法' },
-          { val: 'lecture', icon: '📖', label: '老师系统讲授为主', sub: '老师先讲解示范，再带练巩固' },
-          { val: 'match', icon: '🤝', label: '不太确定，看课程安排' }
+          { val: 'trial_to_stage', icon: '🌱', label: '先短期入门体验，认可后再转进阶课', sub: '低门槛验证孩子兴趣与吸收度' },
+          { val: 'per_stage', icon: '🧭', label: '按阶段 / 学期分期付费', sub: '每学完一阶看到成果，再决定升阶' },
+          { val: 'flex_pack', icon: '🗓️', label: '按小课包 / 月度灵活付费', sub: '课时单元较小，时间安排更灵活' },
+          { val: 'annual_plan', icon: '🎓', label: '按学年体系连报', sub: '锁定连贯进阶席位，享体系综合优惠' }
         ]
       },
-      // 采纳优化建议 3：补齐双师小班与交付价值锚点
       q10_budget: {
-        code: 'Q11 · 精品小班学费预期',
-        title: '5 天线下小班（6–10人双师 · 含设备、作品交付与学情报告），合理学费区间是？',
+        code: 'Q11 · 单期学费预期',
+        title: '配套 15–25 人线下小班（含教学平台、项目实操与阶段学情评估），您认为合理的单期学费区间是？',
         type: 'ticket',
-        requiredMsg: '请选择您认为合理的学费区间',
+        requiredMsg: '请选择您认为合理的单期学费区间',
         options: [
           { val: '1000-1600', price: '¥1,000–1,600', note: '基础入门档' },
           { val: '1600-2200', price: '¥1,600–2,200', note: '品质素养档' },
-          { val: '2200-2800', price: '¥2,200–2,800', note: '深度实战档' },
-          { val: '2800-4000', price: '¥2,800–4,000', note: '高配双师档' }
-        ]
-      },
-      // 采纳优化建议 4：家长自身 AI 使用频率交叉画像
-      q_parent_ai: {
-        code: 'Q12 · 家长 AI 接触频率',
-        title: '顺便了解一下，您自己平时工作生活中使用 AI 的频率？',
-        type: 'single_inline',
-        grid3: true,
-        requiredMsg: '请选择您平时使用 AI 的频率',
-        options: [
-          { val: 'rare', icon: '🌱', label: '偶尔/很少用' },
-          { val: 'work', icon: '💼', label: '常查资料写文档' },
-          { val: 'deep', icon: '🚀', label: '高频深度使用' }
+          { val: '2200-2800', price: '¥2,200–2,800', note: '进阶实战档' },
+          { val: '2800-4000', price: '¥2,800–4,000', note: '深度体系档' }
         ]
       },
       q11_closing: {
-        code: 'Q13 · 补充与疑问（选填）',
+        code: 'Q12 · 补充与疑问（选填）',
         title: '补充您关心的细节或对少儿 AI 课程的想法',
         type: 'closing',
-        tags: ['希望看孩子真实变化', '担心三分钟热度', '关注小班师生比', '希望贴近日常学习']
+        tags: ['希望看孩子真实变化', '担心三分钟热度', '关注课堂引导与跟进', '希望贴近日常学习']
       }
     };
 
-    function resolveQ4Id(ans) {
-      if (!ans.q3) return null;
-      return ans.q3 === 'A' ? 'q4_zero' : (ans.q3 === 'D' ? 'q4_adv' : 'q4_habit');
-    }
     function resolveQ5SubId(ans) {
       if (!ans.q5) return null;
       return ans.q5 === 'yes' ? 'q5_pit' : 'q5_new';
@@ -2171,13 +2117,13 @@
 
     const PAGES = [
       { sec: 1, mode: 'pair', topQ: 'q1', bottomQ: () => 'q2' },
-      { sec: 2, mode: 'branch_pair', topQ: 'q3', bottomQ: resolveQ4Id, placeholder: '👆 请先点选上方孩子接触 AI 的状态，自动匹配对应问题' },
+      { sec: 1, mode: 'pair', topQ: 'q3', bottomQ: () => 'q_parent_ai' },
       { sec: 2, mode: 'branch_pair', topQ: 'q5', bottomQ: resolveQ5SubId, placeholder: '👆 请先点选上方是否报过相关课程，自动展开对应选项' },
       { sec: 3, mode: 'single_q', topQ: 'q6_likert' },
       { sec: 3, mode: 'single_q', topQ: 'q7_scene' },
       { sec: 3, mode: 'single_q', topQ: 'q8_outcomes' },
-      { sec: 4, mode: 'pair', topQ: 'q9_mode', bottomQ: () => 'q10_budget' },
-      { sec: 4, mode: 'pair', topQ: 'q_parent_ai', bottomQ: () => 'q11_closing' }
+      { sec: 4, mode: 'pair', topQ: 'q_pay_mode', bottomQ: () => 'q10_budget' },
+      { sec: 4, mode: 'single_q', topQ: 'q11_closing' }
     ];
 
     // =========================================================
@@ -2284,15 +2230,7 @@
 
             // 局部更新下方联动子题（不重绘整卡，零闪烁，并清理旧分支残留）
             if (node.branchTarget && prev !== o.val && typeof onBranchChange === 'function') {
-              if (qid === 'q3') {
-                const nextSub = resolveQ4Id(state.answers);
-                ['q4_zero', 'q4_habit', 'q4_adv'].forEach(k => {
-                  if (k !== nextSub) {
-                    state.answers[k] = [];
-                    delete state.answers.otherText[k];
-                  }
-                });
-              } else if (qid === 'q5') {
+              if (qid === 'q5') {
                 const nextSub = resolveQ5SubId(state.answers);
                 ['q5_pit', 'q5_new'].forEach(k => {
                   if (k !== nextSub) {
@@ -2743,10 +2681,6 @@
         }
       }
 
-      if (state.pageIdx === 1) {
-        const activeQ4 = resolveQ4Id(state.answers);
-        ['q4_zero', 'q4_habit', 'q4_adv'].forEach(k => { if (k !== activeQ4) delete state.answers[k]; });
-      }
       if (state.pageIdx === 2) {
         const activeQ5Sub = resolveQ5SubId(state.answers);
         ['q5_pit', 'q5_new'].forEach(k => { if (k !== activeQ5Sub) delete state.answers[k]; });
