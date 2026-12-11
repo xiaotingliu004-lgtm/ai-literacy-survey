@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>少儿AI数字素养学情诊断 · Youlai</title>
-  <meta name="description" content="由 Youlai 少儿AI课程教研团队设计，了解孩子当前的数字素养、思维习惯与家庭教育现状。" />
+  <title>少儿AI数字素养学情诊断 · Youlai AI Literacy Lab</title>
+  <meta name="description" content="Youlai AI Literacy Lab 少儿数字素养基线调研，由一线 AI 产品研发工程师与资深青少年教育团队联合发起。" />
   <style>
     :root {
       --sun: #F6CF46;
@@ -51,7 +51,7 @@
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
     /* =========================================================
-       STAGE 1: PAPERCUT OCTOPUS COVER & TALLER YOULAI BRAND BAR
+       STAGE 1: PAPERCUT OCTOPUS COVER & YOULAI AI LITERACY LAB
        ========================================================= */
     #cover-stage {
       position: fixed;
@@ -87,7 +87,6 @@
       pointer-events: none;
     }
 
-    /* 调高顶部“Youlai 少儿AI课程教研团队”品牌栏高度 */
     .cover-nav {
       position: relative;
       z-index: 15;
@@ -99,18 +98,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .cover-brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      background: rgba(255, 253, 246, 0.88);
+      gap: 8px;
+      background: rgba(255, 253, 246, 0.9);
       border: 1.8px solid var(--sea-dark);
       padding: 6px 13px 6px 7px;
       min-height: 40px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--sea-dark);
       box-shadow: 2px 2px 0 rgba(13, 53, 98, 0.18);
     }
@@ -124,6 +124,11 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
+    .cover-brand-sub {
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
     .cover-duration {
       background: rgba(255, 253, 246, 0.92);
       border: 1.8px solid var(--sea-dark);
@@ -136,6 +141,7 @@
       align-items: center;
       border-radius: 999px;
       box-shadow: 2px 2px 0 var(--sea-dark);
+      white-space: nowrap;
     }
 
     .cover-main {
@@ -150,7 +156,7 @@
       align-items: center;
     }
     .cover-copy {
-      max-width: 460px;
+      max-width: 465px;
       padding-bottom: 100px;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
@@ -168,17 +174,21 @@
       text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
     }
     .cover-intro {
-      background: rgba(255, 253, 246, 0.86);
+      background: rgba(255, 253, 246, 0.88);
       backdrop-filter: blur(6px);
-      border: 1.6px solid rgba(13, 53, 98, 0.85);
+      border: 1.6px solid rgba(13, 53, 98, 0.86);
       border-radius: 13px;
       padding: 12px 14px;
-      font-size: 12.6px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--sea-dark);
       line-height: 1.6;
       margin-bottom: 16px;
       box-shadow: 2.5px 2.5px 0 rgba(13, 53, 98, 0.16);
+    }
+    .cover-intro strong {
+      font-weight: 800;
+      color: #082342;
     }
     .start-btn {
       display: inline-flex;
@@ -270,7 +280,7 @@
     #cover-stage.lifting #flying-fish-group { opacity: 1; transform: translate3d(12px, -100px, 0) rotate(5deg) scale(1.04); }
 
     /* =========================================================
-       STAGE 2: VERTICALLY CENTERED WORKSPACE (饱满居中，无大片空白)
+       STAGE 2: VERTICALLY CENTERED WORKSPACE & CLICKABLE TABS
        ========================================================= */
     #app-stage {
       min-height: 100vh;
@@ -290,8 +300,10 @@
       opacity: 1;
       transform: translate3d(0, 0, 0);
     }
+    body.kb-open #app-stage {
+      padding-bottom: 16px;
+    }
 
-    /* 调高顶部 Youlai 少儿AI课程教研团队 导航组件高度 */
     .topbar {
       position: sticky;
       top: 0;
@@ -316,7 +328,7 @@
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.8px;
       color: var(--sea-dark);
       min-width: 0;
     }
@@ -324,6 +336,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      letter-spacing: 0.01em;
     }
     .youlai-mini {
       background: var(--sea-dark);
@@ -358,6 +371,7 @@
     .sec-pill {
       min-width: 0;
       text-align: center;
+      font-family: var(--font-sans);
       font-size: 11.5px;
       font-weight: 700;
       padding: 5.5px 4px;
@@ -368,18 +382,24 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
+      cursor: default;
     }
     .sec-pill.active {
       background: var(--sea-dark);
       border-color: var(--sea-dark);
       color: var(--sun);
       font-weight: 800;
+      cursor: pointer;
     }
     .sec-pill.done {
       background: var(--sea-soft);
       border-color: var(--sea-mid);
       color: var(--sea-dark);
+      cursor: pointer;
+    }
+    .sec-pill.done:active {
+      transform: scale(0.97);
     }
 
     .progress-track {
@@ -394,12 +414,11 @@
       transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* 主体区域自适应垂直居中：告别题目靠上、下方空旷 */
     .container {
       max-width: 640px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 14px 18px;
+      padding: 14px 14px 10px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -410,7 +429,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .q-card {
@@ -425,6 +444,23 @@
       border-top: 1.5px dashed var(--line);
       margin: 14px 0 13px;
     }
+    .sub-branch-slot {
+      transition: opacity 0.2s ease;
+    }
+    .sub-branch-fade {
+      animation: softFade 0.22s ease;
+    }
+    .branch-placeholder {
+      background: var(--cream-muted);
+      border: 1.5px dashed var(--line);
+      border-radius: 11px;
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
     .q-meta {
       display: flex;
       justify-content: space-between;
@@ -453,15 +489,15 @@
       animation: headShake 0.34s ease;
     }
     .q-title {
-      font-size: 15.2px;
+      font-size: 15px;
       font-weight: 800;
-      line-height: 1.4;
+      line-height: 1.42;
       color: var(--sea-dark);
       margin-bottom: 10px;
     }
 
     /* =========================================================
-       SINGLE-SELECT & 2x2 GRID
+       SINGLE-SELECT, 2x2 GRID & 3-COL PILL SELECTOR
        ========================================================= */
     .opt-list {
       display: flex;
@@ -472,6 +508,11 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
+    }
+    .opt-list.grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
     }
     .opt-btn {
       width: 100%;
@@ -544,7 +585,7 @@
       color: #FFF;
     }
 
-    /* 双列网格卡片专项单行优化：角标化单选点、释放横向文字空间，确保标题与摘要均单行不折行 */
+    /* 双列网格卡片单行保障 */
     .opt-list.grid-2 .opt-btn {
       position: relative;
       padding: 9px 9px;
@@ -572,6 +613,29 @@
       height: 14px;
       font-size: 9px;
       border-width: 1.4px;
+    }
+
+    /* 三列紧凑横排卡（家长自身 AI 使用频率） */
+    .opt-list.grid-3 .opt-btn {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 4px;
+      gap: 4px;
+      min-height: 54px;
+      position: relative;
+    }
+    .opt-list.grid-3 .opt-icon {
+      width: 22px;
+      height: 22px;
+      font-size: 13px;
+    }
+    .opt-list.grid-3 .opt-lbl {
+      font-size: 11.8px;
+      padding-right: 0;
+    }
+    .opt-list.grid-3 .opt-radio {
+      display: none;
     }
 
     /* =========================================================
@@ -743,7 +807,7 @@
     }
 
     /* =========================================================
-       5-POINT LIKERT SCALE (Q06 核心能力检测)
+       5-POINT LIKERT SCALE (修复 Bug 3：初始空白态 + 精准单选高亮)
        ========================================================= */
     .likert-legend {
       display: flex;
@@ -757,19 +821,23 @@
       font-weight: 700;
     }
     .likert-item {
-      padding: 10px 0;
+      padding: 9px 6px;
       border-bottom: 1px dashed var(--line);
+      border-radius: 8px;
+      transition: background 0.18s ease;
+    }
+    .likert-item.missing {
+      background: #FFF2EE;
     }
     .likert-item:last-of-type {
       border-bottom: none;
-      padding-bottom: 4px;
     }
     .likert-q {
       display: block;
-      font-size: 13.5px;
+      font-size: 13.3px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.44;
+      line-height: 1.42;
       margin-bottom: 7px;
     }
     .likert-bar {
@@ -778,7 +846,7 @@
       gap: 7px;
     }
     .lk-btn {
-      height: 36px;
+      height: 35px;
       border-radius: 8px;
       border: 1.5px solid var(--line);
       background: #FFF;
@@ -789,19 +857,25 @@
       cursor: pointer;
       transition: all 0.12s;
     }
-    .lk-btn.active {
+    .lk-btn.trail {
+      background: #FFF9E6;
+      border-color: #E2D5B5;
+      color: var(--sea-dark);
+    }
+    .lk-btn.picked {
       background: var(--sun);
       border-color: var(--sea-dark);
       color: var(--sea-dark);
-      box-shadow: 1.5px 1.5px 0 var(--sea-dark);
+      box-shadow: 2px 2px 0 var(--sea-dark);
+      transform: translateY(-1px);
     }
-    .lk-btn.active.top5 {
+    .lk-btn.picked.top5 {
       background: var(--coral);
       color: #FFF;
     }
 
     /* =========================================================
-       INTERACTIVE PROGRESS BAR SLIDERS (Q08 学习成果重视度进度条)
+       CUSTOM POINTER/TOUCH PROGRESS BARS (修复 Bug 1：iOS 随点即达 + 圆钮零越界)
        ========================================================= */
     .pbar-legend {
       display: flex;
@@ -826,7 +900,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .pbar-label {
       font-size: 13.8px;
@@ -848,16 +922,24 @@
       background: #FFF1EC;
       color: var(--coral);
     }
-    .pbar-track-wrap {
+    .pbar-hit-area {
       position: relative;
-      height: 28px;
+      height: 32px;
+      padding: 0 11px; /* 左右各留 11px 半径安全区，确保 22px 圆钮在 0%~100% 永不超出边框 */
       display: flex;
       align-items: center;
+      cursor: pointer;
+      touch-action: pan-y;
+      user-select: none;
     }
-    .pbar-track {
+    .pbar-rail {
       position: relative;
       width: 100%;
       height: 14px;
+    }
+    .pbar-track {
+      position: absolute;
+      inset: 0;
       background: #EFE9D8;
       border: 1.5px solid var(--sea-dark);
       border-radius: 999px;
@@ -866,33 +948,22 @@
     .pbar-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #2F80ED 0%, #F6CF46 60%, #E8552E 100%);
-      transition: width 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, #2F80ED 0%, #F6CF46 58%, #E8552E 100%);
+      transition: width 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .pbar-ticks {
+    .pbar-stops {
       position: absolute;
       inset: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 10%;
       pointer-events: none;
     }
-    .pbar-tick {
-      width: 4px;
-      height: 4px;
+    .pbar-stop-dot {
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: rgba(13, 53, 98, 0.25);
-    }
-    .pbar-range {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-      margin: 0;
-      z-index: 3;
+      background: rgba(13, 53, 98, 0.28);
     }
     .pbar-thumb {
       position: absolute;
@@ -902,14 +973,22 @@
       border-radius: 50%;
       background: #FFF;
       border: 2.5px solid var(--sea-dark);
-      box-shadow: 0 2px 5px rgba(13, 53, 98, 0.25);
+      box-shadow: 0 2px 5px rgba(13, 53, 98, 0.26);
       transform: translate(-50%, -50%);
       pointer-events: none;
-      transition: left 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: left 0.14s cubic-bezier(0.22, 1, 0.36, 1), transform 0.12s ease;
+    }
+    .pbar-hit-area.dragging .pbar-fill,
+    .pbar-hit-area.dragging .pbar-thumb {
+      transition: none;
+    }
+    .pbar-hit-area.dragging .pbar-thumb {
+      transform: translate(-50%, -50%) scale(1.12);
+      background: var(--sun);
     }
 
     /* =========================================================
-       BUDGET TICKETS & CLOSING OPTIONAL FIELDS
+       BUDGET TICKETS & CLOSING FIELDS
        ========================================================= */
     .ticket-grid {
       display: grid;
@@ -939,22 +1018,23 @@
       margin-bottom: 2px;
     }
     .ticket-note {
-      font-size: 11.2px;
+      font-size: 11px;
       color: var(--ink-soft);
+      white-space: nowrap;
     }
 
     .tag-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
     .quick-tag {
       background: var(--cream-muted);
       border: 1.3px solid var(--sea-dark);
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.8px;
+      padding: 4.5px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--sea-dark);
       cursor: pointer;
@@ -964,10 +1044,10 @@
 
     textarea.area-input {
       width: 100%;
-      min-height: 82px;
+      min-height: 68px;
       border: 1.6px solid var(--sea-dark);
       border-radius: 11px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       font-family: var(--font-sans);
       font-size: 15px;
       background: #FFFDF9;
@@ -975,22 +1055,22 @@
       resize: vertical;
       outline: none;
     }
-    .field-block { margin-top: 14px; }
+    .field-block { margin-top: 12px; }
     .field-label {
       display: block;
-      font-size: 13.5px;
+      font-size: 13.2px;
       font-weight: 800;
       color: var(--sea-dark);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       line-height: 1.4;
     }
     .field-hint {
-      font-size: 11.2px;
+      font-size: 11px;
       color: var(--ink-muted);
       font-weight: 600;
     }
 
-    /* Sticky Bottom Navigation */
+    /* Sticky Bottom Navigation (修复 Bug 5：软键盘弹起时自动隐藏防遮挡) */
     .sticky-footer-nav {
       position: fixed;
       left: 0;
@@ -1001,6 +1081,12 @@
       backdrop-filter: blur(10px);
       border-top: 1.8px solid var(--sea-dark);
       padding: 9px 14px calc(9px + var(--safe-bottom));
+      transition: transform 0.22s ease, opacity 0.2s ease;
+    }
+    body.kb-open .sticky-footer-nav {
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
     }
     .sticky-nav-inner {
       max-width: 640px;
@@ -1037,7 +1123,7 @@
     }
 
     /* =========================================================
-       STAGE 3: ANIMATED KID PORTRAIT (左图动效+右文) & COLLAPSIBLE FAQS
+       STAGE 3: ANIMATED KID PORTRAIT & COLLAPSIBLE FAQS
        ========================================================= */
     #celebrate-overlay {
       display: none;
@@ -1111,12 +1197,12 @@
       color: var(--sun);
       font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
     .thanks-copy {
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 700;
       color: var(--sea-dark);
       line-height: 1.58;
@@ -1287,6 +1373,7 @@
     @keyframes waveBob3 { 0%, 100% { transform: translateX(0) translateY(0); } 50% { transform: translateX(-10px) translateY(7px); } }
     @keyframes boatRock { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
     @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes softFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes cartBump { 0% { transform: scale(1); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
     @keyframes headShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
     @keyframes printOut { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
@@ -1313,11 +1400,11 @@
     }
 
     @media (max-width: 640px) {
-      .cover-nav { padding: 16px 16px 6px; min-height: 58px; }
-      .cover-brand { font-size: 12.8px; padding: 5px 12px 5px 6px; min-height: 38px; }
+      .cover-nav { padding: 15px 15px 6px; min-height: 58px; }
+      .cover-brand { font-size: 12.2px; padding: 5px 11px 5px 6px; min-height: 38px; }
       .cover-main {
         align-items: flex-start;
-        padding: 14px 16px 0;
+        padding: 12px 16px 0;
       }
       .cover-copy {
         max-width: 100%;
@@ -1328,7 +1415,7 @@
         font-size: 12px;
         line-height: 1.56;
         padding: 10px 12px;
-        margin-bottom: 14px;
+        margin-bottom: 13px;
       }
       .start-btn {
         width: 100%;
@@ -1345,13 +1432,13 @@
 <body>
 
   <!-- =========================================================
-       STAGE 1: PAPERCUT OCTOPUS COVER (已删除“3-6年级家长调研”，调高品牌栏)
+       STAGE 1: PAPERCUT OCTOPUS COVER (Youlai AI Literacy Lab 方案A)
        ========================================================= -->
   <section id="cover-stage">
     <div class="cover-nav">
       <div class="cover-brand">
         <span class="cover-brand-pill">Youlai</span>
-        <span>少儿AI课程教研团队</span>
+        <span class="cover-brand-sub">AI Literacy Lab</span>
       </div>
       <span class="cover-duration">⏱ 约 2 分钟</span>
     </div>
@@ -1360,7 +1447,8 @@
       <div class="cover-copy">
         <h1 class="cover-title">少儿AI数字素养<br>学情诊断</h1>
         <div class="cover-intro">
-          你好，欢迎参与本次少儿AI教育学情调研。本调研由 Youlai 少儿AI课程教研团队设计，旨在了解孩子当前的数字素养、思维习惯与家庭教育现状，问卷数据将用于课程体系打磨、学习分层与个性化学习方案设计，严格保密。感谢您支持我们的教研工作。
+          您好，欢迎参与本次少儿数字素养基线调研。<br>
+          <strong>Youlai</strong> 由<strong>一线 AI 产品研发工程师</strong>与<strong>资深青少年教育团队</strong>联合发起，参照教育部中小学人工智能通识教育方向，专注培养 9–12 岁孩子“不被 AI 替代的提问力、思辨力与创造力”。本次调研数据仅用于首期课程分层打磨，严格保密，感谢您的专业共创。
         </div>
         <div>
           <button type="button" class="start-btn" id="lift-wave-btn">
@@ -1522,22 +1610,22 @@
   </div>
 
   <!-- =========================================================
-       STAGE 2: SURVEY WORKSPACE (高品牌栏 + 无重复板块横条 + 垂直居中)
+       STAGE 2: SURVEY WORKSPACE
        ========================================================= -->
   <div id="app-stage">
     <header class="topbar">
       <div class="topbar-row1">
         <div class="app-title">
           <span class="youlai-mini">Youlai</span>
-          <span class="txt">少儿AI课程教研团队</span>
+          <span class="txt">AI Literacy Lab</span>
         </div>
         <span class="step-badge mono" id="step-pill">01 / 08</span>
       </div>
       <div class="section-tabs" id="section-tabs">
-        <div class="sec-pill active" data-sec="1">① 基础学情</div>
-        <div class="sec-pill" data-sec="2">② 习惯前提</div>
-        <div class="sec-pill" data-sec="3">③ 素养提升</div>
-        <div class="sec-pill" data-sec="4">④ 课堂期望</div>
+        <button type="button" class="sec-pill active" data-sec="1" data-start-page="0">① 基础学情</button>
+        <button type="button" class="sec-pill" data-sec="2" data-start-page="1">② 习惯前提</button>
+        <button type="button" class="sec-pill" data-sec="3" data-start-page="3">③ 素养提升</button>
+        <button type="button" class="sec-pill" data-sec="4" data-start-page="6">④ 课堂期望</button>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </header>
@@ -1547,13 +1635,13 @@
         <div id="question-mount"></div>
       </div>
 
-      <!-- Post-Submission Result: Left Animated Kid + Right Abstract Portrait + Collapsible FAQs -->
+      <!-- Post-Submission Result -->
       <div id="result-view">
         <div class="result-card">
           <div class="official-thanks">
-            <span class="thanks-badge">✓ 调研已提交</span>
+            <span class="thanks-badge">✓ 基线调研已提交</span>
             <p class="thanks-copy">
-              感谢您完成本次学情调研！Youlai 教研团队将结合您的反馈，综合评估孩子们当前的数字素养现状，以此打磨并设计更契合孩子成长需求的少儿 AI 课程。
+              感谢您完成本次数字素养基线调研！Youlai AI Literacy Lab 研发与教研团队将结合您的反馈，综合评估孩子们当前的素养基底，以此打磨更契合孩子成长需求的分层课程体系。
             </p>
           </div>
 
@@ -1612,7 +1700,7 @@
                 <span class="faq-action">展开 ▾</span>
               </button>
               <div class="faq-a-wrap">
-                <div class="faq-a">恰恰相反。课程严禁把 AI 当作“搜题答案机”，首堂课即通过“给 AI 捉虫挑错”打破盲目轻信，引导孩子先独立拆解思路、再指挥 AI 协作并核验对错，从源头扭转伸手要答案的习惯。</div>
+                <div class="faq-a">恰恰相反。Youlai 课堂严禁把 AI 当作“搜题答案机”，首堂课即通过“给 AI 捉虫挑错”打破盲目轻信，训练孩子先独立拆解思路、再指挥 AI 协作并核验真伪，从源头扭转伸手要答案的习惯。</div>
               </div>
             </div>
 
@@ -1622,7 +1710,7 @@
                 <span class="faq-action">展开 ▾</span>
               </button>
               <div class="faq-a-wrap">
-                <div class="faq-a">普通编程课侧重记忆代码语法与固定指令步骤；本课程聚焦 AI 时代的底层素养——问题拆解、清晰提问、独立思辨、创意审美与动手落地，让孩子把真实想法打磨成有价值的创意成果。</div>
+                <div class="faq-a">普通编程课侧重记忆代码语法与固定指令步骤；本实验室课程由一线 AI 产品工程师与资深教研组联合研发，聚焦问题拆解、清晰提问、独立思辨、审美创意与作品发布，培养 AI 时代带得走的底层素养。</div>
               </div>
             </div>
 
@@ -1632,7 +1720,7 @@
                 <span class="faq-action">展开 ▾</span>
               </button>
               <div class="faq-a-wrap">
-                <div class="faq-a">完全可以。3–6 年级课程采用中文自然语言与多模态交互，线下课堂配备专业教学设备与小班导师启发引导，重在培养孩子“想清楚、问明白、敢试错”，无需编程或英语基础。</div>
+                <div class="faq-a">完全可以。9–12 岁课程全程采用中文自然语言与多模态交互，线下实验室配备专业教学设备与双师小班启发引导，重在培养孩子“想清楚、问明白、敢试错”，无需编程或英语前置基础。</div>
               </div>
             </div>
           </div>
@@ -1641,7 +1729,7 @@
     </main>
 
     <div class="meta-footer">
-      <span>Youlai · 调研信息严格保密</span>
+      <span>Youlai AI Literacy Lab · 调研信息严格保密</span>
     </div>
 
     <div class="sticky-footer-nav" id="sticky-nav">
@@ -1733,7 +1821,7 @@
     }
 
     // =========================================================
-    // 2. COVER SVG ADAPTATION & SILKY TRANSITION
+    // 2. COVER SVG ADAPTATION, KEYBOARD GUARD & SILKY TRANSITION
     // =========================================================
     const oceanSvg = document.getElementById('ocean-svg');
     function syncSvgViewport() {
@@ -1745,6 +1833,24 @@
     }
     syncSvgViewport();
     window.addEventListener('resize', syncSvgViewport);
+
+    // 修复 Bug 5：输入框唤起手机软键盘时自动收起吸底栏，避免遮挡输入视线
+    document.addEventListener('focusin', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+        document.body.classList.add('kb-open');
+        setTimeout(() => {
+          e.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 220);
+      }
+    });
+    document.addEventListener('focusout', () => {
+      setTimeout(() => {
+        const active = document.activeElement;
+        if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
+          document.body.classList.remove('kb-open');
+        }
+      }, 120);
+    });
 
     const coverEl = document.getElementById('cover-stage');
     const appStageEl = document.getElementById('app-stage');
@@ -1800,20 +1906,20 @@
     });
 
     // =========================================================
-    // 3. QUESTION DEFINITIONS & COHESIVE 8-PAGE COMBINED LAYOUT
+    // 3. OPTIMIZED QUESTIONS & DYNAMIC BRANCHING (零逻辑冲突 + 零默认误选)
     // =========================================================
     const state = {
       answers: {
         q1: '',
         q2: [],
-        q3: 'B', // 默认预聚焦常见状态以便同页直接联动展示痛点题，也可随时点击切换
-        q5: 'no', // 默认预聚焦以便同页直接联动展示选课前提，点击“报过”即刻切换为既往不足
-        q6_likert: { split: 3, ask: 3, verify: 3, remix: 3, build: 3 },
+        q3: '', // 修复 Bug 2：初始不默认预选，由家长真实点选后局部展开对应分支
+        q5: '', // 修复 Bug 2：初始不默认预选
+        q6_likert: { split: 0, ask: 0, verify: 0, remix: 0, build: 0 }, // 修复 Bug 3：初始空白态 0
         q8_outcomes: { collab: 4, logic: 4, critical: 4, creative: 4, express: 4 },
+        q_parent_ai: '',
         otherText: {}
       },
-      q3Touched: true,
-      q5Touched: true,
+      maxReachedPage: 0,
       likertTouched: false,
       perStepSec: {},
       pageIdx: 0
@@ -1856,8 +1962,8 @@
         title: '孩子平时接触 AI 更接近哪种状态？',
         type: 'single_inline',
         grid2: true,
-        rerenderPageOnSelect: true,
-        requiredMsg: '请选择孩子平时接触 AI 的状态',
+        branchTarget: 'q4',
+        requiredMsg: '请先选择孩子平时接触 AI 的状态',
         options: [
           { val: 'A', icon: '🌱', label: '基本没用过', sub: '尚未独立对话' },
           { val: 'B', icon: '📝', label: '搜题随便问', sub: '查作业随口问' },
@@ -1866,7 +1972,7 @@
         ]
       },
       q4_zero: {
-        code: 'Q04 · 入门顾虑',
+        code: 'Q04 · 零基础入门顾虑',
         title: '带零基础孩子接触 AI，最担心的 1–2 个问题是？',
         type: 'cart',
         max: 2,
@@ -1882,7 +1988,7 @@
         ]
       },
       q4_habit: {
-        code: 'Q04 · 使用习惯痛点',
+        code: 'Q04 · 日常使用痛点',
         title: '面对孩子日常用 AI，最担心的 1–2 个问题是？',
         type: 'cart',
         max: 2,
@@ -1918,8 +2024,8 @@
         title: '孩子此前是否报过编程、机器人或科创类课程？',
         type: 'single_inline',
         grid2: true,
-        rerenderPageOnSelect: true,
-        requiredMsg: '请选择孩子是否报过相关课程',
+        branchTarget: 'q5_sub',
+        requiredMsg: '请先选择孩子是否报过相关课程',
         options: [
           { val: 'no', icon: '🌟', label: '还没报过', sub: '勾选看重前提' },
           { val: 'yes', icon: '🎟️', label: '报过 / 在学', sub: '反馈既往不足' }
@@ -1957,41 +2063,44 @@
           { val: 'other', icon: '✏️', label: '其他（可填写）', isOther: true }
         ]
       },
+      // 采纳优化建议 1：通用底层思维行为题（零基础与有基础家庭均精准适用，彻底消除逻辑冲突）
       q6_likert: {
-        code: 'Q07 · 核心能力表现',
-        title: '请评估孩子日常表现与以下描述的符合程度：',
+        code: 'Q07 · 日常思维与行动基线',
+        title: '结合孩子平时的生活学习表现，评估符合程度：',
         type: 'likert',
         stateKey: 'q6_likert',
+        requiredMsg: '请完成全部 5 项日常表现点选后再进入下一页',
         leftTxt: '1 非常不符合',
         midTxt: '3 一般',
         rightTxt: '5 非常符合',
         items: [
-          { key: 'split', label: '1. 遇到复杂问题时，愿意拆解成多个小步骤思考' },
-          { key: 'ask', label: '2. 能清晰说出自己想要什么，提出有细节的问题' },
-          { key: 'verify', label: '3. 看到 AI 生成的答案，会主动怀疑并验证对错' },
-          { key: 'remix', label: '4. 能结合 AI 的输出，加入自己想法做二次创作' },
-          { key: 'build', label: '5. 愿意主动表达创意，并动手尝试落地实现' }
+          { key: 'split', label: '1. 遇到复杂任务时，愿意分成几个小步骤去做，不轻易放弃' },
+          { key: 'ask', label: '2. 平时求助或提问时，能说清前因后果和具体卡在哪里' },
+          { key: 'verify', label: '3. 听到别人或网上的说法时，不盲信，会追问“真的吗/为什么”' },
+          { key: 'remix', label: '4. 看完故事或范例后，喜欢加进自己的新点子改一改，不纯照搬' },
+          { key: 'build', label: '5. 冒出新奇想法时，愿意主动动手画出来、搭出来或做出来试试' }
         ]
       },
+      // 采纳优化建议 2：具体实战项目主题载体（消除与能力词重复感，直接指导首期课纲选题）
       q7_scene: {
-        code: 'Q08 · 期望培养场景',
-        title: '您最希望课程切入以下哪 1–2 个培养场景？',
+        code: 'Q08 · 实战项目主题偏好',
+        title: '若孩子动手做一个真能用起来的小项目，哪 1–2 类主题最吸引他？',
         type: 'cart',
         max: 2,
-        cartTitle: '已选培养场景',
-        requiredMsg: '请选择 1–2 个期望切入的培养场景',
-        otherPlaceholder: '请填写您希望孩子尝试的具体场景…',
+        cartTitle: '已选项目主题',
+        requiredMsg: '请选择 1–2 类感兴趣的项目主题',
+        otherPlaceholder: '请填写您或孩子期待的其他项目主题…',
         options: [
-          { val: 'ask_verify', icon: '🕵️', label: '学会高质量提问与给 AI 挑错', sub: '养成先思考、再求证的习惯' },
-          { val: 'plan', icon: '📅', label: '学习生活管理与自主规划', sub: '拆解学习计划，提升自主性' },
-          { val: 'solve', icon: '🛠️', label: '围绕身边小问题打磨实用作品', sub: '做出生活学习中真能用上的成果' },
-          { val: 'express', icon: '🎤', label: '逻辑梳理与自信开口表达', sub: '清晰讲出设计思路与改版过程' },
-          { val: 'other', icon: '✍️', label: '其他场景（可自行填写）', isOther: true }
+          { val: 'plan_helper', icon: '📅', label: '自主学习与时间小管家', sub: '假期计划拆解、阅读打卡闯关助手' },
+          { val: 'feynman_quiz', icon: '🧠', label: '学科闯关与费曼小老师', sub: '把学科难点做成互动问答考别人' },
+          { val: 'life_inventor', icon: '🛠️', label: '生活痛点创意小发明', sub: '家庭出游攻略、防诈侦探、零花钱规划' },
+          { val: 'story_game', icon: '🎨', label: '原创互动绘本与小游戏', sub: '融合绘画、剧情与规则设计完整作品' },
+          { val: 'other', icon: '✍️', label: '其他主题（可自行填写）', isOther: true }
         ]
       },
       q8_outcomes: {
         code: 'Q09 · 学习成果重视程度',
-        title: '拖动或点按进度条，调节您对各项成果的重视程度：',
+        title: '轻点或滑动进度条，调节您对各项素养成果的重视度：',
         type: 'progress_bars',
         stateKey: 'q8_outcomes',
         allowOtherNote: true,
@@ -2017,11 +2126,12 @@
           { val: 'match', icon: '🤝', label: '不太确定，看课程安排' }
         ]
       },
+      // 采纳优化建议 3：补齐双师小班与交付价值锚点
       q10_budget: {
-        code: 'Q11 · 课程预算预期',
-        title: '5 天线下精品小班，您的心理合理预算是？',
+        code: 'Q11 · 精品小班学费预期',
+        title: '5 天线下小班（6–10人双师 · 含设备、作品交付与学情报告），合理学费区间是？',
         type: 'ticket',
-        requiredMsg: '请选择您的心理预算区间',
+        requiredMsg: '请选择您认为合理的学费区间',
         options: [
           { val: '1000-1600', price: '¥1,000–1,600', note: '基础入门档' },
           { val: '1600-2200', price: '¥1,600–2,200', note: '品质素养档' },
@@ -2029,24 +2139,45 @@
           { val: '2800-4000', price: '¥2,800–4,000', note: '高配双师档' }
         ]
       },
+      // 采纳优化建议 4：家长自身 AI 使用频率交叉画像
+      q_parent_ai: {
+        code: 'Q12 · 家长 AI 接触频率',
+        title: '顺便了解一下，您自己平时工作生活中使用 AI 的频率？',
+        type: 'single_inline',
+        grid3: true,
+        requiredMsg: '请选择您平时使用 AI 的频率',
+        options: [
+          { val: 'rare', icon: '🌱', label: '偶尔/很少用' },
+          { val: 'work', icon: '💼', label: '常查资料写文档' },
+          { val: 'deep', icon: '🚀', label: '高频深度使用' }
+        ]
+      },
       q11_closing: {
-        code: 'Q12 · 补充与疑问（选填）',
+        code: 'Q13 · 补充与疑问（选填）',
         title: '补充您关心的细节或对少儿 AI 课程的想法',
         type: 'closing',
         tags: ['希望看孩子真实变化', '担心三分钟热度', '关注小班师生比', '希望贴近日常学习']
       }
     };
 
-    // 8 页紧凑饱满编排（短题两题同页合并，彻底消除底部大面积空白）
+    function resolveQ4Id(ans) {
+      if (!ans.q3) return null;
+      return ans.q3 === 'A' ? 'q4_zero' : (ans.q3 === 'D' ? 'q4_adv' : 'q4_habit');
+    }
+    function resolveQ5SubId(ans) {
+      if (!ans.q5) return null;
+      return ans.q5 === 'yes' ? 'q5_pit' : 'q5_new';
+    }
+
     const PAGES = [
-      { sec: 1, getQuestions: () => ['q1', 'q2'] },
-      { sec: 2, getQuestions: (a) => ['q3', a.q3 === 'A' ? 'q4_zero' : (a.q3 === 'D' ? 'q4_adv' : 'q4_habit')] },
-      { sec: 2, getQuestions: (a) => ['q5', a.q5 === 'yes' ? 'q5_pit' : 'q5_new'] },
-      { sec: 3, getQuestions: () => ['q6_likert'] },
-      { sec: 3, getQuestions: () => ['q7_scene'] },
-      { sec: 3, getQuestions: () => ['q8_outcomes'] },
-      { sec: 4, getQuestions: () => ['q9_mode', 'q10_budget'] },
-      { sec: 4, getQuestions: () => ['q11_closing'] }
+      { sec: 1, mode: 'pair', topQ: 'q1', bottomQ: () => 'q2' },
+      { sec: 2, mode: 'branch_pair', topQ: 'q3', bottomQ: resolveQ4Id, placeholder: '👆 请先点选上方孩子接触 AI 的状态，自动匹配对应问题' },
+      { sec: 2, mode: 'branch_pair', topQ: 'q5', bottomQ: resolveQ5SubId, placeholder: '👆 请先点选上方是否报过相关课程，自动展开对应选项' },
+      { sec: 3, mode: 'single_q', topQ: 'q6_likert' },
+      { sec: 3, mode: 'single_q', topQ: 'q7_scene' },
+      { sec: 3, mode: 'single_q', topQ: 'q8_outcomes' },
+      { sec: 4, mode: 'pair', topQ: 'q9_mode', bottomQ: () => 'q10_budget' },
+      { sec: 4, mode: 'pair', topQ: 'q_parent_ai', bottomQ: () => 'q11_closing' }
     ];
 
     // =========================================================
@@ -2055,6 +2186,20 @@
     const mountEl = document.getElementById('question-mount');
     const stickyNav = document.getElementById('sticky-nav');
     const stickyInner = document.getElementById('sticky-nav-inner');
+
+    // 修复 Bug 4：顶部已完成模块胶囊点击回跳
+    document.querySelectorAll('.sec-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        if (document.getElementById('result-view').style.display === 'block') return;
+        const targetPage = Number(pill.dataset.startPage);
+        if (targetPage <= state.maxReachedPage && targetPage !== state.pageIdx) {
+          navigator.vibrate?.(8);
+          state.pageIdx = targetPage;
+          renderPage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
 
     function launchFlyingOrb(fromEl, toEl) {
       if (!fromEl || !toEl) return;
@@ -2082,20 +2227,22 @@
     function updateSectionPills(activeSec) {
       document.querySelectorAll('.sec-pill').forEach(p => {
         const s = Number(p.dataset.sec);
+        const startP = Number(p.dataset.startPage);
         p.classList.remove('active', 'done');
         if (s === activeSec) p.classList.add('active');
-        else if (s < activeSec) p.classList.add('done');
+        else if (startP <= state.maxReachedPage && s < activeSec) p.classList.add('done');
+        else if (startP <= state.maxReachedPage) p.classList.add('done');
       });
     }
 
-    function buildQuestionBlock(qid) {
+    function buildQuestionBlock(qid, onBranchChange) {
       const node = QUESTIONS[qid];
       const wrap = document.createElement('div');
 
       let badgeTxt = '单选';
       if (node.type === 'cart') badgeTxt = node.max >= 6 ? '可多选' : `选 1–${node.max} 项`;
       else if (node.type === 'likert') badgeTxt = '点选 1–5';
-      else if (node.type === 'progress_bars') badgeTxt = '滑动或点按进度条';
+      else if (node.type === 'progress_bars') badgeTxt = '轻点或滑动调节';
       else if (node.type === 'closing') badgeTxt = '选填';
 
       wrap.innerHTML = `
@@ -2113,7 +2260,7 @@
 
       if (node.type === 'single_inline') {
         const list = document.createElement('div');
-        list.className = 'opt-list' + (node.grid2 ? ' grid-2' : '');
+        list.className = 'opt-list' + (node.grid2 ? ' grid-2' : '') + (node.grid3 ? ' grid-3' : '');
         node.options.forEach(o => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -2132,11 +2279,29 @@
             const prev = state.answers[qid];
             state.answers[qid] = o.val;
             errEl.style.display = 'none';
-            if (node.rerenderPageOnSelect && prev !== o.val) {
-              renderPage();
-            } else {
-              list.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected'));
-              btn.classList.add('selected');
+            list.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            // 局部更新下方联动子题（不重绘整卡，零闪烁，并清理旧分支残留）
+            if (node.branchTarget && prev !== o.val && typeof onBranchChange === 'function') {
+              if (qid === 'q3') {
+                const nextSub = resolveQ4Id(state.answers);
+                ['q4_zero', 'q4_habit', 'q4_adv'].forEach(k => {
+                  if (k !== nextSub) {
+                    state.answers[k] = [];
+                    delete state.answers.otherText[k];
+                  }
+                });
+              } else if (qid === 'q5') {
+                const nextSub = resolveQ5SubId(state.answers);
+                ['q5_pit', 'q5_new'].forEach(k => {
+                  if (k !== nextSub) {
+                    state.answers[k] = [];
+                    delete state.answers.otherText[k];
+                  }
+                });
+              }
+              onBranchChange();
             }
           });
           list.appendChild(btn);
@@ -2236,6 +2401,7 @@
         syncCartUI();
 
       } else if (node.type === 'likert') {
+        // 修复 Bug 3：初始未点选空白态 (val === 0)，点选后精准突出当前选中分值
         const legend = document.createElement('div');
         legend.className = 'likert-legend';
         legend.innerHTML = `<span>${node.leftTxt}</span><span>${node.midTxt}</span><span>${node.rightTxt}</span>`;
@@ -2245,12 +2411,18 @@
         node.items.forEach(it => {
           const row = document.createElement('div');
           row.className = 'likert-item';
+          row.id = `lk-row-${it.key}`;
           const renderRow = () => {
-            const val = bucket[it.key] || 3;
+            const val = bucket[it.key] || 0;
             row.innerHTML = `
               <span class="likert-q">${it.label}</span>
               <div class="likert-bar">
-                ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="lk-btn ${n <= val ? 'active' : ''} ${n === 5 && val === 5 ? 'top5' : ''}" data-n="${n}">${n}</button>`).join('')}
+                ${[1, 2, 3, 4, 5].map(n => {
+                  let cls = 'lk-btn';
+                  if (val > 0 && n === val) cls += ' picked' + (n === 5 ? ' top5' : '');
+                  else if (val > 0 && n < val) cls += ' trail';
+                  return `<button type="button" class="${cls}" data-n="${n}">${n}</button>`;
+                }).join('')}
               </div>
             `;
             row.querySelectorAll('.lk-btn').forEach(b => {
@@ -2259,6 +2431,8 @@
                 ensureTimerStarted();
                 state.likertTouched = true;
                 bucket[it.key] = Number(b.dataset.n);
+                row.classList.remove('missing');
+                errEl.style.display = 'none';
                 renderRow();
               });
             });
@@ -2268,53 +2442,95 @@
         });
 
       } else if (node.type === 'progress_bars') {
+        // 修复 Bug 1：原生 Pointer/Touch 坐标映射进度条，支持 iOS/Android 随点即达 + 丝滑跟手拖拽 + 圆钮零越界
         const legend = document.createElement('div');
         legend.className = 'pbar-legend';
         legend.innerHTML = `<span>← 一般关注</span><span>比较看重</span><span>非常看重 →</span>`;
         bodyEl.appendChild(legend);
 
-        const levelNames = { 1: '随缘关注', 2: '适度关注', 3: '比较看重', 4: '重点培养', 5: '核心必选' };
+        const levelNames = { 1: '随缘关注', 2: '适度关注', 3: '比较看重', 4: '重点培养', 5: '核心看重' };
         const bucket = state.answers[node.stateKey];
+        const valToPct = v => ((v - 1) / 4) * 100; // 0%, 25%, 50%, 75%, 100% inside padded rail!
 
         node.items.forEach(it => {
           const row = document.createElement('div');
           row.className = 'pbar-item';
           const initVal = bucket[it.key] || 4;
-          const toPct = v => Math.round(((v - 1) / 4) * 84 + 16); // 1->16%, 2->37%, 3->58%, 4->79%, 5->100%
 
           row.innerHTML = `
             <div class="pbar-head">
               <span class="pbar-label">${it.label}</span>
               <span class="pbar-tag ${initVal >= 4 ? 'high' : ''}">${levelNames[initVal]}</span>
             </div>
-            <div class="pbar-track-wrap">
-              <div class="pbar-track">
-                <div class="pbar-fill" style="width:${toPct(initVal)}%"></div>
-                <div class="pbar-ticks">
-                  <span class="pbar-tick"></span><span class="pbar-tick"></span><span class="pbar-tick"></span>
+            <div class="pbar-hit-area" role="slider" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${initVal}" tabindex="0">
+              <div class="pbar-rail">
+                <div class="pbar-track">
+                  <div class="pbar-fill" style="width:${Math.max(8, valToPct(initVal))}%"></div>
                 </div>
+                <div class="pbar-stops">
+                  <span class="pbar-stop-dot"></span>
+                  <span class="pbar-stop-dot"></span>
+                  <span class="pbar-stop-dot"></span>
+                  <span class="pbar-stop-dot"></span>
+                  <span class="pbar-stop-dot"></span>
+                </div>
+                <div class="pbar-thumb" style="left:${valToPct(initVal)}%"></div>
               </div>
-              <div class="pbar-thumb" style="left:${toPct(initVal)}%"></div>
-              <input type="range" class="pbar-range" min="1" max="5" step="1" value="${initVal}" aria-label="${it.label}" />
             </div>
           `;
 
-          const rangeEl = row.querySelector('.pbar-range');
+          const hitArea = row.querySelector('.pbar-hit-area');
+          const railEl = row.querySelector('.pbar-rail');
           const fillEl = row.querySelector('.pbar-fill');
           const thumbEl = row.querySelector('.pbar-thumb');
           const tagEl = row.querySelector('.pbar-tag');
 
-          rangeEl.addEventListener('input', () => {
-            navigator.vibrate?.(6);
+          const applyClientX = (clientX, snap = true) => {
+            const rect = railEl.getBoundingClientRect();
+            if (!rect.width) return;
+            const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            const rawVal = 1 + ratio * 4;
+            const snapped = Math.max(1, Math.min(5, Math.round(rawVal)));
+            if (bucket[it.key] !== snapped) {
+              navigator.vibrate?.(6);
+              bucket[it.key] = snapped;
+            }
             ensureTimerStarted();
             state.likertTouched = true;
-            const v = Number(rangeEl.value);
-            bucket[it.key] = v;
-            const pct = toPct(v);
-            fillEl.style.width = `${pct}%`;
+            const pct = snap ? valToPct(snapped) : (ratio * 100);
+            fillEl.style.width = `${Math.max(8, pct)}%`;
             thumbEl.style.left = `${pct}%`;
-            tagEl.textContent = levelNames[v];
-            tagEl.classList.toggle('high', v >= 4);
+            tagEl.textContent = levelNames[snapped];
+            tagEl.classList.toggle('high', snapped >= 4);
+            hitArea.setAttribute('aria-valuenow', String(snapped));
+          };
+
+          let activePtr = null;
+          hitArea.addEventListener('pointerdown', (e) => {
+            activePtr = e.pointerId;
+            hitArea.classList.add('dragging');
+            try { hitArea.setPointerCapture(e.pointerId); } catch {}
+            applyClientX(e.clientX, false);
+          });
+          hitArea.addEventListener('pointermove', (e) => {
+            if (activePtr !== e.pointerId) return;
+            applyClientX(e.clientX, false);
+          });
+          const finishDrag = (e) => {
+            if (activePtr !== null) {
+              applyClientX(e.clientX, true);
+              hitArea.classList.remove('dragging');
+              try { hitArea.releasePointerCapture(activePtr); } catch {}
+              activePtr = null;
+            }
+          };
+          hitArea.addEventListener('pointerup', finishDrag);
+          hitArea.addEventListener('pointercancel', () => {
+            hitArea.classList.remove('dragging');
+            const v = bucket[it.key] || 4;
+            fillEl.style.width = `${Math.max(8, valToPct(v))}%`;
+            thumbEl.style.left = `${valToPct(v)}%`;
+            activePtr = null;
           });
 
           bodyEl.appendChild(row);
@@ -2398,6 +2614,7 @@
     }
 
     function renderPage() {
+      state.maxReachedPage = Math.max(state.maxReachedPage, state.pageIdx);
       const page = PAGES[state.pageIdx];
       pageStartMs = Date.now();
 
@@ -2406,23 +2623,46 @@
       document.getElementById('progress-fill').style.width = `${Math.min(96, Math.round(((state.pageIdx + 1) / totalPages) * 100))}%`;
       updateSectionPills(page.sec);
 
-      const qids = page.getQuestions(state.answers);
       mountEl.innerHTML = '';
-
       const stack = document.createElement('div');
       stack.className = 'page-stack';
-
       const card = document.createElement('section');
       card.className = 'q-card';
 
-      qids.forEach((qid, idx) => {
-        if (idx > 0) {
-          const hr = document.createElement('hr');
-          hr.className = 'q-divider';
-          card.appendChild(hr);
-        }
-        card.appendChild(buildQuestionBlock(qid));
-      });
+      if (page.mode === 'single_q') {
+        card.appendChild(buildQuestionBlock(page.topQ));
+      } else if (page.mode === 'pair') {
+        card.appendChild(buildQuestionBlock(page.topQ));
+        const hr = document.createElement('hr');
+        hr.className = 'q-divider';
+        card.appendChild(hr);
+        card.appendChild(buildQuestionBlock(page.bottomQ(state.answers)));
+      } else if (page.mode === 'branch_pair') {
+        const subSlot = document.createElement('div');
+        subSlot.className = 'sub-branch-slot';
+
+        const renderSubSlot = (animate = false) => {
+          subSlot.innerHTML = '';
+          const subQid = page.bottomQ(state.answers);
+          if (!subQid) {
+            const ph = document.createElement('div');
+            ph.className = 'branch-placeholder';
+            ph.textContent = page.placeholder;
+            subSlot.appendChild(ph);
+          } else {
+            const blk = buildQuestionBlock(subQid);
+            if (animate) blk.classList.add('sub-branch-fade');
+            subSlot.appendChild(blk);
+          }
+        };
+
+        card.appendChild(buildQuestionBlock(page.topQ, () => renderSubSlot(true)));
+        const hr = document.createElement('hr');
+        hr.className = 'q-divider';
+        card.appendChild(hr);
+        renderSubSlot(false);
+        card.appendChild(subSlot);
+      }
 
       stack.appendChild(card);
       mountEl.appendChild(stack);
@@ -2453,9 +2693,15 @@
       stickyInner.appendChild(next);
     }
 
+    function getActivePageQuestionIds(page) {
+      if (page.mode === 'single_q') return [page.topQ];
+      const bq = page.bottomQ(state.answers);
+      return bq ? [page.topQ, bq] : [page.topQ];
+    }
+
     function advancePage() {
       const page = PAGES[state.pageIdx];
-      const qids = page.getQuestions(state.answers);
+      const qids = getActivePageQuestionIds(page);
 
       for (const qid of qids) {
         const node = QUESTIONS[qid];
@@ -2478,16 +2724,31 @@
             }
             return;
           }
+        } else if (node.type === 'likert') {
+          const bucket = state.answers[node.stateKey];
+          let firstMissing = null;
+          node.items.forEach(it => {
+            const rEl = document.getElementById(`lk-row-${it.key}`);
+            if (!bucket[it.key] || bucket[it.key] < 1) {
+              if (rEl) rEl.classList.add('missing');
+              if (!firstMissing) firstMissing = rEl;
+            }
+          });
+          if (firstMissing) {
+            const err = document.getElementById(`err-${qid}`);
+            if (err) err.style.display = 'block';
+            firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
         }
       }
 
-      // Clean unused branch arrays so recorded answers reflect only active branches
       if (state.pageIdx === 1) {
-        const activeQ4 = state.answers.q3 === 'A' ? 'q4_zero' : (state.answers.q3 === 'D' ? 'q4_adv' : 'q4_habit');
+        const activeQ4 = resolveQ4Id(state.answers);
         ['q4_zero', 'q4_habit', 'q4_adv'].forEach(k => { if (k !== activeQ4) delete state.answers[k]; });
       }
       if (state.pageIdx === 2) {
-        const activeQ5Sub = state.answers.q5 === 'yes' ? 'q5_pit' : 'q5_new';
+        const activeQ5Sub = resolveQ5SubId(state.answers);
         ['q5_pit', 'q5_new'].forEach(k => { if (k !== activeQ5Sub) delete state.answers[k]; });
       }
 
@@ -2561,9 +2822,9 @@
       const prof = stageProfiles[ans.q3] || stageProfiles.A;
       let nuance = '';
       if (avg >= 4.0) {
-        nuance = '平时已具备不错的主动思考与表达意识，在项目探究中很容易激发成就感。';
+        nuance = '平时已具备扎实的主动思考与动手意识，在项目式创作中很容易激发高成就感。';
       } else if (lk.verify <= 2 || lk.split <= 2) {
-        nuance = '后续培养中可多鼓励孩子分步骤拆解小目标，并在互动中养成多问一个“为什么”的核验意识。';
+        nuance = '后续培养中可多鼓励孩子分步骤拆解小目标，并在日常交流中养成多追问一个“为什么”的思辨习惯。';
       }
 
       document.getElementById('pt-stage').textContent = prof.title;
@@ -2574,6 +2835,7 @@
     async function submitAll() {
       if (isSubmitting) return;
       isSubmitting = true;
+      document.body.classList.remove('kb-open');
       navigator.vibrate?.([18, 36, 18]);
 
       const nextBtn = document.getElementById('next-step-btn');
