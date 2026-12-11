@@ -2079,20 +2079,21 @@
         ]
       },
       q_pay_mode: {
-        code: 'Q10 · 进阶体系付费方式',
-        title: '假设课程是连贯进阶的 AI 科创体系（内容循序渐进 · 配套 15–25 人小班授课），哪种付费方式您更容易接受？',
+        code: 'Q10 · 报读与付费方式',
+        title: '对于连贯进阶的 AI 科创课，您更容易接受哪种付费方式？',
         type: 'single_inline',
         requiredMsg: '请选择您更容易接受的付费方式',
         options: [
-          { val: 'trial_to_stage', icon: '🌱', label: '先短期入门体验，认可后再转进阶课', sub: '低门槛验证孩子兴趣与吸收度' },
-          { val: 'per_stage', icon: '🧭', label: '按阶段 / 学期分期付费', sub: '每学完一阶看到成果，再决定升阶' },
-          { val: 'flex_pack', icon: '🗓️', label: '按小课包 / 月度灵活付费', sub: '课时单元较小，时间安排更灵活' },
-          { val: 'annual_plan', icon: '🎓', label: '按学年体系连报', sub: '锁定连贯进阶席位，享体系综合优惠' }
+          { val: 'trial_first', icon: '🌱', label: '先单次体验课试水，认可后再报正价课', sub: '低门槛验证孩子兴趣与课堂吸收度' },
+          { val: 'per_project', icon: '🛠️', label: '按单期主题项目付费', sub: '一期完成一个作品，不捆绑长期课包' },
+          { val: 'per_stage', icon: '🧭', label: '按能力进阶阶段付费', sub: '学完一阶看到能力变化，再决定升阶' },
+          { val: 'base_plus_camp', icon: '🧩', label: '基础课 + 按需选配专项项目陪跑', sub: '先学通用基础，再按兴趣选高阶创作' },
+          { val: 'multi_stage_bundle', icon: '🎓', label: '多阶体系连报（享综合优惠）', sub: '看重长期连贯培养，性价比更高' }
         ]
       },
       q10_budget: {
         code: 'Q11 · 单期学费预期',
-        title: '配套 15–25 人线下小班（含教学平台、项目实操与阶段学情评估），您认为合理的单期学费区间是？',
+        title: '15–25 人线下小班，您认为合理的单期学费区间是？',
         type: 'ticket',
         requiredMsg: '请选择您认为合理的单期学费区间',
         options: [
